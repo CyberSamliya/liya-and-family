@@ -1,6 +1,6 @@
 # Ewket Kids — free learning
 
-Live site: https://liyasamra.github.io/liya-and-family/
+Live site: https://ewketkids.org/
 
 The public learning center now includes 96 lessons across preschool through Grade 6, four ordered lessons per subject at every level, up to four local learner profiles, dated practice and reading records, and printable weekly parent reports. Learning requires no online account. Progress stays in the browser, with validated backups for moving between devices.
 

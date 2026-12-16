@@ -1,6 +1,6 @@
 # Public learning site on GitHub Pages
 
-Live learning center: https://liyasamra.github.io/liya-and-family/
+Live learning center: https://ewketkids.org/
 
 The root and docs folders contain identical bundled public learning websites, so either main /root or main /docs is supported as a Pages source.
 
