@@ -14,7 +14,7 @@ from reportlab.graphics.barcode.qr import QrCodeWidget
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'public/community-kit';OUT.mkdir(parents=True,exist_ok=True)
-URL='https://liyasamra.github.io/liya-and-family/'
+URL='https://ewketkids.org/'
 INK='#39314e';PURPLE='#675090';MUTED='#655d72';CREAM='#fffaf2'
 qr=QrCodeWidget(URL);qr.qr.make();matrix=qr.qr.modules;n=len(matrix);side=n+8
 rects=''.join(f'<rect x="{x+4}" y="{y+4}" width="1" height="1"/>' for y,row in enumerate(matrix) for x,on in enumerate(row) if on)
@@ -56,7 +56,7 @@ y=block(c,y,'A few weeks of practice - with honest limits','Try one lesson per s
 y=block(c,y,'See progress on the learning device','Up to four local learner profiles. Print a weekly report or send a read-only report link privately to a parent’s phone. Links are snapshots, not automatic synchronization.')
 draw_qr(c,42,94,126)
 para(c,'<b>Scan to start learning</b>',190,211,380,16,PURPLE)
-para(c,'liyasamra.github.io/liya-and-family/',190,174,380,12)
+para(c,'ewketkids.org',190,174,380,12)
 para(c,'Parents: hello@ewketkids.org<br/>Partners: partners@ewketkids.org<br/>Please do not send child details or progress records.',190,147,380,10,MUTED)
 c.linkURL(URL,(42,94,570,224),relative=0,thickness=0);finish(c)
 
@@ -68,7 +68,7 @@ y=block(c,y,'4. Use the report as a conversation starter','Parent report shows d
 y=block(c,y,'5. Protect your records','Progress is saved only in the learning browser. In Parent report, create a snapshot link to send privately. Anyone with the link can read it. Use My routine to download a full backup. Restore it on another device when needed. Anyone with the file can see its records. Avoid full names and private information; keep backups in a place you trust.')
 y=block(c,y,'After week four','Revisit difficult lessons, read library books together, and follow your school guidance. The For families page links to reading ideas and math skill references. Additional lessons and automatic parent access are future work.')
 assert y>85, 'Family guide needs more room above the footer'
-para(c,'<b>Start here:</b> liyasamra.github.io/liya-and-family/',42,y,528,11,PURPLE);finish(c)
+para(c,'<b>Start here:</b> ewketkids.org',42,y,528,11,PURPLE);finish(c)
 
 c,y=page('group-leader-guide.pdf','For trusted community spaces','A four-week learning pilot','For libraries, churches, and community centers supporting families with a small, supervised practice group.')
 y=block(c,y,'Before the first session','Use your organization\'s safeguarding and guardian-permission procedures. Arrange approved adult supervision, especially for younger children. Select comfortable levels and print lessons when devices or internet are limited.')
@@ -78,5 +78,5 @@ y=block(c,y,'Keep the pilot small and useful','Try 5-10 families for four weeks.
 y=block(c,y,'Be clear about what you recommend','This is a free, family-led supplement with 12 lessons per level. It is not an accredited school, complete curriculum, assessment, or staffed tutoring service. No partner affiliation is implied by using the materials.')
 y=block(c,y,'Share safely','Use the public flyer and QR code. Follow your organization\'s rules before keeping or sharing progress reports. Never put child details, backups, or reports into the public GitHub feedback channel.')
 assert y>85, 'Leader guide needs more room above the footer'
-para(c,'<b>Community kit:</b> liyasamra.github.io/liya-and-family/#community',42,y,528,11,PURPLE);finish(c)
+para(c,'<b>Community kit:</b> ewketkids.org/#community',42,y,528,11,PURPLE);finish(c)
 print('Created 3 one-page PDFs and a QR code linking to',URL)
