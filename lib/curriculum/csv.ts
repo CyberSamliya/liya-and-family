@@ -34,7 +34,7 @@ export function itemsFromCsv(source: string): Map<string, Record<string, unknown
     // Kept in place so blanks line up with the options: "|add-instead|"
     const mis = r.misconceptions.split("|").map(x => x.trim());
     if (r.format === "choice") { item.options = list(r.options).map((t, i) => ({ id: "abcdef"[i], text: t, ...(mis[i] ? { misconception: mis[i] } : {}) })); item.answer = r.answer.toLowerCase(); }
-    else if (r.format === "number") { item.answer = r.answer === "" ? undefined : Number(r.answer); item.errors = list(r.misconceptions).map(m => { const [value, misconception] = m.split("="); return { value: Number(value), misconception }; }); }
+    else if (r.format === "number") { item.answer = r.answer === "" ? undefined : Number(r.answer); item.errors = list(r.misconceptions).map(m => { const [misconception, value] = m.split("=").map(x => x.trim()); return { value: Number(value), misconception }; }); }
     else if (r.format === "order") item.steps = list(r.options);
     else if (r.format === "match") item.pairs = list(r.options).map(p => { const [left, right] = p.split("=>").map(x => x.trim()); return { left, right }; });
     else if (r.format === "short") item.accept = list(r.answer);
