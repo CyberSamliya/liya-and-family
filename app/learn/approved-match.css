@@ -116,3 +116,5 @@
 /* Phones: the first card's picture sits under the button instead of on top of the title. */
 @media(max-width:620px){.approved-match .continue-card{flex-direction:column;align-items:flex-start;min-height:0}.approved-match .continue-card>div:first-child{width:100%}.approved-match .continue-card .continue-art{position:static;transform:none;width:100%;max-width:240px;height:auto;margin:6px auto 0}}
 .pilot-link{background:#fff2d6;color:#4f3204;border-radius:12px;padding:14px 18px;margin:0 0 20px;font-size:15px}.pilot-link a{color:#61218b;font-weight:700}
+/* Wider screens: the title and the picture each get their own column, so they cannot meet at any width. */
+@media(min-width:621px){.approved-match .continue-card>div:first-child{flex:1 1 0;width:auto;min-width:min-content}.approved-match .continue-card .continue-art{position:static;transform:none;flex:0 1 36%;width:36%;min-width:0}}
