@@ -70,10 +70,14 @@ function main() {
     const r = validatePackage(input, known(cid)); show(r);
     if (!r.ok) { console.log("Nothing was saved."); process.exitCode = 1; return; }
     if (command === "validate") return;
-    const course = r.course!, reg = loadRegistry(course.id);
+    const reg = loadRegistry(r.course!.id), old = reg.courseVersions.length ? readCourse(reg, reg.courseVersions.at(-1)!.version) : undefined;
+    // A package may hold one skill. Units it leaves out stay in the course, so other skills are never dropped.
+    const kept = (old?.units ?? []).filter(u => !r.course!.units.some(x => x.id === u.id)), course: Course = { ...r.course!, units: kept.length ? [...r.course!.units, ...kept].sort((x, y) => x.order - y.order) : r.course!.units };
     const plan = planImport(reg, r.bundles, sha, (s, v) => readBundle(reg, s, v), !!o.update);
     console.log("\nPreview");
     for (const p of plan) { console.log(`  ${p.action.toUpperCase().padEnd(9)} ${p.skill}${p.version ? ` v${p.version}` : ""}  +${p.diff.added.length} ~${p.diff.changed.length} -${p.diff.removed.length}${p.reason ? `\n            ${p.reason}` : ""}`); if (p.action === "update") for (const [k, l] of Object.entries(p.diff)) if (l.length) console.log(`            ${k}: ${l.join(", ")}`); }
+    if (kept.length) console.log(`  COURSE    keeps ${kept.length} units that are not in this file: ${kept.map(u => u.id).join(", ")}`);
+    if (old) console.log(`  COURSE    outline ${sha(old) === sha(course) ? "unchanged" : "changes, saved as a new version"}`);
     if (plan.some(p => p.action === "blocked")) { console.log("Nothing was saved."); process.exitCode = 1; return; }
     if (!o.commit) { console.log("\nThis was a preview. Add --commit to save it as a draft."); return; }
     let cv = reg.courseVersions.at(-1);

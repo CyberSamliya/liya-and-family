@@ -6,7 +6,7 @@ assert.ok(d.querySelector('.welcome-copy'),'home card shown');
 assert.equal(d.querySelectorAll('.lesson-card').length,0,'no lessons on home');
 assert.equal(d.querySelector('.learner-bar'),null,'no learner bar on home');
 assert.equal(d.querySelector('#student-ew-entry'),null,'no EW box on home');
-assert.ok([...d.querySelectorAll('a')].some(a=>a.textContent==='Register your little ones'&&a.getAttribute('href').includes('parent-portal.html')));
+assert.ok([...d.querySelectorAll('a')].some(a=>a.textContent==='Parent account'&&a.getAttribute('href').includes('parent-portal.html')));
 [...d.querySelectorAll('button')].find(b=>b.textContent.includes('Start learning')).click();
 for(let i=0;i<50&&!d.querySelector('.lesson-card');i++)await delay();
 assert.ok(d.querySelectorAll('.lesson-card').length>0,'lessons after Start learning');

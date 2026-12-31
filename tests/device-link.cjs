@@ -24,7 +24,7 @@ const setVal=(w,el,v)=>{const proto=Object.getOwnPropertyDescriptor(w.HTMLInputE
   assert.ok(calls.every(c=>!c.headers.Authorization),'linking sends no session');dom.window.close();}
  // 2. A linked device saves with its key
  {const {dom,calls}=load({keys:{EW001:'k'.repeat(64)},linkedLearner:true});const d=dom.window.document;for(let i=0;i<60&&!d.querySelector('.learner-bar');i++)await delay(50);await delay(1600);
-  assert.match(d.querySelector('.learner-bar').textContent,/Saved on this device and to your parent account/);assert.ok(![...d.querySelectorAll('button')].some(b=>b.textContent==='Link to parent account'));
+  assert.match(d.querySelector('.learner-bar').textContent,/Parent account connected\. Results stay on this device if syncing is unavailable/);assert.ok(![...d.querySelectorAll('button')].some(b=>b.textContent==='Link to parent account'));
   const s=calls.find(c=>c.u.includes('ewket_device_sync'));assert.ok(s,'device sync called');assert.equal(s.body.p_key,'k'.repeat(64));assert.equal(s.body.p_progress[0].lesson_id,'3-math');assert.equal(s.body.p_checks[0].total,15);
   assert.ok(!s.headers.Authorization,'no parent session used');assert.ok(!JSON.stringify(s.body).includes('Fox'),'no nickname sent');dom.window.close();}
  // 3. An unlinked device forgets its key

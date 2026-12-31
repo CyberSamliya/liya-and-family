@@ -60,6 +60,15 @@ test('import, versions, approval, publishing and rollback', () => {
   assert.match(cli('publish', '--channel', 'production', '--preview', '--out', d + '/x').text, /never shows unreviewed/);
   const f = `${root}/g3-math/${S}/v1.json`; fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('Equal groups', 'Edited by hand')); assert.match(cli('publish', '--channel', 'production', '--out', d + '/x').text, /changed after it was imported/);
 });
+test('a one-skill package never drops units or other skills from the course', () => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'ek-')), root = d + '/c', cli = (...a) => { const r = spawnSync('node', ['scripts/content.mjs', ...a, '--root', root], { encoding: 'utf8' }); return { ok: r.status === 0, text: r.stdout + r.stderr }; }, S = 'g3-math-groups';
+  assert.ok(cli('import', 'content/imports/g3-math-pilot.json', '--commit').ok);
+  for (const b of pack.bundles) assert.ok(cli('move', b.skill.id, '--to', 'validated', '--by', 'Checks').ok); const one = JSON.parse(fs.readFileSync('content/schema/example-package.json')); one.course.units = one.course.units.filter(u => u.id === 'g3-math-u1'); one.bundles[0].lessons[0].title = 'Revised'; fs.writeFileSync(d + '/one.json', JSON.stringify(one));
+  assert.match(cli('import', d + '/one.json', '--update').text, /keeps 2 units that are not in this file: g3-math-u2, g3-math-u3/, 'the preview says so');
+  assert.ok(cli('import', d + '/one.json', '--update', '--commit').ok); const reg = JSON.parse(fs.readFileSync(root + '/g3-math/registry.json')), last = JSON.parse(fs.readFileSync(`${root}/g3-math/course/v${reg.courseVersions.at(-1).version}.json`));
+  assert.deepEqual(last.units.map(u => u.id), ['g3-math-u1', 'g3-math-u2', 'g3-math-u3']); assert.equal(Object.keys(reg.bundles).length, 7);
+  const moved = cli('move', S, '--to', 'validated', '--by', 'Checks'); assert.ok(moved.ok, moved.text); cli('publish', '--channel', 'staging', '--preview', '--out', d + '/out'); const p = JSON.parse(fs.readFileSync(d + '/out/g3-math.json')); assert.equal(p.course.units.length, 3); assert.equal(p.bundles.length, 7); assert.equal(p.bundles.find(b => b.skill.id === S).version, 2);
+});
 test('the repository has no content marked as reviewed or live', () => { const reg = JSON.parse(fs.readFileSync('content/curriculum/g3-math/registry.json')); for (const b of Object.values(reg.bundles)) { assert.equal(b.live.production, undefined); } });
 
 // ---- Learner rules
