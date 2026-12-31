@@ -1,0 +1,312 @@
+{
+ "courseId": "g3-math",
+ "courseVersions": [
+  {
+   "version": 1,
+   "hash": "ee8d5ac07215e1ef4838d6e41429b2833bb2f0cc466671226e5ca1138caed40d"
+  }
+ ],
+ "bundles": {
+  "g3-math-groups": {
+   "versions": [
+    {
+     "version": 1,
+     "status": "validated",
+     "hash": "389e4d19959972f0f2ed986295094a7a04a2199beb72d7cf7381b51b4ac0bdb2",
+     "courseVersion": 1,
+     "author": "Claude (engineering sample)",
+     "importedOn": "2026-12-31T04:40:12.951Z",
+     "log": [
+      {
+       "on": "2026-12-31T04:40:12.951Z",
+       "by": "Claude (engineering sample)",
+       "action": "imported as draft"
+      },
+      {
+       "on": "2026-12-31T04:40:13.171Z",
+       "by": "Automated technical validation",
+       "action": "draft -> validated"
+      },
+      {
+       "on": "2026-12-31T13:00:45.575Z",
+       "by": "Samra (site owner)",
+       "action": "released by the owner before educator review",
+       "note": "Samra asked on December 31, 2026 for all pull request 8 changes to go live. No educator has reviewed this content yet."
+      }
+     ]
+    }
+   ],
+   "live": {
+    "production": 1
+   },
+   "history": [
+    {
+     "on": "2026-12-31T13:00:45.575Z",
+     "by": "Samra (site owner)",
+     "action": "owner release",
+     "channel": "production",
+     "to": 1,
+     "note": "Samra asked on December 31, 2026 for all pull request 8 changes to go live. No educator has reviewed this content yet."
+    }
+   ]
+  },
+  "g3-math-arrays": {
+   "versions": [
+    {
+     "version": 1,
+     "status": "validated",
+     "hash": "b5c1768ebff400388bf559fb1e8073d03eb92896c483fa9854446910a4e53f1b",
+     "courseVersion": 1,
+     "author": "Claude (engineering sample)",
+     "importedOn": "2026-12-31T04:40:12.951Z",
+     "log": [
+      {
+       "on": "2026-12-31T04:40:12.951Z",
+       "by": "Claude (engineering sample)",
+       "action": "imported as draft"
+      },
+      {
+       "on": "2026-12-31T04:40:13.382Z",
+       "by": "Automated technical validation",
+       "action": "draft -> validated"
+      },
+      {
+       "on": "2026-12-31T13:00:45.782Z",
+       "by": "Samra (site owner)",
+       "action": "released by the owner before educator review",
+       "note": "Samra asked on December 31, 2026 for all pull request 8 changes to go live. No educator has reviewed this content yet."
+      }
+     ]
+    }
+   ],
+   "live": {
+    "production": 1
+   },
+   "history": [
+    {
+     "on": "2026-12-31T13:00:45.782Z",
+     "by": "Samra (site owner)",
+     "action": "owner release",
+     "channel": "production",
+     "to": 1,
+     "note": "Samra asked on December 31, 2026 for all pull request 8 changes to go live. No educator has reviewed this content yet."
+    }
+   ]
+  },
+  "g3-math-properties": {
+   "versions": [
+    {
+     "version": 1,
+     "status": "validated",
+     "hash": "7cb2a190495950e5f60eb6150afcc73f5d8b662cdf8ae9f765f597bddc329fbd",
+     "courseVersion": 1,
+     "author": "Claude (engineering sample)",
+     "importedOn": "2026-12-31T04:40:12.951Z",
+     "log": [
+      {
+       "on": "2026-12-31T04:40:12.951Z",
+       "by": "Claude (engineering sample)",
+       "action": "imported as draft"
+      },
+      {
+       "on": "2026-12-31T04:40:13.601Z",
+       "by": "Automated technical validation",
+       "action": "draft -> validated"
+      },
+      {
+       "on": "2026-12-31T13:00:45.992Z",
+       "by": "Samra (site owner)",
+       "action": "released by the owner before educator review",
+       "note": "Samra asked on December 31, 2026 for all pull request 8 changes to go live. No educator has reviewed this content yet."
+      }
+     ]
+    }
+   ],
+   "live": {
+    "production": 1
+   },
+   "history": [
+    {
+     "on": "2026-12-31T13:00:45.992Z",
+     "by": "Samra (site owner)",
+     "action": "owner release",
+     "channel": "production",
+     "to": 1,
+     "note": "Samra asked on December 31, 2026 for all pull request 8 changes to go live. No educator has reviewed this content yet."
+    }
+   ]
+  },
+  "g3-math-division": {
+   "versions": [
+    {
+     "version": 1,
+     "status": "validated",
+     "hash": "fd885230a2d8a6b69c746c07bd7af079a07289b23748af89d50fd7961d0a3963",
+     "courseVersion": 1,
+     "author": "Claude (engineering sample)",
+     "importedOn": "2026-12-31T04:40:12.951Z",
+     "log": [
+      {
+       "on": "2026-12-31T04:40:12.951Z",
+       "by": "Claude (engineering sample)",
+       "action": "imported as draft"
+      },
+      {
+       "on": "2026-12-31T04:40:13.816Z",
+       "by": "Automated technical validation",
+       "action": "draft -> validated"
+      },
+      {
+       "on": "2026-12-31T13:00:46.186Z",
+       "by": "Samra (site owner)",
+       "action": "released by the owner before educator review",
+       "note": "Samra asked on December 31, 2026 for all pull request 8 changes to go live. No educator has reviewed this content yet."
+      }
+     ]
+    }
+   ],
+   "live": {
+    "production": 1
+   },
+   "history": [
+    {
+     "on": "2026-12-31T13:00:46.186Z",
+     "by": "Samra (site owner)",
+     "action": "owner release",
+     "channel": "production",
+     "to": 1,
+     "note": "Samra asked on December 31, 2026 for all pull request 8 changes to go live. No educator has reviewed this content yet."
+    }
+   ]
+  },
+  "g3-math-unknown": {
+   "versions": [
+    {
+     "version": 1,
+     "status": "validated",
+     "hash": "eba3c796c2e90665040c2b6a1182e47453f3a535a9e7a5f8e350b1160c0b91b4",
+     "courseVersion": 1,
+     "author": "Claude (engineering sample)",
+     "importedOn": "2026-12-31T04:40:12.951Z",
+     "log": [
+      {
+       "on": "2026-12-31T04:40:12.951Z",
+       "by": "Claude (engineering sample)",
+       "action": "imported as draft"
+      },
+      {
+       "on": "2026-12-31T04:40:14.031Z",
+       "by": "Automated technical validation",
+       "action": "draft -> validated"
+      },
+      {
+       "on": "2026-12-31T13:00:46.382Z",
+       "by": "Samra (site owner)",
+       "action": "released by the owner before educator review",
+       "note": "Samra asked on December 31, 2026 for all pull request 8 changes to go live. No educator has reviewed this content yet."
+      }
+     ]
+    }
+   ],
+   "live": {
+    "production": 1
+   },
+   "history": [
+    {
+     "on": "2026-12-31T13:00:46.382Z",
+     "by": "Samra (site owner)",
+     "action": "owner release",
+     "channel": "production",
+     "to": 1,
+     "note": "Samra asked on December 31, 2026 for all pull request 8 changes to go live. No educator has reviewed this content yet."
+    }
+   ]
+  },
+  "g3-math-problems": {
+   "versions": [
+    {
+     "version": 1,
+     "status": "validated",
+     "hash": "68f5e31147e2fd9d512fdd0f99f82558afd220497bd2d7514b06ddd1e5bcb937",
+     "courseVersion": 1,
+     "author": "Claude (engineering sample)",
+     "importedOn": "2026-12-31T04:40:12.951Z",
+     "log": [
+      {
+       "on": "2026-12-31T04:40:12.951Z",
+       "by": "Claude (engineering sample)",
+       "action": "imported as draft"
+      },
+      {
+       "on": "2026-12-31T04:40:14.243Z",
+       "by": "Automated technical validation",
+       "action": "draft -> validated"
+      },
+      {
+       "on": "2026-12-31T13:00:46.581Z",
+       "by": "Samra (site owner)",
+       "action": "released by the owner before educator review",
+       "note": "Samra asked on December 31, 2026 for all pull request 8 changes to go live. No educator has reviewed this content yet."
+      }
+     ]
+    }
+   ],
+   "live": {
+    "production": 1
+   },
+   "history": [
+    {
+     "on": "2026-12-31T13:00:46.581Z",
+     "by": "Samra (site owner)",
+     "action": "owner release",
+     "channel": "production",
+     "to": 1,
+     "note": "Samra asked on December 31, 2026 for all pull request 8 changes to go live. No educator has reviewed this content yet."
+    }
+   ]
+  },
+  "g3-math-area": {
+   "versions": [
+    {
+     "version": 1,
+     "status": "validated",
+     "hash": "cc2e766e7e0483d4dd8f8abec968612bae20c5274a0edcf992412202b53e3d23",
+     "courseVersion": 1,
+     "author": "Claude (engineering sample)",
+     "importedOn": "2026-12-31T04:40:12.951Z",
+     "log": [
+      {
+       "on": "2026-12-31T04:40:12.951Z",
+       "by": "Claude (engineering sample)",
+       "action": "imported as draft"
+      },
+      {
+       "on": "2026-12-31T04:40:14.459Z",
+       "by": "Automated technical validation",
+       "action": "draft -> validated"
+      },
+      {
+       "on": "2026-12-31T13:00:46.775Z",
+       "by": "Samra (site owner)",
+       "action": "released by the owner before educator review",
+       "note": "Samra asked on December 31, 2026 for all pull request 8 changes to go live. No educator has reviewed this content yet."
+      }
+     ]
+    }
+   ],
+   "live": {
+    "production": 1
+   },
+   "history": [
+    {
+     "on": "2026-12-31T13:00:46.775Z",
+     "by": "Samra (site owner)",
+     "action": "owner release",
+     "channel": "production",
+     "to": 1,
+     "note": "Samra asked on December 31, 2026 for all pull request 8 changes to go live. No educator has reviewed this content yet."
+    }
+   ]
+  }
+ }
+}

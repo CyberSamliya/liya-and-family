@@ -9,6 +9,7 @@ next-env.d.ts
 # Local learning previews and test output
 .preview/
 .learning-test/
+.staging/
 
 # Keep actual environment values and downloaded learner backups out of source.
 .env

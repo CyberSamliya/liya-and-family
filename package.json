@@ -10,7 +10,12 @@
     "test:learning": "tsc lib/learning-content.ts lib/learning-storage.ts lib/visual-learning.ts lib/report-link.ts lib/placement.ts lib/social-studies.ts lib/writing-lessons.ts lib/science-ohio.ts lib/amharic-fidel.ts lib/standards-map.ts lib/choice-pictures.ts lib/i18n.ts lib/amharic.ts --module commonjs --target es2020 --outDir .learning-test/lib --skipLibCheck && node tests/learning-content.cjs",
     "build:pages": "node scripts/build-pages.mjs",
     "test:visual": "npm run test:learning && npm run build:pages && node tests/visual-learning.cjs",
-    "test:phase-one": "npm run test:learning && npm run build:pages && node tests/phase-one.cjs"
+    "test:phase-one": "npm run test:learning && npm run build:pages && node tests/phase-one.cjs",
+    "test:curriculum": "node tests/curriculum.cjs",
+    "content": "node scripts/content.mjs",
+    "build:staging": "node scripts/build-staging.mjs",
+    "test:skills": "npm run build:staging && node tests/skills.browser.mjs",
+    "test:database": "node tests/database-rules.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.5",
@@ -21,10 +26,13 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
     "eslint": "^9",
     "eslint-config-next": "16.3.2",
     "jsdom": "30.1.2",

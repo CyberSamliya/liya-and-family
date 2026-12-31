@@ -1,0 +1,953 @@
+{
+ "skill": {
+  "id": "g3-math-arrays",
+  "unit": "g3-math-u1",
+  "order": 2,
+  "title": "Arrays",
+  "childGoal": "I can use rows and columns to multiply.",
+  "description": "See an array as equal rows, and write a multiplication equation for it.",
+  "standards": [
+   {
+    "id": "3.OA.1",
+    "source": "Ohio's Learning Standards for Mathematics",
+    "version": "2017"
+   },
+   {
+    "id": "3.OA.3",
+    "source": "Ohio's Learning Standards for Mathematics",
+    "version": "2017"
+   }
+  ],
+  "prerequisites": [
+   "g3-math-groups"
+  ],
+  "misconceptions": [
+   {
+    "id": "add-instead",
+    "description": "Adds rows and columns",
+    "response": "That adds the rows and the columns. Count the dots in one row, then count that many again for every row."
+   },
+   {
+    "id": "row-col",
+    "description": "Mixes up rows and columns",
+    "response": "Rows go across, like lines in a book. Columns go up and down."
+   },
+   {
+    "id": "count-off",
+    "description": "Misses a row or counts one twice",
+    "response": "You are one row away. Slide your finger under each row as you count."
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "g3-math-arrays-lesson",
+   "skill": "g3-math-arrays",
+   "legacyLessonId": "3-math-2",
+   "title": "Rows and columns",
+   "objectives": [
+    "Name the rows and columns in an array.",
+    "Write a multiplication equation for an array.",
+    "Build an array for an equation."
+   ],
+   "estimatedMinutes": 15,
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "What is an array?",
+     "text": "An array puts things in equal rows. Rows go across. Columns go up and down. Egg cartons and window panes are arrays."
+    },
+    {
+     "type": "model",
+     "model": {
+      "kind": "array",
+      "rows": 3,
+      "cols": 5
+     },
+     "caption": "This array has 3 rows with 5 in each row. We write 3 × 5 = 15."
+    },
+    {
+     "type": "text",
+     "heading": "Rows are equal groups",
+     "text": "Each row is one group. So an array with 4 rows of 6 is the same as 4 groups of 6."
+    },
+    {
+     "type": "example",
+     "problem": "Meskel flowers grow in 4 rows. Each row has 6 flowers. How many flowers are there?",
+     "steps": [
+      "4 rows means 4 groups.",
+      "Each row has 6.",
+      "Skip-count by sixes: 6, 12, 18, 24.",
+      "4 × 6 = 24 flowers."
+     ],
+     "model": {
+      "kind": "array",
+      "rows": 4,
+      "cols": 6
+     }
+    },
+    {
+     "type": "builder",
+     "prompt": "Build an array with 2 rows and 7 in each row.",
+     "kind": "array",
+     "rows": 2,
+     "cols": 7
+    }
+   ],
+   "remediation": [
+    {
+     "type": "text",
+     "heading": "One row at a time",
+     "text": "Cover the array with a paper. Slide the paper down to show one row. Count it. Show the next row and count on."
+    },
+    {
+     "type": "example",
+     "problem": "Count 3 rows of 4.",
+     "steps": [
+      "One row: 4.",
+      "Two rows: 8.",
+      "Three rows: 12.",
+      "So 3 × 4 = 12."
+     ],
+     "model": {
+      "kind": "array",
+      "rows": 3,
+      "cols": 4
+     }
+    },
+    {
+     "type": "model",
+     "model": {
+      "kind": "groups",
+      "groups": 3,
+      "each": 4
+     },
+     "caption": "The same 12 dots as 3 groups of 4. An array just lines the groups up."
+    }
+   ],
+   "enrichment": "You have 12 buttons. How many different arrays can you make? Write an equation for each one.",
+   "parentGuidance": "Point along a row and say \"one row\", then down and say \"one column\". Many children mix these up. Muffin tins, tiles and window panes make good real arrays.",
+   "offscreenActivity": "Use coins or beans to build 3 rows of 6. Write the equation. Then turn your paper sideways and write the new equation.",
+   "printable": {
+    "instructions": "Write how many rows, how many in each row, and the total."
+   },
+   "narration": {
+    "script": "An array puts things in equal rows. Rows go across. Columns go up and down. Three rows with five in each row is three times five. That makes fifteen."
+   },
+   "accessibilityNotes": "Every picture has a text description. The builder works with a keyboard and with large touch buttons. No question depends on color."
+  }
+ ],
+ "items": [
+  {
+   "id": "g3-math-arrays-guided-1",
+   "version": 1,
+   "use": "guided",
+   "standards": [
+    "3.OA.1",
+    "3.OA.3"
+   ],
+   "difficulty": 1,
+   "prompt": "How many dots are in this array?",
+   "model": {
+    "kind": "array",
+    "rows": 2,
+    "cols": 4
+   },
+   "hint": "Count one row. Then count on for the next row.",
+   "explanation": "2 rows of 4 make 8.",
+   "answerCheck": "2*4",
+   "format": "number",
+   "answer": 8,
+   "errors": [
+    {
+     "value": 6,
+     "misconception": "add-instead"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-arrays-guided-2",
+   "version": 1,
+   "use": "guided",
+   "standards": [
+    "3.OA.1",
+    "3.OA.3"
+   ],
+   "difficulty": 1,
+   "prompt": "How many rows does this array have?",
+   "model": {
+    "kind": "array",
+    "rows": 3,
+    "cols": 6
+   },
+   "hint": "Rows go across, like lines of writing.",
+   "explanation": "Rows go across. There are 3 of them.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "3"
+    },
+    {
+     "id": "b",
+     "text": "6",
+     "misconception": "row-col"
+    },
+    {
+     "id": "c",
+     "text": "9",
+     "misconception": "add-instead"
+    }
+   ],
+   "answer": "a"
+  },
+  {
+   "id": "g3-math-arrays-practice-1",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.OA.1",
+    "3.OA.3"
+   ],
+   "difficulty": 1,
+   "prompt": "Build an array for 4 × 3.",
+   "hint": "The first number is the number of rows.",
+   "explanation": "4 rows with 3 in each row make 12.",
+   "format": "build",
+   "kind": "array",
+   "rows": 4,
+   "cols": 3
+  },
+  {
+   "id": "g3-math-arrays-practice-2",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.OA.1",
+    "3.OA.3"
+   ],
+   "difficulty": 1,
+   "prompt": "5 rows of 4 stamps make how many stamps?",
+   "hint": "Skip-count by fours.",
+   "explanation": "4, 8, 12, 16, 20.",
+   "answerCheck": "5*4",
+   "format": "number",
+   "answer": 20,
+   "errors": [
+    {
+     "value": 9,
+     "misconception": "add-instead"
+    },
+    {
+     "value": 16,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-arrays-practice-3",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.OA.1",
+    "3.OA.3"
+   ],
+   "difficulty": 1,
+   "prompt": "Which equation matches this array?",
+   "model": {
+    "kind": "array",
+    "rows": 4,
+    "cols": 7
+   },
+   "hint": "Rows first, then how many in each row.",
+   "explanation": "4 rows with 7 in each row is 4 × 7.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "4 + 7",
+     "misconception": "add-instead"
+    },
+    {
+     "id": "b",
+     "text": "4 × 7"
+    },
+    {
+     "id": "c",
+     "text": "7 × 7",
+     "misconception": "row-col"
+    }
+   ],
+   "answer": "b"
+  },
+  {
+   "id": "g3-math-arrays-practice-4",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.OA.1",
+    "3.OA.3"
+   ],
+   "difficulty": 2,
+   "prompt": "Match each array to its total.",
+   "hint": "Skip-count by the number in each row.",
+   "explanation": "Multiply the rows by how many are in each row.",
+   "format": "match",
+   "pairs": [
+    {
+     "left": "2 rows of 8",
+     "right": "16"
+    },
+    {
+     "left": "3 rows of 6",
+     "right": "18"
+    },
+    {
+     "left": "5 rows of 3",
+     "right": "15"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-arrays-practice-5",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.OA.1",
+    "3.OA.3"
+   ],
+   "difficulty": 2,
+   "prompt": "A tray holds 3 rows of 9 cookies. How many cookies are there?",
+   "hint": "Three nines.",
+   "explanation": "9, 18, 27.",
+   "answerCheck": "3*9",
+   "format": "number",
+   "answer": 27,
+   "errors": [
+    {
+     "value": 12,
+     "misconception": "add-instead"
+    },
+    {
+     "value": 18,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-arrays-practice-6",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.OA.1",
+    "3.OA.3"
+   ],
+   "difficulty": 1,
+   "prompt": "Which array has 2 rows?",
+   "hint": "Count the lines that go across.",
+   "explanation": "Rows go across. Array 2 has 2 rows with 5 in each.",
+   "format": "picture",
+   "options": [
+    {
+     "id": "a",
+     "text": "Array 1",
+     "model": {
+      "kind": "array",
+      "rows": 5,
+      "cols": 2
+     },
+     "misconception": "row-col"
+    },
+    {
+     "id": "b",
+     "text": "Array 2",
+     "model": {
+      "kind": "array",
+      "rows": 2,
+      "cols": 5
+     }
+    },
+    {
+     "id": "c",
+     "text": "Array 3",
+     "model": {
+      "kind": "array",
+      "rows": 3,
+      "cols": 5
+     },
+     "misconception": "count-off"
+    }
+   ],
+   "answer": "b"
+  },
+  {
+   "id": "g3-math-arrays-check-a-1",
+   "version": 1,
+   "use": "check",
+   "form": "A",
+   "standards": [
+    "3.OA.1",
+    "3.OA.3"
+   ],
+   "difficulty": 1,
+   "prompt": "How many dots are in this array?",
+   "model": {
+    "kind": "array",
+    "rows": 3,
+    "cols": 7
+   },
+   "explanation": "3 rows of 7 make 21.",
+   "answerCheck": "3*7",
+   "format": "number",
+   "answer": 21,
+   "errors": [
+    {
+     "value": 10,
+     "misconception": "add-instead"
+    },
+    {
+     "value": 14,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-arrays-check-a-2",
+   "version": 1,
+   "use": "check",
+   "form": "A",
+   "standards": [
+    "3.OA.1",
+    "3.OA.3"
+   ],
+   "difficulty": 1,
+   "prompt": "An array has 5 rows with 2 in each row. Which equation matches?",
+   "explanation": "5 rows of 2 is 5 × 2.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "5 × 2"
+    },
+    {
+     "id": "b",
+     "text": "5 + 2",
+     "misconception": "add-instead"
+    },
+    {
+     "id": "c",
+     "text": "2 + 2",
+     "misconception": "count-off"
+    }
+   ],
+   "answer": "a"
+  },
+  {
+   "id": "g3-math-arrays-check-a-3",
+   "version": 1,
+   "use": "check",
+   "form": "A",
+   "standards": [
+    "3.OA.1",
+    "3.OA.3"
+   ],
+   "difficulty": 2,
+   "prompt": "Chairs are set in 6 rows with 4 chairs in each row. How many chairs are there?",
+   "explanation": "6 rows of 4 make 24.",
+   "answerCheck": "6*4",
+   "format": "number",
+   "answer": 24,
+   "errors": [
+    {
+     "value": 10,
+     "misconception": "add-instead"
+    },
+    {
+     "value": 20,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-arrays-check-a-4",
+   "version": 1,
+   "use": "check",
+   "form": "A",
+   "standards": [
+    "3.OA.1",
+    "3.OA.3"
+   ],
+   "difficulty": 2,
+   "prompt": "Which array shows 3 × 4?",
+   "explanation": "3 × 4 is 3 rows with 4 in each row.",
+   "format": "picture",
+   "options": [
+    {
+     "id": "a",
+     "text": "Array 1",
+     "model": {
+      "kind": "array",
+      "rows": 4,
+      "cols": 3
+     },
+     "misconception": "row-col"
+    },
+    {
+     "id": "b",
+     "text": "Array 2",
+     "model": {
+      "kind": "array",
+      "rows": 2,
+      "cols": 4
+     },
+     "misconception": "count-off"
+    },
+    {
+     "id": "c",
+     "text": "Array 3",
+     "model": {
+      "kind": "array",
+      "rows": 3,
+      "cols": 4
+     }
+    }
+   ],
+   "answer": "c"
+  },
+  {
+   "id": "g3-math-arrays-check-a-5",
+   "version": 1,
+   "use": "check",
+   "form": "A",
+   "standards": [
+    "3.OA.1",
+    "3.OA.3"
+   ],
+   "difficulty": 3,
+   "prompt": "Liben has 18 tiles and makes equal rows with none left over. Which rows could they make?",
+   "explanation": "3 × 6 = 18, so 3 rows of 6 use every tile.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "4 rows of 5",
+     "misconception": "count-off"
+    },
+    {
+     "id": "b",
+     "text": "3 rows of 6"
+    },
+    {
+     "id": "c",
+     "text": "9 rows of 9",
+     "misconception": "add-instead"
+    }
+   ],
+   "answer": "b"
+  },
+  {
+   "id": "g3-math-arrays-check-b-1",
+   "version": 1,
+   "use": "check",
+   "form": "B",
+   "standards": [
+    "3.OA.1",
+    "3.OA.3"
+   ],
+   "difficulty": 1,
+   "prompt": "How many dots are in this array?",
+   "model": {
+    "kind": "array",
+    "rows": 4,
+    "cols": 6
+   },
+   "explanation": "4 rows of 6 make 24.",
+   "answerCheck": "4*6",
+   "format": "number",
+   "answer": 24,
+   "errors": [
+    {
+     "value": 10,
+     "misconception": "add-instead"
+    },
+    {
+     "value": 18,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-arrays-check-b-2",
+   "version": 1,
+   "use": "check",
+   "form": "B",
+   "standards": [
+    "3.OA.1",
+    "3.OA.3"
+   ],
+   "difficulty": 1,
+   "prompt": "An array has 3 rows with 8 in each row. Which equation matches?",
+   "explanation": "3 rows of 8 is 3 × 8.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "3 + 8",
+     "misconception": "add-instead"
+    },
+    {
+     "id": "b",
+     "text": "8 + 8",
+     "misconception": "count-off"
+    },
+    {
+     "id": "c",
+     "text": "3 × 8"
+    }
+   ],
+   "answer": "c"
+  },
+  {
+   "id": "g3-math-arrays-check-b-3",
+   "version": 1,
+   "use": "check",
+   "form": "B",
+   "standards": [
+    "3.OA.1",
+    "3.OA.3"
+   ],
+   "difficulty": 2,
+   "prompt": "Seeds are planted in 5 rows with 7 seeds in each row. How many seeds are there?",
+   "explanation": "5 rows of 7 make 35.",
+   "answerCheck": "5*7",
+   "format": "number",
+   "answer": 35,
+   "errors": [
+    {
+     "value": 12,
+     "misconception": "add-instead"
+    },
+    {
+     "value": 28,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-arrays-check-b-4",
+   "version": 1,
+   "use": "check",
+   "form": "B",
+   "standards": [
+    "3.OA.1",
+    "3.OA.3"
+   ],
+   "difficulty": 2,
+   "prompt": "Which array shows 2 × 6?",
+   "explanation": "2 × 6 is 2 rows with 6 in each row.",
+   "format": "picture",
+   "options": [
+    {
+     "id": "a",
+     "text": "Array 1",
+     "model": {
+      "kind": "array",
+      "rows": 2,
+      "cols": 6
+     }
+    },
+    {
+     "id": "b",
+     "text": "Array 2",
+     "model": {
+      "kind": "array",
+      "rows": 6,
+      "cols": 2
+     },
+     "misconception": "row-col"
+    },
+    {
+     "id": "c",
+     "text": "Array 3",
+     "model": {
+      "kind": "array",
+      "rows": 3,
+      "cols": 6
+     },
+     "misconception": "count-off"
+    }
+   ],
+   "answer": "a"
+  },
+  {
+   "id": "g3-math-arrays-check-b-5",
+   "version": 1,
+   "use": "check",
+   "form": "B",
+   "standards": [
+    "3.OA.1",
+    "3.OA.3"
+   ],
+   "difficulty": 3,
+   "prompt": "Marta has 20 beads and makes equal rows with none left over. Which rows could they make?",
+   "explanation": "4 × 5 = 20, so 4 rows of 5 use every bead.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "4 rows of 5"
+    },
+    {
+     "id": "b",
+     "text": "3 rows of 6",
+     "misconception": "count-off"
+    },
+    {
+     "id": "c",
+     "text": "10 rows of 10",
+     "misconception": "add-instead"
+    }
+   ],
+   "answer": "a"
+  },
+  {
+   "id": "g3-math-arrays-unit-a-1",
+   "version": 1,
+   "use": "unit",
+   "form": "A",
+   "standards": [
+    "3.OA.1",
+    "3.OA.3"
+   ],
+   "difficulty": 2,
+   "prompt": "A garden has 7 rows with 3 plants in each row. How many plants are there?",
+   "explanation": "7 rows of 3 make 21.",
+   "answerCheck": "7*3",
+   "format": "number",
+   "answer": 21,
+   "errors": [
+    {
+     "value": 10,
+     "misconception": "add-instead"
+    },
+    {
+     "value": 18,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-arrays-unit-a-2",
+   "version": 1,
+   "use": "unit",
+   "form": "A",
+   "standards": [
+    "3.OA.1",
+    "3.OA.3"
+   ],
+   "difficulty": 2,
+   "prompt": "Build an array that shows 3 × 6.",
+   "explanation": "3 rows with 6 in each row.",
+   "format": "build",
+   "kind": "array",
+   "rows": 3,
+   "cols": 6
+  },
+  {
+   "id": "g3-math-arrays-unit-b-1",
+   "version": 1,
+   "use": "unit",
+   "form": "B",
+   "standards": [
+    "3.OA.1",
+    "3.OA.3"
+   ],
+   "difficulty": 2,
+   "prompt": "A sheet has 8 rows with 2 stickers in each row. How many stickers are there?",
+   "explanation": "8 rows of 2 make 16.",
+   "answerCheck": "8*2",
+   "format": "number",
+   "answer": 16,
+   "errors": [
+    {
+     "value": 10,
+     "misconception": "add-instead"
+    },
+    {
+     "value": 14,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-arrays-unit-b-2",
+   "version": 1,
+   "use": "unit",
+   "form": "B",
+   "standards": [
+    "3.OA.1",
+    "3.OA.3"
+   ],
+   "difficulty": 2,
+   "prompt": "Build an array that shows 4 × 5.",
+   "explanation": "4 rows with 5 in each row.",
+   "format": "build",
+   "kind": "array",
+   "rows": 4,
+   "cols": 5
+  },
+  {
+   "id": "g3-math-arrays-placement-1",
+   "version": 1,
+   "use": "placement",
+   "standards": [
+    "3.OA.1",
+    "3.OA.3"
+   ],
+   "difficulty": 1,
+   "prompt": "An array has 3 rows of 3. How many in all?",
+   "explanation": "3, 6, 9.",
+   "answerCheck": "3*3",
+   "format": "number",
+   "answer": 9,
+   "errors": [
+    {
+     "value": 6,
+     "misconception": "add-instead"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-arrays-placement-2",
+   "version": 1,
+   "use": "placement",
+   "standards": [
+    "3.OA.1",
+    "3.OA.3"
+   ],
+   "difficulty": 2,
+   "prompt": "Which array makes 14?",
+   "explanation": "2 × 7 = 14.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "2 rows of 7"
+    },
+    {
+     "id": "b",
+     "text": "7 rows of 7",
+     "misconception": "row-col"
+    },
+    {
+     "id": "c",
+     "text": "4 rows of 10",
+     "misconception": "add-instead"
+    }
+   ],
+   "answer": "a"
+  },
+  {
+   "id": "g3-math-arrays-retention-1",
+   "version": 1,
+   "use": "retention",
+   "standards": [
+    "3.OA.1",
+    "3.OA.3"
+   ],
+   "difficulty": 1,
+   "prompt": "How many dots are in this array?",
+   "model": {
+    "kind": "array",
+    "rows": 5,
+    "cols": 2
+   },
+   "explanation": "5 rows of 2 make 10.",
+   "answerCheck": "5*2",
+   "format": "number",
+   "answer": 10,
+   "errors": [
+    {
+     "value": 7,
+     "misconception": "add-instead"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-arrays-retention-2",
+   "version": 1,
+   "use": "retention",
+   "standards": [
+    "3.OA.1",
+    "3.OA.3"
+   ],
+   "difficulty": 2,
+   "prompt": "6 rows of 6 desks make how many desks?",
+   "explanation": "6 rows of 6 make 36.",
+   "answerCheck": "6*6",
+   "format": "number",
+   "answer": 36,
+   "errors": [
+    {
+     "value": 12,
+     "misconception": "add-instead"
+    },
+    {
+     "value": 30,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-arrays-retention-3",
+   "version": 1,
+   "use": "retention",
+   "standards": [
+    "3.OA.1",
+    "3.OA.3"
+   ],
+   "difficulty": 2,
+   "prompt": "Which tells how many are in each row of a 4 × 9 array?",
+   "explanation": "4 rows with 9 in each row.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "4",
+     "misconception": "row-col"
+    },
+    {
+     "id": "b",
+     "text": "9"
+    },
+    {
+     "id": "c",
+     "text": "13",
+     "misconception": "add-instead"
+    }
+   ],
+   "answer": "b"
+  },
+  {
+   "id": "g3-math-arrays-challenge-1",
+   "version": 1,
+   "use": "challenge",
+   "standards": [
+    "3.OA.1",
+    "3.OA.3"
+   ],
+   "difficulty": 3,
+   "prompt": "An array has 4 rows. The total is 32. How many are in each row?",
+   "explanation": "4 × 8 = 32, so each row has 8.",
+   "answerCheck": "32/4",
+   "format": "number",
+   "answer": 8,
+   "errors": [
+    {
+     "value": 28,
+     "misconception": "add-instead"
+    }
+   ]
+  }
+ ]
+}

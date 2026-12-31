@@ -1,0 +1,1030 @@
+{
+ "skill": {
+  "id": "g3-math-area",
+  "unit": "g3-math-u3",
+  "order": 2,
+  "title": "Area",
+  "childGoal": "I can find the area of a rectangle.",
+  "description": "Cover a rectangle with square units, and multiply side lengths to find its area.",
+  "standards": [
+   {
+    "id": "3.MD.5",
+    "source": "Ohio's Learning Standards for Mathematics",
+    "version": "2017"
+   },
+   {
+    "id": "3.MD.6",
+    "source": "Ohio's Learning Standards for Mathematics",
+    "version": "2017"
+   },
+   {
+    "id": "3.MD.7",
+    "source": "Ohio's Learning Standards for Mathematics",
+    "version": "2017"
+   }
+  ],
+  "prerequisites": [
+   "g3-math-arrays",
+   "g3-math-properties"
+  ],
+  "misconceptions": [
+   {
+    "id": "perimeter",
+    "description": "Finds the distance around instead of the space inside",
+    "response": "That is the distance around the outside. Area is the number of squares that cover the inside."
+   },
+   {
+    "id": "add-sides",
+    "description": "Adds two sides",
+    "response": "That adds two sides. Think of rows of squares: rows times how many in each row."
+   },
+   {
+    "id": "count-off",
+    "description": "Misses a row of squares",
+    "response": "You are one row away. Count the squares row by row."
+   },
+   {
+    "id": "gaps",
+    "description": "Leaves gaps or overlaps when covering a shape",
+    "response": "Squares must touch with no gaps and no overlaps, or the count will be wrong."
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "g3-math-area-lesson",
+   "skill": "g3-math-area",
+   "legacyLessonId": "3-math-4",
+   "title": "Cover it with squares",
+   "objectives": [
+    "Say what area measures.",
+    "Count square units with no gaps or overlaps.",
+    "Multiply side lengths to find area."
+   ],
+   "estimatedMinutes": 15,
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "What is area?",
+     "text": "Area is how much flat space a shape covers. We measure it with squares that are all the same size. The squares must fit with no gaps and no overlaps."
+    },
+    {
+     "type": "model",
+     "model": {
+      "kind": "area",
+      "rows": 3,
+      "cols": 5,
+      "showTiles": true
+     },
+     "caption": "This rectangle is covered by 3 rows of 5 squares. Its area is 15 square units."
+    },
+    {
+     "type": "text",
+     "heading": "Multiply the sides",
+     "text": "The squares make an array. One side tells how many rows. The other side tells how many in each row. So area is one side times the other side."
+    },
+    {
+     "type": "example",
+     "problem": "A mat is 4 feet wide and 6 feet long. What is its area?",
+     "steps": [
+      "Picture 4 rows with 6 squares in each row.",
+      "4 × 6 = 24.",
+      "The area is 24 square feet."
+     ],
+     "model": {
+      "kind": "area",
+      "rows": 4,
+      "cols": 6,
+      "showTiles": true
+     }
+    },
+    {
+     "type": "example",
+     "problem": "Find the area of a 3 by 7 rectangle by splitting it.",
+     "steps": [
+      "Split 7 into 5 and 2.",
+      "3 × 5 = 15 and 3 × 2 = 6.",
+      "15 + 6 = 21 square units."
+     ],
+     "model": {
+      "kind": "area",
+      "rows": 3,
+      "cols": 7,
+      "showTiles": true,
+      "splitAfterCol": 5
+     }
+    }
+   ],
+   "remediation": [
+    {
+     "type": "text",
+     "heading": "Inside or around?",
+     "text": "Area is the inside. Think of painting a wall or covering a floor. The distance around the edge is something different, called perimeter."
+    },
+    {
+     "type": "example",
+     "problem": "Count the squares in a 2 by 4 rectangle.",
+     "steps": [
+      "Row one has 4 squares.",
+      "Row two has 4 more. That makes 8.",
+      "The area is 8 square units."
+     ],
+     "model": {
+      "kind": "area",
+      "rows": 2,
+      "cols": 4,
+      "showTiles": true
+     }
+    },
+    {
+     "type": "model",
+     "model": {
+      "kind": "array",
+      "rows": 2,
+      "cols": 4
+     },
+     "caption": "The same 8 as dots. A rectangle of squares is an array."
+    }
+   ],
+   "enrichment": "Draw two different rectangles that both have an area of 12 square units. Do they have the same distance around?",
+   "parentGuidance": "Floor tiles, grid paper and window panes are good for counting squares. If your child adds the sides, ask \"How many squares are in one row? How many rows?\"",
+   "offscreenActivity": "Cut out 12 paper squares of the same size. Make three different rectangles that use all 12. Write the side lengths for each.",
+   "printable": {
+    "instructions": "Find each area. Write square units in your answer."
+   },
+   "narration": {
+    "script": "Area is how much flat space a shape covers. We measure it with squares. Three rows of five squares cover fifteen square units. Three times five is fifteen."
+   },
+   "accessibilityNotes": "Every picture has a text description. The builder works with a keyboard and with large touch buttons. No question depends on color."
+  }
+ ],
+ "items": [
+  {
+   "id": "g3-math-area-guided-1",
+   "version": 1,
+   "use": "guided",
+   "standards": [
+    "3.MD.5",
+    "3.MD.6",
+    "3.MD.7"
+   ],
+   "difficulty": 1,
+   "prompt": "How many square units cover this rectangle?",
+   "model": {
+    "kind": "area",
+    "rows": 2,
+    "cols": 6,
+    "showTiles": true
+   },
+   "hint": "Count one row, then count on.",
+   "explanation": "2 rows of 6 squares make 12.",
+   "answerCheck": "2*6",
+   "format": "number",
+   "answer": 12,
+   "unit": "square units",
+   "errors": [
+    {
+     "value": 8,
+     "misconception": "add-sides"
+    },
+    {
+     "value": 16,
+     "misconception": "perimeter"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-area-guided-2",
+   "version": 1,
+   "use": "guided",
+   "standards": [
+    "3.MD.5",
+    "3.MD.6",
+    "3.MD.7"
+   ],
+   "difficulty": 1,
+   "prompt": "What does area measure?",
+   "hint": "Think of covering a floor.",
+   "explanation": "Area measures the space inside, in square units.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "The distance around a shape",
+     "misconception": "perimeter"
+    },
+    {
+     "id": "b",
+     "text": "The flat space a shape covers"
+    },
+    {
+     "id": "c",
+     "text": "How tall a shape is",
+     "misconception": "add-sides"
+    }
+   ],
+   "answer": "b"
+  },
+  {
+   "id": "g3-math-area-practice-1",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.MD.5",
+    "3.MD.6",
+    "3.MD.7"
+   ],
+   "difficulty": 1,
+   "prompt": "A rectangle is 3 units by 4 units. What is its area?",
+   "hint": "Multiply the two sides.",
+   "explanation": "3 rows of 4 make 12.",
+   "answerCheck": "3*4",
+   "format": "number",
+   "answer": 12,
+   "unit": "square units",
+   "errors": [
+    {
+     "value": 7,
+     "misconception": "add-sides"
+    },
+    {
+     "value": 14,
+     "misconception": "perimeter"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-area-practice-2",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.MD.5",
+    "3.MD.6",
+    "3.MD.7"
+   ],
+   "difficulty": 1,
+   "prompt": "What is the area of this rectangle?",
+   "model": {
+    "kind": "area",
+    "rows": 4,
+    "cols": 5,
+    "showTiles": true
+   },
+   "hint": "4 rows of 5.",
+   "explanation": "4 × 5 = 20.",
+   "answerCheck": "4*5",
+   "format": "number",
+   "answer": 20,
+   "unit": "square units",
+   "errors": [
+    {
+     "value": 9,
+     "misconception": "add-sides"
+    },
+    {
+     "value": 18,
+     "misconception": "perimeter"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-area-practice-3",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.MD.5",
+    "3.MD.6",
+    "3.MD.7"
+   ],
+   "difficulty": 1,
+   "prompt": "Which way of covering a shape gives the right area?",
+   "hint": "Every bit is covered exactly once.",
+   "explanation": "No gaps and no overlaps.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Squares with small gaps between them",
+     "misconception": "gaps"
+    },
+    {
+     "id": "b",
+     "text": "Squares that touch and do not overlap"
+    },
+    {
+     "id": "c",
+     "text": "Squares that overlap a little",
+     "misconception": "gaps"
+    }
+   ],
+   "answer": "b"
+  },
+  {
+   "id": "g3-math-area-practice-4",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.MD.5",
+    "3.MD.6",
+    "3.MD.7"
+   ],
+   "difficulty": 2,
+   "prompt": "Match each rectangle to its area.",
+   "hint": "Multiply the sides.",
+   "explanation": "Multiply the side lengths.",
+   "format": "match",
+   "pairs": [
+    {
+     "left": "2 by 9",
+     "right": "18 square units"
+    },
+    {
+     "left": "5 by 5",
+     "right": "25 square units"
+    },
+    {
+     "left": "4 by 7",
+     "right": "28 square units"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-area-practice-5",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.MD.5",
+    "3.MD.6",
+    "3.MD.7"
+   ],
+   "difficulty": 2,
+   "prompt": "A wall is 6 feet wide and 8 feet tall. What is its area?",
+   "hint": "6 × 8 is 6 × 5 and 6 × 3.",
+   "explanation": "6 × 8 = 48 square feet.",
+   "answerCheck": "6*8",
+   "format": "number",
+   "answer": 48,
+   "unit": "square feet",
+   "errors": [
+    {
+     "value": 14,
+     "misconception": "add-sides"
+    },
+    {
+     "value": 28,
+     "misconception": "perimeter"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-area-practice-6",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.MD.5",
+    "3.MD.6",
+    "3.MD.7"
+   ],
+   "difficulty": 1,
+   "prompt": "Which rectangle has an area of 10 square units?",
+   "hint": "Count the squares in each one.",
+   "explanation": "2 × 5 = 10.",
+   "format": "picture",
+   "options": [
+    {
+     "id": "a",
+     "text": "Rectangle 1",
+     "model": {
+      "kind": "area",
+      "rows": 3,
+      "cols": 4,
+      "showTiles": true
+     },
+     "misconception": "perimeter"
+    },
+    {
+     "id": "b",
+     "text": "Rectangle 2",
+     "model": {
+      "kind": "area",
+      "rows": 2,
+      "cols": 5,
+      "showTiles": true
+     }
+    },
+    {
+     "id": "c",
+     "text": "Rectangle 3",
+     "model": {
+      "kind": "area",
+      "rows": 5,
+      "cols": 5,
+      "showTiles": true
+     },
+     "misconception": "add-sides"
+    }
+   ],
+   "answer": "b"
+  },
+  {
+   "id": "g3-math-area-check-a-1",
+   "version": 1,
+   "use": "check",
+   "form": "A",
+   "standards": [
+    "3.MD.5",
+    "3.MD.6",
+    "3.MD.7"
+   ],
+   "difficulty": 1,
+   "prompt": "What is the area of this rectangle?",
+   "model": {
+    "kind": "area",
+    "rows": 3,
+    "cols": 6,
+    "showTiles": true
+   },
+   "explanation": "3 rows of 6 make 18.",
+   "answerCheck": "3*6",
+   "format": "number",
+   "answer": 18,
+   "unit": "square units",
+   "errors": [
+    {
+     "value": 9,
+     "misconception": "add-sides"
+    },
+    {
+     "value": 12,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-area-check-a-2",
+   "version": 1,
+   "use": "check",
+   "form": "A",
+   "standards": [
+    "3.MD.5",
+    "3.MD.6",
+    "3.MD.7"
+   ],
+   "difficulty": 1,
+   "prompt": "Which unit is used for area?",
+   "explanation": "Area is counted in squares.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Feet",
+     "misconception": "perimeter"
+    },
+    {
+     "id": "b",
+     "text": "Square feet"
+    },
+    {
+     "id": "c",
+     "text": "Hours",
+     "misconception": "add-sides"
+    }
+   ],
+   "answer": "b"
+  },
+  {
+   "id": "g3-math-area-check-a-3",
+   "version": 1,
+   "use": "check",
+   "form": "A",
+   "standards": [
+    "3.MD.5",
+    "3.MD.6",
+    "3.MD.7"
+   ],
+   "difficulty": 2,
+   "prompt": "A rug is 5 feet by 7 feet. What is its area?",
+   "explanation": "5 × 7 = 35.",
+   "answerCheck": "5*7",
+   "format": "number",
+   "answer": 35,
+   "unit": "square feet",
+   "errors": [
+    {
+     "value": 12,
+     "misconception": "add-sides"
+    },
+    {
+     "value": 24,
+     "misconception": "perimeter"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-area-check-a-4",
+   "version": 1,
+   "use": "check",
+   "form": "A",
+   "standards": [
+    "3.MD.5",
+    "3.MD.6",
+    "3.MD.7"
+   ],
+   "difficulty": 2,
+   "prompt": "A rectangle is split into a 4 by 5 part and a 4 by 3 part. What is the whole area?",
+   "model": {
+    "kind": "area",
+    "rows": 4,
+    "cols": 8,
+    "showTiles": true,
+    "splitAfterCol": 5
+   },
+   "explanation": "20 + 12 = 32.",
+   "answerCheck": "4*5+4*3",
+   "format": "number",
+   "answer": 32,
+   "unit": "square units",
+   "errors": [
+    {
+     "value": 20,
+     "misconception": "count-off"
+    },
+    {
+     "value": 16,
+     "misconception": "add-sides"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-area-check-a-5",
+   "version": 1,
+   "use": "check",
+   "form": "A",
+   "standards": [
+    "3.MD.5",
+    "3.MD.6",
+    "3.MD.7"
+   ],
+   "difficulty": 3,
+   "prompt": "Zara says a 2 by 8 and a 4 by 4 rectangle have the same area. Is this true?",
+   "explanation": "2 × 8 = 16 and 4 × 4 = 16.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Yes. Both are 16 square units"
+    },
+    {
+     "id": "b",
+     "text": "No. The sides are different, so the areas are different",
+     "misconception": "perimeter"
+    },
+    {
+     "id": "c",
+     "text": "No. 2 + 8 is 10 and 4 + 4 is 8",
+     "misconception": "add-sides"
+    }
+   ],
+   "answer": "a"
+  },
+  {
+   "id": "g3-math-area-check-b-1",
+   "version": 1,
+   "use": "check",
+   "form": "B",
+   "standards": [
+    "3.MD.5",
+    "3.MD.6",
+    "3.MD.7"
+   ],
+   "difficulty": 1,
+   "prompt": "What is the area of this rectangle?",
+   "model": {
+    "kind": "area",
+    "rows": 2,
+    "cols": 7,
+    "showTiles": true
+   },
+   "explanation": "2 rows of 7 make 14.",
+   "answerCheck": "2*7",
+   "format": "number",
+   "answer": 14,
+   "unit": "square units",
+   "errors": [
+    {
+     "value": 9,
+     "misconception": "add-sides"
+    },
+    {
+     "value": 7,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-area-check-b-2",
+   "version": 1,
+   "use": "check",
+   "form": "B",
+   "standards": [
+    "3.MD.5",
+    "3.MD.6",
+    "3.MD.7"
+   ],
+   "difficulty": 1,
+   "prompt": "What can you count to find the area of a floor?",
+   "explanation": "Area counts squares that cover the inside.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Square tiles that cover it"
+    },
+    {
+     "id": "b",
+     "text": "Steps around the edge",
+     "misconception": "perimeter"
+    },
+    {
+     "id": "c",
+     "text": "The number of walls",
+     "misconception": "add-sides"
+    }
+   ],
+   "answer": "a"
+  },
+  {
+   "id": "g3-math-area-check-b-3",
+   "version": 1,
+   "use": "check",
+   "form": "B",
+   "standards": [
+    "3.MD.5",
+    "3.MD.6",
+    "3.MD.7"
+   ],
+   "difficulty": 2,
+   "prompt": "A poster is 4 feet by 9 feet. What is its area?",
+   "explanation": "4 × 9 = 36.",
+   "answerCheck": "4*9",
+   "format": "number",
+   "answer": 36,
+   "unit": "square feet",
+   "errors": [
+    {
+     "value": 13,
+     "misconception": "add-sides"
+    },
+    {
+     "value": 26,
+     "misconception": "perimeter"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-area-check-b-4",
+   "version": 1,
+   "use": "check",
+   "form": "B",
+   "standards": [
+    "3.MD.5",
+    "3.MD.6",
+    "3.MD.7"
+   ],
+   "difficulty": 2,
+   "prompt": "A rectangle is split into a 3 by 5 part and a 3 by 4 part. What is the whole area?",
+   "model": {
+    "kind": "area",
+    "rows": 3,
+    "cols": 9,
+    "showTiles": true,
+    "splitAfterCol": 5
+   },
+   "explanation": "15 + 12 = 27.",
+   "answerCheck": "3*5+3*4",
+   "format": "number",
+   "answer": 27,
+   "unit": "square units",
+   "errors": [
+    {
+     "value": 15,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-area-check-b-5",
+   "version": 1,
+   "use": "check",
+   "form": "B",
+   "standards": [
+    "3.MD.5",
+    "3.MD.6",
+    "3.MD.7"
+   ],
+   "difficulty": 3,
+   "prompt": "Amen says a 3 by 8 and a 4 by 6 rectangle have the same area. Is this true?",
+   "explanation": "3 × 8 = 24 and 4 × 6 = 24.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "No. 3 + 8 is 11 and 4 + 6 is 10",
+     "misconception": "add-sides"
+    },
+    {
+     "id": "b",
+     "text": "No. The sides are different, so the areas are different",
+     "misconception": "perimeter"
+    },
+    {
+     "id": "c",
+     "text": "Yes. Both are 24 square units"
+    }
+   ],
+   "answer": "c"
+  },
+  {
+   "id": "g3-math-area-unit-a-1",
+   "version": 1,
+   "use": "unit",
+   "form": "A",
+   "standards": [
+    "3.MD.5",
+    "3.MD.6",
+    "3.MD.7"
+   ],
+   "difficulty": 2,
+   "prompt": "A garden bed is 3 meters by 9 meters. What is its area?",
+   "explanation": "3 × 9 = 27.",
+   "answerCheck": "3*9",
+   "format": "number",
+   "answer": 27,
+   "unit": "square meters",
+   "errors": [
+    {
+     "value": 12,
+     "misconception": "add-sides"
+    },
+    {
+     "value": 24,
+     "misconception": "perimeter"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-area-unit-a-2",
+   "version": 1,
+   "use": "unit",
+   "form": "A",
+   "standards": [
+    "3.MD.5",
+    "3.MD.6",
+    "3.MD.7"
+   ],
+   "difficulty": 2,
+   "prompt": "A rectangle has an area of 24 square units. One side is 4 units. How long is the other side?",
+   "explanation": "4 × 6 = 24.",
+   "answerCheck": "24/4",
+   "format": "number",
+   "answer": 6,
+   "unit": "units",
+   "errors": [
+    {
+     "value": 5,
+     "misconception": "count-off"
+    },
+    {
+     "value": 20,
+     "misconception": "add-sides"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-area-unit-b-1",
+   "version": 1,
+   "use": "unit",
+   "form": "B",
+   "standards": [
+    "3.MD.5",
+    "3.MD.6",
+    "3.MD.7"
+   ],
+   "difficulty": 2,
+   "prompt": "A table is 4 feet by 8 feet. What is its area?",
+   "explanation": "4 × 8 = 32.",
+   "answerCheck": "4*8",
+   "format": "number",
+   "answer": 32,
+   "unit": "square feet",
+   "errors": [
+    {
+     "value": 12,
+     "misconception": "add-sides"
+    },
+    {
+     "value": 24,
+     "misconception": "perimeter"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-area-unit-b-2",
+   "version": 1,
+   "use": "unit",
+   "form": "B",
+   "standards": [
+    "3.MD.5",
+    "3.MD.6",
+    "3.MD.7"
+   ],
+   "difficulty": 2,
+   "prompt": "A rectangle has an area of 30 square units. One side is 5 units. How long is the other side?",
+   "explanation": "5 × 6 = 30.",
+   "answerCheck": "30/5",
+   "format": "number",
+   "answer": 6,
+   "unit": "units",
+   "errors": [
+    {
+     "value": 5,
+     "misconception": "count-off"
+    },
+    {
+     "value": 25,
+     "misconception": "add-sides"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-area-placement-1",
+   "version": 1,
+   "use": "placement",
+   "standards": [
+    "3.MD.5",
+    "3.MD.6",
+    "3.MD.7"
+   ],
+   "difficulty": 1,
+   "prompt": "How many squares cover this shape?",
+   "model": {
+    "kind": "area",
+    "rows": 2,
+    "cols": 3,
+    "showTiles": true
+   },
+   "explanation": "2 rows of 3 make 6.",
+   "answerCheck": "2*3",
+   "format": "number",
+   "answer": 6,
+   "unit": "square units",
+   "errors": [
+    {
+     "value": 5,
+     "misconception": "add-sides"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-area-placement-2",
+   "version": 1,
+   "use": "placement",
+   "standards": [
+    "3.MD.5",
+    "3.MD.6",
+    "3.MD.7"
+   ],
+   "difficulty": 2,
+   "prompt": "A rectangle is 5 units by 6 units. What is its area?",
+   "explanation": "5 × 6 = 30.",
+   "answerCheck": "5*6",
+   "format": "number",
+   "answer": 30,
+   "unit": "square units",
+   "errors": [
+    {
+     "value": 11,
+     "misconception": "add-sides"
+    },
+    {
+     "value": 22,
+     "misconception": "perimeter"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-area-retention-1",
+   "version": 1,
+   "use": "retention",
+   "standards": [
+    "3.MD.5",
+    "3.MD.6",
+    "3.MD.7"
+   ],
+   "difficulty": 1,
+   "prompt": "What is the area of this square?",
+   "model": {
+    "kind": "area",
+    "rows": 4,
+    "cols": 4,
+    "showTiles": true
+   },
+   "explanation": "4 rows of 4 make 16.",
+   "answerCheck": "4*4",
+   "format": "number",
+   "answer": 16,
+   "unit": "square units",
+   "errors": [
+    {
+     "value": 8,
+     "misconception": "add-sides"
+    },
+    {
+     "value": 12,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-area-retention-2",
+   "version": 1,
+   "use": "retention",
+   "standards": [
+    "3.MD.5",
+    "3.MD.6",
+    "3.MD.7"
+   ],
+   "difficulty": 2,
+   "prompt": "A field is 7 meters by 6 meters. What is its area?",
+   "explanation": "7 × 6 = 42.",
+   "answerCheck": "7*6",
+   "format": "number",
+   "answer": 42,
+   "unit": "square meters",
+   "errors": [
+    {
+     "value": 13,
+     "misconception": "add-sides"
+    },
+    {
+     "value": 26,
+     "misconception": "perimeter"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-area-retention-3",
+   "version": 1,
+   "use": "retention",
+   "standards": [
+    "3.MD.5",
+    "3.MD.6",
+    "3.MD.7"
+   ],
+   "difficulty": 2,
+   "prompt": "Which question is about area?",
+   "explanation": "Covering a flat space is area.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "How long is the fence around the yard?",
+     "misconception": "perimeter"
+    },
+    {
+     "id": "b",
+     "text": "How much carpet covers the floor?"
+    },
+    {
+     "id": "c",
+     "text": "How tall is the door?",
+     "misconception": "add-sides"
+    }
+   ],
+   "answer": "b"
+  },
+  {
+   "id": "g3-math-area-challenge-1",
+   "version": 1,
+   "use": "challenge",
+   "standards": [
+    "3.MD.5",
+    "3.MD.6",
+    "3.MD.7"
+   ],
+   "difficulty": 3,
+   "prompt": "An L shape is made from a 3 by 4 rectangle and a 2 by 5 rectangle that touch but do not overlap. What is its area?",
+   "explanation": "12 + 10 = 22 square units.",
+   "answerCheck": "3*4+2*5",
+   "format": "number",
+   "answer": 22,
+   "unit": "square units",
+   "errors": [
+    {
+     "value": 14,
+     "misconception": "add-sides"
+    }
+   ]
+  }
+ ]
+}

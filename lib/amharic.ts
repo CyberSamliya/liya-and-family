@@ -7,6 +7,7 @@ export const am: Record<string, string> = {
  "Three children writing, counting blocks, and exploring a plant. The center girl wears Ethiopian traditional dress.": "ሦስት ልጆች ሲጽፉ፣ ኩቦችን ሲቆጥሩ እና ተክል ሲመረምሩ። መሃል ያለችው ልጅ የኢትዮጵያ ባህላዊ ልብስ ለብሳለች።",
  // Subjects, levels and days (from lesson data)
  "Math": "ሒሳብ", "Reading": "ንባብ", "Writing": "ጽሕፈት", "Science": "ሳይንስ", "Social Studies": "ማኅበራዊ ጥናት", "Amharic": "አማርኛ",
+ "New for Grade 3 math:": "ለ3ኛ ክፍል ሒሳብ አዲስ፦", "Lessons, practice and skill checks for multiplication and division.": "የማባዛትና የማካፈል ትምህርቶች፣ ልምምዶችና የክህሎት መፈተሻዎች።", "Open the skill path": "የክህሎት መንገዱን ይክፈቱ",
  "Preschool": "ቅድመ መደበኛ", "Kindergarten": "ኬጂ", "Grade 1": "1ኛ ክፍል", "Grade 2": "2ኛ ክፍል", "Grade 3": "3ኛ ክፍል", "Grade 4": "4ኛ ክፍል", "Grade 5": "5ኛ ክፍል", "Grade 6": "6ኛ ክፍል",
  "Pre-K": "ቅድመ", "K": "ኬጂ",
  "Play, notice, and explore": "ተጫወት፣ አስተውል፣ አስስ", "Build a strong beginning": "ጠንካራ ጅምር ገንባ", "Read and count with confidence": "በልበ ሙሉነት አንብብ፣ ቁጠር", "Connect ideas": "ሐሳቦችን አገናኝ", "Grow independent thinking": "ራስህን ችለህ ማሰብ አዳብር", "Explain how and why": "እንዴትና ለምን እንደሆነ አስረዳ", "Reason and support ideas": "አመዛዝን፣ ሐሳብህን በማስረጃ አስደግፍ", "Prepare for the next chapter": "ለሚቀጥለው ምዕራፍ ተዘጋጅ",

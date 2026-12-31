@@ -1,0 +1,27 @@
+{
+ "id": "g3-math",
+ "grade": "3",
+ "subject": "Math",
+ "title": "Grade 3 math: multiplication and division",
+ "description": "Equal groups, arrays, shortcuts, division, missing numbers, story problems and area.",
+ "units": [
+  {
+   "id": "g3-math-u1",
+   "title": "Multiplication ideas",
+   "description": "Equal groups, arrays and shortcuts.",
+   "order": 1
+  },
+  {
+   "id": "g3-math-u2",
+   "title": "Division ideas",
+   "description": "Sharing, grouping and missing numbers.",
+   "order": 2
+  },
+  {
+   "id": "g3-math-u3",
+   "title": "Use it",
+   "description": "Story problems and area.",
+   "order": 3
+  }
+ ]
+}

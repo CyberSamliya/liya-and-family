@@ -113,3 +113,8 @@
 .account-help{font-size:.95rem;line-height:1.6;max-width:38rem}.welcome-subject.amharic{background:#eee5f6}.welcome-subject.amharic>.ui-icon{width:64px;height:64px;margin:auto}.sidebar-parent-tools label{display:flex;gap:.5rem;align-items:flex-start}.sidebar-parent-tools p{font-size:.85rem;line-height:1.5}.sidebar-parent-tools input{flex:none;width:18px;height:18px}
 
 .approved-match .sidebar-parent-tools label{display:flex;grid-template-columns:none;align-items:flex-start;width:100%;min-width:0;gap:8px;padding:8px;font-size:14px}.approved-match .sidebar-parent-tools label span{min-width:0;overflow-wrap:anywhere}.approved-match .sidebar-parent-tools input[type=checkbox]{width:18px;min-width:18px;max-width:18px;height:18px;margin:4px 0;flex:0 0 18px}.approved-match .sidebar-parent-tools p{padding:0 8px;overflow-wrap:anywhere;max-width:100%}
+/* Phones: the first card's picture sits under the button instead of on top of the title. */
+@media(max-width:620px){.approved-match .continue-card{flex-direction:column;align-items:flex-start;min-height:0}.approved-match .continue-card>div:first-child{width:100%}.approved-match .continue-card .continue-art{position:static;transform:none;width:100%;max-width:240px;height:auto;margin:6px auto 0}}
+.pilot-link{background:#fff2d6;color:#4f3204;border-radius:12px;padding:14px 18px;margin:0 0 20px;font-size:15px}.pilot-link a{color:#61218b;font-weight:700}
+/* Wider screens: the title and the picture each get their own column, so they cannot meet at any width. */
+@media(min-width:621px){.approved-match .continue-card>div:first-child{flex:1 1 0;width:auto;min-width:min-content}.approved-match .continue-card .continue-art{position:static;transform:none;flex:0 1 36%;width:36%;min-width:0}}

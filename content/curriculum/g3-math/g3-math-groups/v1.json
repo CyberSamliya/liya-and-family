@@ -1,0 +1,922 @@
+{
+ "skill": {
+  "id": "g3-math-groups",
+  "unit": "g3-math-u1",
+  "order": 1,
+  "title": "Equal groups",
+  "childGoal": "I can use multiplication to count equal groups.",
+  "description": "Read a × b as a groups with b in each group, and find the total.",
+  "standards": [
+   {
+    "id": "3.OA.1",
+    "source": "Ohio's Learning Standards for Mathematics",
+    "version": "2017"
+   }
+  ],
+  "prerequisites": [],
+  "misconceptions": [
+   {
+    "id": "add-instead",
+    "description": "Adds the two numbers instead of counting equal groups",
+    "response": "That adds the two numbers. Multiplication counts groups: put the second number inside every group, then count them all."
+   },
+   {
+    "id": "swap-roles",
+    "description": "Mixes up the number of groups and the size of each group",
+    "response": "Check which number tells how many groups and which tells how many are in each group."
+   },
+   {
+    "id": "count-off",
+    "description": "Counts one group too many or too few",
+    "response": "You are one group away. Touch each group once as you skip-count."
+   },
+   {
+    "id": "unequal",
+    "description": "Uses groups that are not the same size",
+    "response": "Multiplication needs equal groups. Every group must hold the same number."
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "g3-math-groups-lesson",
+   "skill": "g3-math-groups",
+   "legacyLessonId": "3-math",
+   "title": "Equal groups at the coffee table",
+   "objectives": [
+    "Describe a picture as a number of equal groups.",
+    "Write a multiplication equation for equal groups.",
+    "Find the total by skip-counting."
+   ],
+   "estimatedMinutes": 15,
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Equal groups",
+     "text": "Groups are equal when each one has the same number of things. Three plates with 4 pieces of bread each are equal groups. Two plates with 4 and one plate with 2 are not."
+    },
+    {
+     "type": "model",
+     "model": {
+      "kind": "groups",
+      "groups": 3,
+      "each": 4
+     },
+     "caption": "Here are 3 groups with 4 in each group. We write 3 × 4 and say \"3 groups of 4\"."
+    },
+    {
+     "type": "text",
+     "heading": "What the numbers mean",
+     "text": "In 3 × 4, the first number tells how many groups. The second number tells how many are in each group. The × sign can be read as \"groups of\"."
+    },
+    {
+     "type": "example",
+     "problem": "Abeba sets out 5 trays. Each tray holds 3 coffee cups. How many cups are there?",
+     "steps": [
+      "There are 5 groups. Each group has 3 cups.",
+      "Write 5 × 3.",
+      "Skip-count by threes, once for each tray: 3, 6, 9, 12, 15.",
+      "5 × 3 = 15. There are 15 cups."
+     ],
+     "model": {
+      "kind": "groups",
+      "groups": 5,
+      "each": 3
+     }
+    },
+    {
+     "type": "builder",
+     "prompt": "Build 4 groups with 2 in each group. Then count them all.",
+     "kind": "groups",
+     "rows": 4,
+     "cols": 2
+    }
+   ],
+   "remediation": [
+    {
+     "type": "text",
+     "heading": "Try it as jumps",
+     "text": "You can also think of equal groups as jumps on a number line. Every jump is the same size. The number of jumps is the number of groups."
+    },
+    {
+     "type": "model",
+     "model": {
+      "kind": "numberline",
+      "step": 4,
+      "jumps": 3
+     },
+     "caption": "3 jumps of 4 land on 12, so 3 × 4 = 12."
+    },
+    {
+     "type": "example",
+     "problem": "What is 4 × 2?",
+     "steps": [
+      "Make 4 jumps. Each jump is 2 long.",
+      "Land on 2, then 4, then 6, then 8.",
+      "4 × 2 = 8."
+     ],
+     "model": {
+      "kind": "numberline",
+      "step": 2,
+      "jumps": 4
+     }
+    }
+   ],
+   "enrichment": "Find something at home that comes in equal groups, such as shoes in pairs or eggs in rows. Write two different multiplication equations for things you find.",
+   "parentGuidance": "Ask \"How many groups? How many in each group?\" before asking for the total. If your child adds the two numbers, build the groups with beans or spoons and count them together.",
+   "offscreenActivity": "Put 3 beans into each of 4 cups. Say the matching sentence, \"4 groups of 3 make 12\", and write 4 × 3 = 12.",
+   "printable": {
+    "instructions": "Circle the groups, then write a multiplication equation for each one."
+   },
+   "narration": {
+    "script": "Groups are equal when each one has the same number of things. In three times four, there are three groups, and each group has four. Count them all: four, eight, twelve. Three times four equals twelve."
+   },
+   "accessibilityNotes": "Every picture has a text description. The builder works with a keyboard and with large touch buttons. No question depends on color."
+  }
+ ],
+ "items": [
+  {
+   "id": "g3-math-groups-guided-1",
+   "version": 1,
+   "use": "guided",
+   "standards": [
+    "3.OA.1"
+   ],
+   "difficulty": 1,
+   "prompt": "How many dots are in 3 groups of 5?",
+   "model": {
+    "kind": "groups",
+    "groups": 3,
+    "each": 5
+   },
+   "hint": "Count by fives, once for each group.",
+   "explanation": "Count by fives three times: 5, 10, 15.",
+   "answerCheck": "3*5",
+   "format": "number",
+   "answer": 15,
+   "errors": [
+    {
+     "value": 8,
+     "misconception": "add-instead"
+    },
+    {
+     "value": 10,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-groups-guided-2",
+   "version": 1,
+   "use": "guided",
+   "standards": [
+    "3.OA.1"
+   ],
+   "difficulty": 1,
+   "prompt": "Which equation matches the picture?",
+   "model": {
+    "kind": "groups",
+    "groups": 2,
+    "each": 6
+   },
+   "hint": "Say it aloud: how many groups, and how many in each?",
+   "explanation": "There are 2 groups with 6 in each, so it is 2 × 6.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "2 + 6",
+     "misconception": "add-instead"
+    },
+    {
+     "id": "b",
+     "text": "2 × 6"
+    },
+    {
+     "id": "c",
+     "text": "6 × 6",
+     "misconception": "swap-roles"
+    }
+   ],
+   "answer": "b"
+  },
+  {
+   "id": "g3-math-groups-practice-1",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.OA.1"
+   ],
+   "difficulty": 1,
+   "prompt": "Build 3 groups with 4 in each group.",
+   "hint": "Set the number of groups first.",
+   "explanation": "Three equal groups of 4 make 12.",
+   "format": "build",
+   "kind": "groups",
+   "rows": 3,
+   "cols": 4
+  },
+  {
+   "id": "g3-math-groups-practice-2",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.OA.1"
+   ],
+   "difficulty": 2,
+   "prompt": "4 bags hold 6 oranges each. How many oranges are there?",
+   "hint": "Skip-count by sixes.",
+   "explanation": "4 groups of 6: 6, 12, 18, 24.",
+   "answerCheck": "4*6",
+   "format": "number",
+   "answer": 24,
+   "errors": [
+    {
+     "value": 10,
+     "misconception": "add-instead"
+    },
+    {
+     "value": 18,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-groups-practice-3",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.OA.1"
+   ],
+   "difficulty": 1,
+   "prompt": "What does the 7 mean in 2 × 7?",
+   "hint": "Read it as \"2 groups of 7\".",
+   "explanation": "The second number tells how many are in each group.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "There are 7 groups",
+     "misconception": "swap-roles"
+    },
+    {
+     "id": "b",
+     "text": "There are 7 in each group"
+    },
+    {
+     "id": "c",
+     "text": "The total is 7",
+     "misconception": "add-instead"
+    }
+   ],
+   "answer": "b"
+  },
+  {
+   "id": "g3-math-groups-practice-4",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.OA.1"
+   ],
+   "difficulty": 1,
+   "prompt": "Match each picture sentence to its equation.",
+   "hint": "Find the number of groups first.",
+   "explanation": "The number of groups comes first, then how many are in each group.",
+   "format": "match",
+   "pairs": [
+    {
+     "left": "5 groups of 2",
+     "right": "5 × 2"
+    },
+    {
+     "left": "2 groups of 4",
+     "right": "2 × 4"
+    },
+    {
+     "left": "4 groups of 5",
+     "right": "4 × 5"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-groups-practice-5",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.OA.1"
+   ],
+   "difficulty": 2,
+   "prompt": "Which one can be written as a single multiplication?",
+   "hint": "Look for groups that are all the same size.",
+   "explanation": "Only equal groups can be written as one multiplication: 3 × 3.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Plates with 3, 3 and 2 rolls",
+     "misconception": "unequal"
+    },
+    {
+     "id": "b",
+     "text": "Plates with 3, 3 and 3 rolls"
+    },
+    {
+     "id": "c",
+     "text": "Plates with 1, 2 and 3 rolls",
+     "misconception": "unequal"
+    }
+   ],
+   "answer": "b"
+  },
+  {
+   "id": "g3-math-groups-practice-6",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.OA.1"
+   ],
+   "difficulty": 1,
+   "prompt": "3 + 3 + 3 + 3 + 3 + 3 is the same as 6 × 3. What is the total?",
+   "hint": "Skip-count by threes, 6 times.",
+   "explanation": "Six threes: 3, 6, 9, 12, 15, 18.",
+   "answerCheck": "6*3",
+   "format": "number",
+   "answer": 18,
+   "errors": [
+    {
+     "value": 9,
+     "misconception": "add-instead"
+    },
+    {
+     "value": 15,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-groups-check-a-1",
+   "version": 1,
+   "use": "check",
+   "form": "A",
+   "standards": [
+    "3.OA.1"
+   ],
+   "difficulty": 1,
+   "prompt": "How many dots are there in all?",
+   "model": {
+    "kind": "groups",
+    "groups": 2,
+    "each": 6
+   },
+   "explanation": "2 groups of 6 make 12.",
+   "answerCheck": "2*6",
+   "format": "number",
+   "answer": 12,
+   "errors": [
+    {
+     "value": 8,
+     "misconception": "add-instead"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-groups-check-a-2",
+   "version": 1,
+   "use": "check",
+   "form": "A",
+   "standards": [
+    "3.OA.1"
+   ],
+   "difficulty": 1,
+   "prompt": "Which means \"5 groups of 4\"?",
+   "explanation": "Groups of is written with ×: 5 × 4.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "5 + 4",
+     "misconception": "add-instead"
+    },
+    {
+     "id": "b",
+     "text": "4 + 4 + 4 + 4",
+     "misconception": "count-off"
+    },
+    {
+     "id": "c",
+     "text": "5 × 4"
+    }
+   ],
+   "answer": "c"
+  },
+  {
+   "id": "g3-math-groups-check-a-3",
+   "version": 1,
+   "use": "check",
+   "form": "A",
+   "standards": [
+    "3.OA.1"
+   ],
+   "difficulty": 2,
+   "prompt": "Dawit packs 3 boxes with 8 pencils in each box. How many pencils does he pack?",
+   "explanation": "3 groups of 8: 8, 16, 24.",
+   "answerCheck": "3*8",
+   "format": "number",
+   "answer": 24,
+   "errors": [
+    {
+     "value": 11,
+     "misconception": "add-instead"
+    },
+    {
+     "value": 16,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-groups-check-a-4",
+   "version": 1,
+   "use": "check",
+   "form": "A",
+   "standards": [
+    "3.OA.1"
+   ],
+   "difficulty": 2,
+   "prompt": "Which picture shows 4 × 2?",
+   "explanation": "4 × 2 means 4 groups with 2 in each group.",
+   "format": "picture",
+   "options": [
+    {
+     "id": "a",
+     "text": "Picture 1",
+     "model": {
+      "kind": "groups",
+      "groups": 2,
+      "each": 4
+     },
+     "misconception": "swap-roles"
+    },
+    {
+     "id": "b",
+     "text": "Picture 2",
+     "model": {
+      "kind": "groups",
+      "groups": 4,
+      "each": 2
+     }
+    },
+    {
+     "id": "c",
+     "text": "Picture 3",
+     "model": {
+      "kind": "groups",
+      "groups": 4,
+      "each": 4
+     },
+     "misconception": "count-off"
+    }
+   ],
+   "answer": "b"
+  },
+  {
+   "id": "g3-math-groups-check-a-5",
+   "version": 1,
+   "use": "check",
+   "form": "A",
+   "standards": [
+    "3.OA.1"
+   ],
+   "difficulty": 3,
+   "prompt": "Sara says 4 × 5 is 9. What went wrong?",
+   "explanation": "4 + 5 = 9, but 4 groups of 5 make 20.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "She added 4 and 5 instead of making 4 groups of 5"
+    },
+    {
+     "id": "b",
+     "text": "She counted one group too many",
+     "misconception": "count-off"
+    },
+    {
+     "id": "c",
+     "text": "Nothing. 4 × 5 is 9",
+     "misconception": "add-instead"
+    }
+   ],
+   "answer": "a"
+  },
+  {
+   "id": "g3-math-groups-check-b-1",
+   "version": 1,
+   "use": "check",
+   "form": "B",
+   "standards": [
+    "3.OA.1"
+   ],
+   "difficulty": 1,
+   "prompt": "How many dots are there in all?",
+   "model": {
+    "kind": "groups",
+    "groups": 5,
+    "each": 3
+   },
+   "explanation": "5 groups of 3 make 15.",
+   "answerCheck": "5*3",
+   "format": "number",
+   "answer": 15,
+   "errors": [
+    {
+     "value": 8,
+     "misconception": "add-instead"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-groups-check-b-2",
+   "version": 1,
+   "use": "check",
+   "form": "B",
+   "standards": [
+    "3.OA.1"
+   ],
+   "difficulty": 1,
+   "prompt": "Which means \"3 groups of 7\"?",
+   "explanation": "Groups of is written with ×: 3 × 7.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "3 × 7"
+    },
+    {
+     "id": "b",
+     "text": "3 + 7",
+     "misconception": "add-instead"
+    },
+    {
+     "id": "c",
+     "text": "7 + 7",
+     "misconception": "count-off"
+    }
+   ],
+   "answer": "a"
+  },
+  {
+   "id": "g3-math-groups-check-b-3",
+   "version": 1,
+   "use": "check",
+   "form": "B",
+   "standards": [
+    "3.OA.1"
+   ],
+   "difficulty": 2,
+   "prompt": "Hana fills 4 jars with 7 spoons of spice each. How many spoons does she use?",
+   "explanation": "4 groups of 7: 7, 14, 21, 28.",
+   "answerCheck": "4*7",
+   "format": "number",
+   "answer": 28,
+   "errors": [
+    {
+     "value": 11,
+     "misconception": "add-instead"
+    },
+    {
+     "value": 21,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-groups-check-b-4",
+   "version": 1,
+   "use": "check",
+   "form": "B",
+   "standards": [
+    "3.OA.1"
+   ],
+   "difficulty": 2,
+   "prompt": "Which picture shows 3 × 5?",
+   "explanation": "3 × 5 means 3 groups with 5 in each group.",
+   "format": "picture",
+   "options": [
+    {
+     "id": "a",
+     "text": "Picture 1",
+     "model": {
+      "kind": "groups",
+      "groups": 5,
+      "each": 3
+     },
+     "misconception": "swap-roles"
+    },
+    {
+     "id": "b",
+     "text": "Picture 2",
+     "model": {
+      "kind": "groups",
+      "groups": 3,
+      "each": 3
+     },
+     "misconception": "count-off"
+    },
+    {
+     "id": "c",
+     "text": "Picture 3",
+     "model": {
+      "kind": "groups",
+      "groups": 3,
+      "each": 5
+     }
+    }
+   ],
+   "answer": "c"
+  },
+  {
+   "id": "g3-math-groups-check-b-5",
+   "version": 1,
+   "use": "check",
+   "form": "B",
+   "standards": [
+    "3.OA.1"
+   ],
+   "difficulty": 3,
+   "prompt": "Noah says 6 × 3 is 9. What went wrong?",
+   "explanation": "6 + 3 = 9, but 6 groups of 3 make 18.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Nothing. 6 × 3 is 9",
+     "misconception": "add-instead"
+    },
+    {
+     "id": "b",
+     "text": "He added 6 and 3 instead of making 6 groups of 3"
+    },
+    {
+     "id": "c",
+     "text": "He counted one group too few",
+     "misconception": "count-off"
+    }
+   ],
+   "answer": "b"
+  },
+  {
+   "id": "g3-math-groups-unit-a-1",
+   "version": 1,
+   "use": "unit",
+   "form": "A",
+   "standards": [
+    "3.OA.1"
+   ],
+   "difficulty": 2,
+   "prompt": "5 tables have 6 chairs each. How many chairs are there?",
+   "explanation": "5 groups of 6 make 30.",
+   "answerCheck": "5*6",
+   "format": "number",
+   "answer": 30,
+   "errors": [
+    {
+     "value": 11,
+     "misconception": "add-instead"
+    },
+    {
+     "value": 24,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-groups-unit-a-2",
+   "version": 1,
+   "use": "unit",
+   "form": "A",
+   "standards": [
+    "3.OA.1"
+   ],
+   "difficulty": 2,
+   "prompt": "In 8 × 2, which number tells how many groups?",
+   "explanation": "The first number tells how many groups: 8 groups of 2.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "8"
+    },
+    {
+     "id": "b",
+     "text": "2",
+     "misconception": "swap-roles"
+    },
+    {
+     "id": "c",
+     "text": "10",
+     "misconception": "add-instead"
+    }
+   ],
+   "answer": "a"
+  },
+  {
+   "id": "g3-math-groups-unit-b-1",
+   "version": 1,
+   "use": "unit",
+   "form": "B",
+   "standards": [
+    "3.OA.1"
+   ],
+   "difficulty": 2,
+   "prompt": "6 vans carry 5 people each. How many people is that?",
+   "explanation": "6 groups of 5 make 30.",
+   "answerCheck": "6*5",
+   "format": "number",
+   "answer": 30,
+   "errors": [
+    {
+     "value": 11,
+     "misconception": "add-instead"
+    },
+    {
+     "value": 25,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-groups-unit-b-2",
+   "version": 1,
+   "use": "unit",
+   "form": "B",
+   "standards": [
+    "3.OA.1"
+   ],
+   "difficulty": 2,
+   "prompt": "In 3 × 9, which number tells how many are in each group?",
+   "explanation": "The second number tells how many are in each group.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "3",
+     "misconception": "swap-roles"
+    },
+    {
+     "id": "b",
+     "text": "12",
+     "misconception": "add-instead"
+    },
+    {
+     "id": "c",
+     "text": "9"
+    }
+   ],
+   "answer": "c"
+  },
+  {
+   "id": "g3-math-groups-placement-1",
+   "version": 1,
+   "use": "placement",
+   "standards": [
+    "3.OA.1"
+   ],
+   "difficulty": 1,
+   "prompt": "2 groups of 5 make how many?",
+   "explanation": "Two fives make 10.",
+   "answerCheck": "2*5",
+   "format": "number",
+   "answer": 10,
+   "errors": [
+    {
+     "value": 7,
+     "misconception": "add-instead"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-groups-placement-2",
+   "version": 1,
+   "use": "placement",
+   "standards": [
+    "3.OA.1"
+   ],
+   "difficulty": 2,
+   "prompt": "Which picture sentence matches 3 × 6?",
+   "explanation": "3 × 6 means 3 groups of 6.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "3 and 6 more",
+     "misconception": "add-instead"
+    },
+    {
+     "id": "b",
+     "text": "3 groups with 6 in each"
+    },
+    {
+     "id": "c",
+     "text": "6 groups with 6 in each",
+     "misconception": "swap-roles"
+    }
+   ],
+   "answer": "b"
+  },
+  {
+   "id": "g3-math-groups-retention-1",
+   "version": 1,
+   "use": "retention",
+   "standards": [
+    "3.OA.1"
+   ],
+   "difficulty": 1,
+   "prompt": "4 groups of 4 make how many?",
+   "explanation": "4, 8, 12, 16.",
+   "answerCheck": "4*4",
+   "format": "number",
+   "answer": 16,
+   "errors": [
+    {
+     "value": 8,
+     "misconception": "add-instead"
+    },
+    {
+     "value": 12,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-groups-retention-2",
+   "version": 1,
+   "use": "retention",
+   "standards": [
+    "3.OA.1"
+   ],
+   "difficulty": 2,
+   "prompt": "Which equals 7 + 7 + 7?",
+   "explanation": "Three sevens is 3 × 7.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "7 + 3",
+     "misconception": "add-instead"
+    },
+    {
+     "id": "b",
+     "text": "3 × 7"
+    },
+    {
+     "id": "c",
+     "text": "7 × 7",
+     "misconception": "swap-roles"
+    }
+   ],
+   "answer": "b"
+  },
+  {
+   "id": "g3-math-groups-retention-3",
+   "version": 1,
+   "use": "retention",
+   "standards": [
+    "3.OA.1"
+   ],
+   "difficulty": 2,
+   "prompt": "A flower has 5 petals. How many petals do 5 flowers have?",
+   "explanation": "5 groups of 5 make 25.",
+   "answerCheck": "5*5",
+   "format": "number",
+   "answer": 25,
+   "errors": [
+    {
+     "value": 10,
+     "misconception": "add-instead"
+    },
+    {
+     "value": 20,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-groups-challenge-1",
+   "version": 1,
+   "use": "challenge",
+   "standards": [
+    "3.OA.1"
+   ],
+   "difficulty": 3,
+   "prompt": "Write your own story problem for 6 × 4. Then solve it.",
+   "explanation": "One example: 6 bikes have 4 stickers each. 6 × 4 = 24 stickers.",
+   "format": "parent",
+   "rubric": [
+    "The story has 6 equal groups.",
+    "Each group has 4.",
+    "The answer is 24 and matches the story."
+   ]
+  }
+ ]
+}

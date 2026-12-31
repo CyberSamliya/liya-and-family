@@ -1,0 +1,15 @@
+// Compares candidate questions with every public question, live and retired, and with the sample banks.
+// It flags wording and structure only; a person decides. Usage: node scripts/overlap.mjs <candidate.json> [out.json]
+import { buildSync } from 'esbuild'; import { createRequire } from 'node:module'; import { readFileSync, writeFileSync } from 'node:fs'; import { resolve } from 'node:path';
+buildSync({ stdin: { contents: "export { allLessons } from './lib/learning-content'; export { promptKey } from './lib/curriculum/validate';", resolveDir: process.cwd(), loader: 'ts' }, bundle: true, platform: 'node', format: 'cjs', outfile: '.preview/overlap.cjs', logLevel: 'error' });
+const { allLessons, promptKey } = createRequire(import.meta.url)(resolve('.preview/overlap.cjs')), file = process.argv[2], d = JSON.parse(readFileSync(file, 'utf8'));
+const items = (d.items ?? d.bundles.flatMap(b => b.items)).map(i => ({ id: i.item_id ?? i.id, prompt: i.prompt, options: i.options, key: i.answer_key ?? i.answer }));
+const pub = allLessons.flatMap(l => l.questions.map((q, n) => ({ ref: `${l.id}#q${String(n + 1).padStart(2, '0')}`, prompt: q.prompt })));
+const sample = JSON.parse(readFileSync('content/imports/g3-math-pilot.json', 'utf8')).bundles.flatMap(b => b.items).map(i => ({ ref: i.id, prompt: i.prompt }));
+const mask = s => promptKey(s).replace(/\d+/g, '#'), stop = new Set('a an the of in is are there each how many what which to and do does if you can with on at it'.split(' '));
+const words = s => new Set(mask(s).split(/[^\p{L}#×÷]+/u).filter(w => w && !stop.has(w))), jac = (a, b) => { let n = 0; for (const x of a) if (b.has(x)) n++; return n / (a.size + b.size - n || 1); };
+const near = (p, pool) => pool.map(q => ({ ref: q.ref, prompt: q.prompt, score: +jac(words(p), words(q.prompt)).toFixed(2) })).sort((a, b) => b.score - a.score).slice(0, 2);
+const out = items.map(i => { const right = i.options?.find(o => o.id === i.key)?.text ?? '', rest = (i.options ?? []).filter(o => o.id !== i.key).map(o => o.text.length); return { id: i.id, key: i.key, exact: pub.filter(q => promptKey(q.prompt) === promptKey(i.prompt)).map(q => q.ref), sameExceptNumbers: pub.filter(q => mask(q.prompt) === mask(i.prompt)).map(q => q.ref), nearestPublic: near(i.prompt, pub), nearestSample: near(i.prompt, sample), rightAnswerLengthVsLongestOther: rest.length ? +(right.length / Math.max(...rest)).toFixed(2) : null }; });
+const keys = {}; items.forEach(i => { keys[i.key] = (keys[i.key] || 0) + 1; });
+const report = { file, publicQuestions: pub.length, candidates: items.length, exactMatches: out.filter(o => o.exact.length).length, sameExceptNumbers: out.filter(o => o.sameExceptNumbers.length).length, keys, items: out };
+if (process.argv[3]) writeFileSync(process.argv[3], JSON.stringify(report, null, 1)); console.log(JSON.stringify({ ...report, items: undefined })); for (const o of out) console.log(o.id, o.key, 'len', o.rightAnswerLengthVsLongestOther, '|', o.nearestPublic.map(n => `${n.ref} ${n.score}`).join(', '), '| sample', o.nearestSample[0].ref, o.nearestSample[0].score);
