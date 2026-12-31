@@ -14,7 +14,8 @@
     "test:curriculum": "node tests/curriculum.cjs",
     "content": "node scripts/content.mjs",
     "build:staging": "node scripts/build-staging.mjs",
-    "test:skills": "npm run build:staging && node tests/skills.browser.mjs"
+    "test:skills": "npm run build:staging && node tests/skills.browser.mjs",
+    "test:database": "node tests/database-rules.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.5",
