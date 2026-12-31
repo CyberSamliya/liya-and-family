@@ -3,10 +3,11 @@ import { useId } from "react";
 import ReadAloud from "@/app/learn/read-aloud";
 import type { Response } from "@/lib/curriculum/engine";
 import { describe } from "@/lib/curriculum/engine";
+import { fractionWords } from "@/lib/curriculum/pictures";
 import type { Item } from "@/lib/curriculum/schema";
 import ModelView, { Builder } from "./model-view";
 
-export const speakable = (s: string) => s.replace(/×/g, " times ").replace(/÷/g, " divided by ").replace(/−/g, " minus ").replace(/=/g, " equals ").replace(/\?\s+times/g, "what number times").replace(/equals\s+\?/g, "equals what");
+export const speakable = (s: string) => s.replace(/(\d) (\d{1,2}\/\d{1,2})\b/g, "$1 and $2").replace(/\b(\d{1,2})\/(\d{1,2})\b(?!\/)/g, (_, a, b) => fractionWords(Number(a), Number(b))).replace(/×/g, " times ").replace(/÷/g, " divided by ").replace(/−/g, " minus ").replace(/=/g, " equals ").replace(/\?\s+times/g, "what number times").replace(/equals\s+\?/g, "equals what");
 /** A fixed shuffle from the question's own id, so the order never gives the answer away and never jumps around. */
 export function shuffled<T>(list: T[], seed: string): T[] {
   let n = 7; for (const c of seed) n = (n * 31 + c.charCodeAt(0)) >>> 0;
@@ -16,9 +17,9 @@ export function shuffled<T>(list: T[], seed: string): T[] {
 export function startResponse(item: Item): Response | undefined { return item.format === "order" ? shuffled(item.steps, item.id) : item.format === "build" ? { rows: 1, cols: 1 } : item.format === "match" ? item.pairs.map(() => "") : undefined; }
 
 function audio(item: Item) {
-  const parts = [item.readAloud || speakable(item.prompt)]; if (item.model) parts.push(describe(item.model));
+  const parts = [item.readAloud || speakable(item.prompt)]; if (item.model) parts.push(speakable(describe(item.model)));
   if (item.format === "choice") parts.push(...item.options.map((o, i) => `${"ABCDEF"[i]}. ${speakable(o.text)}`));
-  if (item.format === "picture") parts.push(...item.options.map(o => `${o.text}. ${describe(o.model)}`));
+  if (item.format === "picture") parts.push(...item.options.map(o => `${speakable(o.text)}. ${speakable(describe(o.model))}`));
   return parts.join(". ");
 }
 export default function Question({ item, value, onChange, locked = false }: { item: Item; value: Response | undefined; onChange: (r: Response) => void; locked?: boolean }) {

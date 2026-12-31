@@ -116,7 +116,7 @@ function main() {
     for (const c of courses()) { const reg = loadRegistry(c), p = publish(reg, ch, { preview: !!o.preview, builtOn: now }, { bundle: (s, v) => readBundle(reg, s, v), course: v => readCourse(reg, v) }); if (!p) { console.log(`${c}: nothing is live in ${ch}`); continue; } mkdirSync(out, { recursive: true }); writeFileSync(join(out, `${c}.json`), JSON.stringify(p)); console.log(`${c}: ${p.bundles.length} skills written for ${ch}`); }
     return;
   }
-  if (command === "schema") { const dir = need(o.out, "--out"); mkdirSync(dir, { recursive: true }); for (const [name, s] of [["lesson-package", fullPackageSchema], ["assessment-item", itemSchema]] as const) { const f = join(dir, `${name}.schema.json`); writeFileSync(f, JSON.stringify({ title: `Ewket Kids ${name}, version ${SCHEMA_VERSION}`, ...z.toJSONSchema(s, { io: "input" }) }, null, 1) + "\n"); console.log(`Wrote ${f}`); } return; }
+  if (command === "schema") { const dir = need(o.out, "--out"); mkdirSync(dir, { recursive: true }); for (const [name, s] of [["lesson-package", fullPackageSchema], ["assessment-item", itemSchema]] as const) { const f = join(dir, `${name}.schema.json`); writeFileSync(f, JSON.stringify({ title: `Ewket Kids ${name}, version ${SCHEMA_VERSION}`, ...z.toJSONSchema(s, { io: "input", reused: "ref" }) }, null, 1) + "\n"); console.log(`Wrote ${f}`); } return; }
   console.log(HELP); if (command) process.exitCode = 1;
 }
 try { main(); } catch (e) { console.error(`Stopped: ${(e as Error).message}`); process.exitCode = 1; }

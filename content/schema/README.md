@@ -7,6 +7,7 @@ Reviewed lessons and questions go into Ewket Kids as data. No website code chang
 | `lesson-package.schema.json` | JSON Schema for a full package: course, skills, lessons and questions |
 | `assessment-item.schema.json` | JSON Schema for one question, for any bank |
 | `example-package.json` | A complete, valid package for one skill. Copy its shape |
+| `example-pictures.json` | One example of each picture for time, money, measuring, graphs, fractions and shapes |
 | `example-questions.csv` | A valid sheet that adds questions to a skill that already exists |
 
 The example content is an engineering sample. No educator has reviewed it.
@@ -37,7 +38,21 @@ A package has one `course` and a list of `bundles`. A bundle is one skill with i
 | Printable, narration, accessibility | `printable`, `narration`, `accessibilityNotes` |
 | Pictures or sound | `media` with `alt`, `creator`, `license`; audio needs a transcript, video also needs captions |
 
-Most pictures need no file. Describe them with numbers, such as `{"kind":"array","rows":3,"cols":5}`, and the site draws them and writes the text description. Kinds: `groups`, `array`, `area`, `numberline`, `bar`.
+Most pictures need no file. Describe them with numbers, such as `{"kind":"array","rows":3,"cols":5}`, and the site draws them and writes the text description. The importer refuses a picture that cannot be read, such as a bar that ends between two lines.
+
+| Topic | Kinds |
+|---|---|
+| Multiplication, division, area | `groups`, `array`, `area`, `areaparts`, `numberline`, `bar`, `facttable` |
+| Rounding, adding, subtracting | `markedline`, `jumpline` |
+| Fractions | `fraction` (bars or circles), `fractionline` |
+| Time and money | `clock`, `money` |
+| Measuring | `ruler`, `beaker`, `scale` |
+| Graphs | `picturegraph`, `bargraph`, `lineplot` |
+| Shapes and perimeter | `polygon` |
+
+`example-pictures.json` has a working example of each newer kind. The text description says what a child can see, not the answer: a clock says where the hands point, not the time. Coins show a letter and a name. Set `showAmounts` to print what they are worth.
+
+Two cautions. A `polygon` description lists square corners, equal sides and parallel sides when `showMarks` is on, so turn it off if finding those is the question. Not every shape fits the grid exactly: the importer warns when two sides or a corner only look equal or square. Always look at the preview on the content check page too: long side labels in a tight corner can touch.
 
 ### Question banks
 
