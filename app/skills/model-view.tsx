@@ -2,11 +2,14 @@
 import { useId, useState } from "react";
 import { describe } from "@/lib/curriculum/engine";
 import type { Model } from "@/lib/curriculum/schema";
+import Picture from "./pictures";
 
 const PURPLE = "#61218b", LEAF = "#17685f", CLAY = "#b4552d", INK = "#351053", SOFT = "#f3e9fb";
 /** Draws a picture from its numbers. Color is only decoration; shape, position and the text description carry the meaning. */
 export default function ModelView({ model, small = false, label }: { model: Model; small?: boolean; label?: string }) {
-  const name = label ?? describe(model); let w = 0, h = 0, body: React.ReactNode = null; const p: React.ReactNode[] = [];
+  const name = label ?? describe(model);
+  if (model.kind !== "groups" && model.kind !== "array" && model.kind !== "area" && model.kind !== "numberline" && model.kind !== "bar") return <Picture model={model} small={small} name={name} />;
+  let w = 0, h = 0, body: React.ReactNode = null; const p: React.ReactNode[] = [];
   if (model.kind === "groups") {
     // Dots sit in woven baskets, up to four across.
     const inner = model.each <= 3 ? model.each : model.each <= 8 ? 4 : 4, rows = Math.ceil(model.each / inner), bw = Math.max(inner, 2) * 20 + 20, bh = rows * 20 + 22, across = Math.min(model.groups, model.groups <= 4 ? 4 : model.groups <= 6 ? 3 : 4);

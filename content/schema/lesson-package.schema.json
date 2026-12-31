@@ -52,9 +52,7 @@
    "type": "object",
    "properties": {
     "id": {
-     "type": "string",
-     "maxLength": 60,
-     "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+     "$ref": "#/$defs/__schema0"
     },
     "grade": {
      "type": "string",
@@ -94,36 +92,7 @@
      "minItems": 1,
      "type": "array",
      "items": {
-      "type": "object",
-      "properties": {
-       "id": {
-        "type": "string",
-        "maxLength": 60,
-        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-       },
-       "title": {
-        "type": "string",
-        "minLength": 1,
-        "maxLength": 80
-       },
-       "description": {
-        "type": "string",
-        "minLength": 1,
-        "maxLength": 300
-       },
-       "order": {
-        "type": "integer",
-        "minimum": 1,
-        "maximum": 9007199254740991
-       }
-      },
-      "required": [
-       "id",
-       "title",
-       "description",
-       "order"
-      ],
-      "additionalProperties": false
+      "$ref": "#/$defs/__schema1"
      }
     }
    },
@@ -142,3644 +111,7 @@
    "maxItems": 40,
    "type": "array",
    "items": {
-    "type": "object",
-    "properties": {
-     "skill": {
-      "type": "object",
-      "properties": {
-       "id": {
-        "type": "string",
-        "maxLength": 60,
-        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-       },
-       "unit": {
-        "type": "string",
-        "maxLength": 60,
-        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-       },
-       "order": {
-        "type": "integer",
-        "minimum": 1,
-        "maximum": 9007199254740991
-       },
-       "title": {
-        "type": "string",
-        "minLength": 1,
-        "maxLength": 80
-       },
-       "childGoal": {
-        "type": "string",
-        "minLength": 1,
-        "maxLength": 160,
-        "description": "Starts with I can"
-       },
-       "description": {
-        "type": "string",
-        "minLength": 1,
-        "maxLength": 400
-       },
-       "standards": {
-        "minItems": 1,
-        "type": "array",
-        "items": {
-         "type": "object",
-         "properties": {
-          "id": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 40,
-           "description": "Standard code, for example 3.OA.1"
-          },
-          "source": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 120,
-           "description": "Who publishes the standard, for example Ohio's Learning Standards for Mathematics"
-          },
-          "version": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 20,
-           "description": "Edition or year of the standards document, for example 2017"
-          }
-         },
-         "required": [
-          "id",
-          "source",
-          "version"
-         ],
-         "additionalProperties": false
-        }
-       },
-       "prerequisites": {
-        "default": [],
-        "maxItems": 6,
-        "type": "array",
-        "items": {
-         "type": "string",
-         "maxLength": 60,
-         "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-        }
-       },
-       "misconceptions": {
-        "minItems": 1,
-        "maxItems": 8,
-        "type": "array",
-        "items": {
-         "type": "object",
-         "properties": {
-          "id": {
-           "type": "string",
-           "maxLength": 60,
-           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-          },
-          "description": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 200
-          },
-          "response": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 400,
-           "description": "What the learner is told when this mistake appears"
-          }
-         },
-         "required": [
-          "id",
-          "description",
-          "response"
-         ],
-         "additionalProperties": false
-        }
-       }
-      },
-      "required": [
-       "id",
-       "unit",
-       "order",
-       "title",
-       "childGoal",
-       "description",
-       "standards",
-       "misconceptions"
-      ],
-      "additionalProperties": false
-     },
-     "lessons": {
-      "minItems": 1,
-      "maxItems": 6,
-      "type": "array",
-      "items": {
-       "type": "object",
-       "properties": {
-        "id": {
-         "type": "string",
-         "maxLength": 60,
-         "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-        },
-        "skill": {
-         "type": "string",
-         "maxLength": 60,
-         "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-        },
-        "legacyLessonId": {
-         "description": "The existing Ewket Kids lesson this builds on, for example 3-math-2",
-         "type": "string",
-         "maxLength": 40
-        },
-        "title": {
-         "type": "string",
-         "minLength": 1,
-         "maxLength": 100
-        },
-        "objectives": {
-         "minItems": 1,
-         "maxItems": 5,
-         "type": "array",
-         "items": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 200
-         }
-        },
-        "estimatedMinutes": {
-         "type": "integer",
-         "minimum": 3,
-         "maximum": 60
-        },
-        "blocks": {
-         "minItems": 2,
-         "maxItems": 16,
-         "type": "array",
-         "items": {
-          "oneOf": [
-           {
-            "type": "object",
-            "properties": {
-             "type": {
-              "type": "string",
-              "const": "text"
-             },
-             "heading": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 80
-             },
-             "text": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 900
-             }
-            },
-            "required": [
-             "type",
-             "text"
-            ],
-            "additionalProperties": false
-           },
-           {
-            "type": "object",
-            "properties": {
-             "type": {
-              "type": "string",
-              "const": "model"
-             },
-             "model": {
-              "oneOf": [
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "groups"
-                 },
-                 "groups": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "each": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 }
-                },
-                "required": [
-                 "kind",
-                 "groups",
-                 "each"
-                ],
-                "additionalProperties": false
-               },
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "array"
-                 },
-                 "rows": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "cols": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "splitAfterCol": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 11
-                 }
-                },
-                "required": [
-                 "kind",
-                 "rows",
-                 "cols"
-                ],
-                "additionalProperties": false
-               },
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "area"
-                 },
-                 "rows": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "cols": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "showTiles": {
-                  "default": true,
-                  "type": "boolean"
-                 },
-                 "splitAfterCol": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 11
-                 }
-                },
-                "required": [
-                 "kind",
-                 "rows",
-                 "cols"
-                ],
-                "additionalProperties": false
-               },
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "numberline"
-                 },
-                 "step": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "jumps": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 }
-                },
-                "required": [
-                 "kind",
-                 "step",
-                 "jumps"
-                ],
-                "additionalProperties": false
-               },
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "bar"
-                 },
-                 "parts": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "each": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "total": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 144
-                 }
-                },
-                "required": [
-                 "kind",
-                 "parts"
-                ],
-                "additionalProperties": false
-               }
-              ]
-             },
-             "caption": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 300
-             }
-            },
-            "required": [
-             "type",
-             "model",
-             "caption"
-            ],
-            "additionalProperties": false
-           },
-           {
-            "type": "object",
-            "properties": {
-             "type": {
-              "type": "string",
-              "const": "example"
-             },
-             "problem": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 300
-             },
-             "steps": {
-              "minItems": 1,
-              "maxItems": 8,
-              "type": "array",
-              "items": {
-               "type": "string",
-               "minLength": 1,
-               "maxLength": 300
-              }
-             },
-             "model": {
-              "oneOf": [
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "groups"
-                 },
-                 "groups": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "each": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 }
-                },
-                "required": [
-                 "kind",
-                 "groups",
-                 "each"
-                ],
-                "additionalProperties": false
-               },
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "array"
-                 },
-                 "rows": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "cols": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "splitAfterCol": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 11
-                 }
-                },
-                "required": [
-                 "kind",
-                 "rows",
-                 "cols"
-                ],
-                "additionalProperties": false
-               },
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "area"
-                 },
-                 "rows": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "cols": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "showTiles": {
-                  "default": true,
-                  "type": "boolean"
-                 },
-                 "splitAfterCol": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 11
-                 }
-                },
-                "required": [
-                 "kind",
-                 "rows",
-                 "cols"
-                ],
-                "additionalProperties": false
-               },
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "numberline"
-                 },
-                 "step": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "jumps": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 }
-                },
-                "required": [
-                 "kind",
-                 "step",
-                 "jumps"
-                ],
-                "additionalProperties": false
-               },
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "bar"
-                 },
-                 "parts": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "each": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "total": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 144
-                 }
-                },
-                "required": [
-                 "kind",
-                 "parts"
-                ],
-                "additionalProperties": false
-               }
-              ]
-             }
-            },
-            "required": [
-             "type",
-             "problem",
-             "steps"
-            ],
-            "additionalProperties": false
-           },
-           {
-            "type": "object",
-            "properties": {
-             "type": {
-              "type": "string",
-              "const": "builder"
-             },
-             "prompt": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 300
-             },
-             "kind": {
-              "type": "string",
-              "enum": [
-               "groups",
-               "array"
-              ]
-             },
-             "rows": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 12
-             },
-             "cols": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 12
-             }
-            },
-            "required": [
-             "type",
-             "prompt",
-             "kind",
-             "rows",
-             "cols"
-            ],
-            "additionalProperties": false,
-            "description": "An interactive model the learner builds"
-           },
-           {
-            "type": "object",
-            "properties": {
-             "type": {
-              "type": "string",
-              "const": "media"
-             },
-             "media": {
-              "type": "object",
-              "properties": {
-               "src": {
-                "type": "string",
-                "pattern": "^assets\\/curriculum\\/[a-z0-9/_-]+\\.(svg|webp|png|mp3|mp4|vtt)$"
-               },
-               "alt": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 300
-               },
-               "creator": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 120
-               },
-               "license": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 120
-               },
-               "captions": {
-                "description": "Captions file (.vtt). Required for video",
-                "type": "string",
-                "maxLength": 200
-               },
-               "transcript": {
-                "description": "Required for audio and video",
-                "type": "string",
-                "maxLength": 5000
-               }
-              },
-              "required": [
-               "src",
-               "alt",
-               "creator",
-               "license"
-              ],
-              "additionalProperties": false
-             }
-            },
-            "required": [
-             "type",
-             "media"
-            ],
-            "additionalProperties": false
-           }
-          ]
-         },
-         "description": "The main explanation"
-        },
-        "remediation": {
-         "minItems": 1,
-         "maxItems": 10,
-         "type": "array",
-         "items": {
-          "oneOf": [
-           {
-            "type": "object",
-            "properties": {
-             "type": {
-              "type": "string",
-              "const": "text"
-             },
-             "heading": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 80
-             },
-             "text": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 900
-             }
-            },
-            "required": [
-             "type",
-             "text"
-            ],
-            "additionalProperties": false
-           },
-           {
-            "type": "object",
-            "properties": {
-             "type": {
-              "type": "string",
-              "const": "model"
-             },
-             "model": {
-              "oneOf": [
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "groups"
-                 },
-                 "groups": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "each": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 }
-                },
-                "required": [
-                 "kind",
-                 "groups",
-                 "each"
-                ],
-                "additionalProperties": false
-               },
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "array"
-                 },
-                 "rows": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "cols": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "splitAfterCol": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 11
-                 }
-                },
-                "required": [
-                 "kind",
-                 "rows",
-                 "cols"
-                ],
-                "additionalProperties": false
-               },
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "area"
-                 },
-                 "rows": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "cols": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "showTiles": {
-                  "default": true,
-                  "type": "boolean"
-                 },
-                 "splitAfterCol": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 11
-                 }
-                },
-                "required": [
-                 "kind",
-                 "rows",
-                 "cols"
-                ],
-                "additionalProperties": false
-               },
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "numberline"
-                 },
-                 "step": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "jumps": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 }
-                },
-                "required": [
-                 "kind",
-                 "step",
-                 "jumps"
-                ],
-                "additionalProperties": false
-               },
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "bar"
-                 },
-                 "parts": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "each": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "total": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 144
-                 }
-                },
-                "required": [
-                 "kind",
-                 "parts"
-                ],
-                "additionalProperties": false
-               }
-              ]
-             },
-             "caption": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 300
-             }
-            },
-            "required": [
-             "type",
-             "model",
-             "caption"
-            ],
-            "additionalProperties": false
-           },
-           {
-            "type": "object",
-            "properties": {
-             "type": {
-              "type": "string",
-              "const": "example"
-             },
-             "problem": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 300
-             },
-             "steps": {
-              "minItems": 1,
-              "maxItems": 8,
-              "type": "array",
-              "items": {
-               "type": "string",
-               "minLength": 1,
-               "maxLength": 300
-              }
-             },
-             "model": {
-              "oneOf": [
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "groups"
-                 },
-                 "groups": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "each": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 }
-                },
-                "required": [
-                 "kind",
-                 "groups",
-                 "each"
-                ],
-                "additionalProperties": false
-               },
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "array"
-                 },
-                 "rows": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "cols": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "splitAfterCol": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 11
-                 }
-                },
-                "required": [
-                 "kind",
-                 "rows",
-                 "cols"
-                ],
-                "additionalProperties": false
-               },
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "area"
-                 },
-                 "rows": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "cols": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "showTiles": {
-                  "default": true,
-                  "type": "boolean"
-                 },
-                 "splitAfterCol": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 11
-                 }
-                },
-                "required": [
-                 "kind",
-                 "rows",
-                 "cols"
-                ],
-                "additionalProperties": false
-               },
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "numberline"
-                 },
-                 "step": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "jumps": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 }
-                },
-                "required": [
-                 "kind",
-                 "step",
-                 "jumps"
-                ],
-                "additionalProperties": false
-               },
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "bar"
-                 },
-                 "parts": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "each": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "total": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 144
-                 }
-                },
-                "required": [
-                 "kind",
-                 "parts"
-                ],
-                "additionalProperties": false
-               }
-              ]
-             }
-            },
-            "required": [
-             "type",
-             "problem",
-             "steps"
-            ],
-            "additionalProperties": false
-           },
-           {
-            "type": "object",
-            "properties": {
-             "type": {
-              "type": "string",
-              "const": "builder"
-             },
-             "prompt": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 300
-             },
-             "kind": {
-              "type": "string",
-              "enum": [
-               "groups",
-               "array"
-              ]
-             },
-             "rows": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 12
-             },
-             "cols": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 12
-             }
-            },
-            "required": [
-             "type",
-             "prompt",
-             "kind",
-             "rows",
-             "cols"
-            ],
-            "additionalProperties": false,
-            "description": "An interactive model the learner builds"
-           },
-           {
-            "type": "object",
-            "properties": {
-             "type": {
-              "type": "string",
-              "const": "media"
-             },
-             "media": {
-              "type": "object",
-              "properties": {
-               "src": {
-                "type": "string",
-                "pattern": "^assets\\/curriculum\\/[a-z0-9/_-]+\\.(svg|webp|png|mp3|mp4|vtt)$"
-               },
-               "alt": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 300
-               },
-               "creator": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 120
-               },
-               "license": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 120
-               },
-               "captions": {
-                "description": "Captions file (.vtt). Required for video",
-                "type": "string",
-                "maxLength": 200
-               },
-               "transcript": {
-                "description": "Required for audio and video",
-                "type": "string",
-                "maxLength": 5000
-               }
-              },
-              "required": [
-               "src",
-               "alt",
-               "creator",
-               "license"
-              ],
-              "additionalProperties": false
-             }
-            },
-            "required": [
-             "type",
-             "media"
-            ],
-            "additionalProperties": false
-           }
-          ]
-         },
-         "description": "A different explanation, shown when the learner struggles"
-        },
-        "enrichment": {
-         "type": "string",
-         "minLength": 1,
-         "maxLength": 600
-        },
-        "parentGuidance": {
-         "type": "string",
-         "minLength": 1,
-         "maxLength": 700
-        },
-        "offscreenActivity": {
-         "type": "string",
-         "minLength": 1,
-         "maxLength": 500
-        },
-        "printable": {
-         "type": "object",
-         "properties": {
-          "instructions": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 300
-          }
-         },
-         "required": [
-          "instructions"
-         ],
-         "additionalProperties": false
-        },
-        "narration": {
-         "type": "object",
-         "properties": {
-          "script": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 1500,
-           "description": "What the voice reads for this lesson"
-          }
-         },
-         "required": [
-          "script"
-         ],
-         "additionalProperties": false
-        },
-        "accessibilityNotes": {
-         "type": "string",
-         "minLength": 1,
-         "maxLength": 400
-        }
-       },
-       "required": [
-        "id",
-        "skill",
-        "title",
-        "objectives",
-        "estimatedMinutes",
-        "blocks",
-        "remediation",
-        "enrichment",
-        "parentGuidance",
-        "offscreenActivity",
-        "printable",
-        "narration",
-        "accessibilityNotes"
-       ],
-       "additionalProperties": false
-      }
-     },
-     "items": {
-      "minItems": 1,
-      "maxItems": 200,
-      "type": "array",
-      "items": {
-       "oneOf": [
-        {
-         "type": "object",
-         "properties": {
-          "id": {
-           "type": "string",
-           "maxLength": 60,
-           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-          },
-          "version": {
-           "default": 1,
-           "type": "integer",
-           "minimum": 1,
-           "maximum": 9007199254740991
-          },
-          "use": {
-           "type": "string",
-           "enum": [
-            "guided",
-            "practice",
-            "check",
-            "unit",
-            "placement",
-            "retention",
-            "challenge"
-           ],
-           "description": "Which bank the question belongs to. A question is never in two banks"
-          },
-          "form": {
-           "description": "Required for check and unit questions. A and B are alternate forms",
-           "type": "string",
-           "enum": [
-            "A",
-            "B"
-           ]
-          },
-          "standards": {
-           "minItems": 1,
-           "type": "array",
-           "items": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 40
-           }
-          },
-          "difficulty": {
-           "type": "integer",
-           "minimum": 1,
-           "maximum": 3,
-           "description": "1 = direct, 2 = applied, 3 = reasoning"
-          },
-          "prompt": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 500
-          },
-          "model": {
-           "oneOf": [
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "groups"
-              },
-              "groups": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "each": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              }
-             },
-             "required": [
-              "kind",
-              "groups",
-              "each"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "array"
-              },
-              "rows": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "cols": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "splitAfterCol": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 11
-              }
-             },
-             "required": [
-              "kind",
-              "rows",
-              "cols"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "area"
-              },
-              "rows": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "cols": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "showTiles": {
-               "default": true,
-               "type": "boolean"
-              },
-              "splitAfterCol": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 11
-              }
-             },
-             "required": [
-              "kind",
-              "rows",
-              "cols"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "numberline"
-              },
-              "step": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "jumps": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              }
-             },
-             "required": [
-              "kind",
-              "step",
-              "jumps"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "bar"
-              },
-              "parts": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "each": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "total": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 144
-              }
-             },
-             "required": [
-              "kind",
-              "parts"
-             ],
-             "additionalProperties": false
-            }
-           ]
-          },
-          "hint": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 300
-          },
-          "explanation": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 500
-          },
-          "answerCheck": {
-           "description": "Arithmetic that must equal the answer, for example 4*3. The importer works it out and refuses a wrong answer key",
-           "type": "string",
-           "maxLength": 60,
-           "pattern": "^[0-9+\\-*/() ]+$"
-          },
-          "readAloud": {
-           "description": "What the voice says, when the prompt has symbols that read badly",
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 600
-          },
-          "accessibilityNote": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 300
-          },
-          "format": {
-           "type": "string",
-           "const": "choice"
-          },
-          "options": {
-           "minItems": 2,
-           "maxItems": 6,
-           "type": "array",
-           "items": {
-            "type": "object",
-            "properties": {
-             "id": {
-              "type": "string",
-              "pattern": "^[a-f]$"
-             },
-             "text": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 200
-             },
-             "model": {
-              "oneOf": [
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "groups"
-                 },
-                 "groups": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "each": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 }
-                },
-                "required": [
-                 "kind",
-                 "groups",
-                 "each"
-                ],
-                "additionalProperties": false
-               },
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "array"
-                 },
-                 "rows": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "cols": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "splitAfterCol": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 11
-                 }
-                },
-                "required": [
-                 "kind",
-                 "rows",
-                 "cols"
-                ],
-                "additionalProperties": false
-               },
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "area"
-                 },
-                 "rows": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "cols": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "showTiles": {
-                  "default": true,
-                  "type": "boolean"
-                 },
-                 "splitAfterCol": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 11
-                 }
-                },
-                "required": [
-                 "kind",
-                 "rows",
-                 "cols"
-                ],
-                "additionalProperties": false
-               },
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "numberline"
-                 },
-                 "step": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "jumps": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 }
-                },
-                "required": [
-                 "kind",
-                 "step",
-                 "jumps"
-                ],
-                "additionalProperties": false
-               },
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "bar"
-                 },
-                 "parts": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "each": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "total": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 144
-                 }
-                },
-                "required": [
-                 "kind",
-                 "parts"
-                ],
-                "additionalProperties": false
-               }
-              ]
-             },
-             "misconception": {
-              "type": "string",
-              "maxLength": 60,
-              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-             }
-            },
-            "required": [
-             "id",
-             "text"
-            ],
-            "additionalProperties": false
-           }
-          },
-          "answer": {
-           "type": "string"
-          }
-         },
-         "required": [
-          "id",
-          "use",
-          "standards",
-          "difficulty",
-          "prompt",
-          "explanation",
-          "format",
-          "options",
-          "answer"
-         ],
-         "additionalProperties": false
-        },
-        {
-         "type": "object",
-         "properties": {
-          "id": {
-           "type": "string",
-           "maxLength": 60,
-           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-          },
-          "version": {
-           "default": 1,
-           "type": "integer",
-           "minimum": 1,
-           "maximum": 9007199254740991
-          },
-          "use": {
-           "type": "string",
-           "enum": [
-            "guided",
-            "practice",
-            "check",
-            "unit",
-            "placement",
-            "retention",
-            "challenge"
-           ],
-           "description": "Which bank the question belongs to. A question is never in two banks"
-          },
-          "form": {
-           "description": "Required for check and unit questions. A and B are alternate forms",
-           "type": "string",
-           "enum": [
-            "A",
-            "B"
-           ]
-          },
-          "standards": {
-           "minItems": 1,
-           "type": "array",
-           "items": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 40
-           }
-          },
-          "difficulty": {
-           "type": "integer",
-           "minimum": 1,
-           "maximum": 3,
-           "description": "1 = direct, 2 = applied, 3 = reasoning"
-          },
-          "prompt": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 500
-          },
-          "model": {
-           "oneOf": [
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "groups"
-              },
-              "groups": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "each": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              }
-             },
-             "required": [
-              "kind",
-              "groups",
-              "each"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "array"
-              },
-              "rows": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "cols": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "splitAfterCol": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 11
-              }
-             },
-             "required": [
-              "kind",
-              "rows",
-              "cols"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "area"
-              },
-              "rows": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "cols": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "showTiles": {
-               "default": true,
-               "type": "boolean"
-              },
-              "splitAfterCol": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 11
-              }
-             },
-             "required": [
-              "kind",
-              "rows",
-              "cols"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "numberline"
-              },
-              "step": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "jumps": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              }
-             },
-             "required": [
-              "kind",
-              "step",
-              "jumps"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "bar"
-              },
-              "parts": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "each": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "total": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 144
-              }
-             },
-             "required": [
-              "kind",
-              "parts"
-             ],
-             "additionalProperties": false
-            }
-           ]
-          },
-          "hint": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 300
-          },
-          "explanation": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 500
-          },
-          "answerCheck": {
-           "description": "Arithmetic that must equal the answer, for example 4*3. The importer works it out and refuses a wrong answer key",
-           "type": "string",
-           "maxLength": 60,
-           "pattern": "^[0-9+\\-*/() ]+$"
-          },
-          "readAloud": {
-           "description": "What the voice says, when the prompt has symbols that read badly",
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 600
-          },
-          "accessibilityNote": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 300
-          },
-          "format": {
-           "type": "string",
-           "const": "picture"
-          },
-          "options": {
-           "minItems": 2,
-           "maxItems": 4,
-           "type": "array",
-           "items": {
-            "type": "object",
-            "properties": {
-             "id": {
-              "type": "string",
-              "pattern": "^[a-f]$"
-             },
-             "text": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 200
-             },
-             "model": {
-              "oneOf": [
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "groups"
-                 },
-                 "groups": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "each": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 }
-                },
-                "required": [
-                 "kind",
-                 "groups",
-                 "each"
-                ],
-                "additionalProperties": false
-               },
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "array"
-                 },
-                 "rows": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "cols": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "splitAfterCol": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 11
-                 }
-                },
-                "required": [
-                 "kind",
-                 "rows",
-                 "cols"
-                ],
-                "additionalProperties": false
-               },
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "area"
-                 },
-                 "rows": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "cols": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "showTiles": {
-                  "default": true,
-                  "type": "boolean"
-                 },
-                 "splitAfterCol": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 11
-                 }
-                },
-                "required": [
-                 "kind",
-                 "rows",
-                 "cols"
-                ],
-                "additionalProperties": false
-               },
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "numberline"
-                 },
-                 "step": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "jumps": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 }
-                },
-                "required": [
-                 "kind",
-                 "step",
-                 "jumps"
-                ],
-                "additionalProperties": false
-               },
-               {
-                "type": "object",
-                "properties": {
-                 "kind": {
-                  "type": "string",
-                  "const": "bar"
-                 },
-                 "parts": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "each": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 12
-                 },
-                 "total": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 144
-                 }
-                },
-                "required": [
-                 "kind",
-                 "parts"
-                ],
-                "additionalProperties": false
-               }
-              ]
-             },
-             "misconception": {
-              "type": "string",
-              "maxLength": 60,
-              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-             }
-            },
-            "required": [
-             "id",
-             "text",
-             "model"
-            ],
-            "additionalProperties": false
-           }
-          },
-          "answer": {
-           "type": "string"
-          }
-         },
-         "required": [
-          "id",
-          "use",
-          "standards",
-          "difficulty",
-          "prompt",
-          "explanation",
-          "format",
-          "options",
-          "answer"
-         ],
-         "additionalProperties": false
-        },
-        {
-         "type": "object",
-         "properties": {
-          "id": {
-           "type": "string",
-           "maxLength": 60,
-           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-          },
-          "version": {
-           "default": 1,
-           "type": "integer",
-           "minimum": 1,
-           "maximum": 9007199254740991
-          },
-          "use": {
-           "type": "string",
-           "enum": [
-            "guided",
-            "practice",
-            "check",
-            "unit",
-            "placement",
-            "retention",
-            "challenge"
-           ],
-           "description": "Which bank the question belongs to. A question is never in two banks"
-          },
-          "form": {
-           "description": "Required for check and unit questions. A and B are alternate forms",
-           "type": "string",
-           "enum": [
-            "A",
-            "B"
-           ]
-          },
-          "standards": {
-           "minItems": 1,
-           "type": "array",
-           "items": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 40
-           }
-          },
-          "difficulty": {
-           "type": "integer",
-           "minimum": 1,
-           "maximum": 3,
-           "description": "1 = direct, 2 = applied, 3 = reasoning"
-          },
-          "prompt": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 500
-          },
-          "model": {
-           "oneOf": [
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "groups"
-              },
-              "groups": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "each": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              }
-             },
-             "required": [
-              "kind",
-              "groups",
-              "each"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "array"
-              },
-              "rows": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "cols": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "splitAfterCol": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 11
-              }
-             },
-             "required": [
-              "kind",
-              "rows",
-              "cols"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "area"
-              },
-              "rows": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "cols": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "showTiles": {
-               "default": true,
-               "type": "boolean"
-              },
-              "splitAfterCol": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 11
-              }
-             },
-             "required": [
-              "kind",
-              "rows",
-              "cols"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "numberline"
-              },
-              "step": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "jumps": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              }
-             },
-             "required": [
-              "kind",
-              "step",
-              "jumps"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "bar"
-              },
-              "parts": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "each": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "total": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 144
-              }
-             },
-             "required": [
-              "kind",
-              "parts"
-             ],
-             "additionalProperties": false
-            }
-           ]
-          },
-          "hint": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 300
-          },
-          "explanation": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 500
-          },
-          "answerCheck": {
-           "description": "Arithmetic that must equal the answer, for example 4*3. The importer works it out and refuses a wrong answer key",
-           "type": "string",
-           "maxLength": 60,
-           "pattern": "^[0-9+\\-*/() ]+$"
-          },
-          "readAloud": {
-           "description": "What the voice says, when the prompt has symbols that read badly",
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 600
-          },
-          "accessibilityNote": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 300
-          },
-          "format": {
-           "type": "string",
-           "const": "number"
-          },
-          "answer": {
-           "type": "integer",
-           "minimum": 0,
-           "maximum": 100000
-          },
-          "unit": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 30
-          },
-          "errors": {
-           "default": [],
-           "description": "Wrong answers that point to a known misconception",
-           "maxItems": 6,
-           "type": "array",
-           "items": {
-            "type": "object",
-            "properties": {
-             "value": {
-              "type": "integer",
-              "minimum": -9007199254740991,
-              "maximum": 9007199254740991
-             },
-             "misconception": {
-              "type": "string",
-              "maxLength": 60,
-              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-             }
-            },
-            "required": [
-             "value",
-             "misconception"
-            ],
-            "additionalProperties": false
-           }
-          }
-         },
-         "required": [
-          "id",
-          "use",
-          "standards",
-          "difficulty",
-          "prompt",
-          "explanation",
-          "format",
-          "answer"
-         ],
-         "additionalProperties": false
-        },
-        {
-         "type": "object",
-         "properties": {
-          "id": {
-           "type": "string",
-           "maxLength": 60,
-           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-          },
-          "version": {
-           "default": 1,
-           "type": "integer",
-           "minimum": 1,
-           "maximum": 9007199254740991
-          },
-          "use": {
-           "type": "string",
-           "enum": [
-            "guided",
-            "practice",
-            "check",
-            "unit",
-            "placement",
-            "retention",
-            "challenge"
-           ],
-           "description": "Which bank the question belongs to. A question is never in two banks"
-          },
-          "form": {
-           "description": "Required for check and unit questions. A and B are alternate forms",
-           "type": "string",
-           "enum": [
-            "A",
-            "B"
-           ]
-          },
-          "standards": {
-           "minItems": 1,
-           "type": "array",
-           "items": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 40
-           }
-          },
-          "difficulty": {
-           "type": "integer",
-           "minimum": 1,
-           "maximum": 3,
-           "description": "1 = direct, 2 = applied, 3 = reasoning"
-          },
-          "prompt": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 500
-          },
-          "model": {
-           "oneOf": [
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "groups"
-              },
-              "groups": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "each": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              }
-             },
-             "required": [
-              "kind",
-              "groups",
-              "each"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "array"
-              },
-              "rows": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "cols": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "splitAfterCol": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 11
-              }
-             },
-             "required": [
-              "kind",
-              "rows",
-              "cols"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "area"
-              },
-              "rows": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "cols": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "showTiles": {
-               "default": true,
-               "type": "boolean"
-              },
-              "splitAfterCol": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 11
-              }
-             },
-             "required": [
-              "kind",
-              "rows",
-              "cols"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "numberline"
-              },
-              "step": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "jumps": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              }
-             },
-             "required": [
-              "kind",
-              "step",
-              "jumps"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "bar"
-              },
-              "parts": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "each": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "total": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 144
-              }
-             },
-             "required": [
-              "kind",
-              "parts"
-             ],
-             "additionalProperties": false
-            }
-           ]
-          },
-          "hint": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 300
-          },
-          "explanation": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 500
-          },
-          "answerCheck": {
-           "description": "Arithmetic that must equal the answer, for example 4*3. The importer works it out and refuses a wrong answer key",
-           "type": "string",
-           "maxLength": 60,
-           "pattern": "^[0-9+\\-*/() ]+$"
-          },
-          "readAloud": {
-           "description": "What the voice says, when the prompt has symbols that read badly",
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 600
-          },
-          "accessibilityNote": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 300
-          },
-          "format": {
-           "type": "string",
-           "const": "match"
-          },
-          "pairs": {
-           "minItems": 2,
-           "maxItems": 5,
-           "type": "array",
-           "items": {
-            "type": "object",
-            "properties": {
-             "left": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 80
-             },
-             "right": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 80
-             }
-            },
-            "required": [
-             "left",
-             "right"
-            ],
-            "additionalProperties": false
-           }
-          }
-         },
-         "required": [
-          "id",
-          "use",
-          "standards",
-          "difficulty",
-          "prompt",
-          "explanation",
-          "format",
-          "pairs"
-         ],
-         "additionalProperties": false
-        },
-        {
-         "type": "object",
-         "properties": {
-          "id": {
-           "type": "string",
-           "maxLength": 60,
-           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-          },
-          "version": {
-           "default": 1,
-           "type": "integer",
-           "minimum": 1,
-           "maximum": 9007199254740991
-          },
-          "use": {
-           "type": "string",
-           "enum": [
-            "guided",
-            "practice",
-            "check",
-            "unit",
-            "placement",
-            "retention",
-            "challenge"
-           ],
-           "description": "Which bank the question belongs to. A question is never in two banks"
-          },
-          "form": {
-           "description": "Required for check and unit questions. A and B are alternate forms",
-           "type": "string",
-           "enum": [
-            "A",
-            "B"
-           ]
-          },
-          "standards": {
-           "minItems": 1,
-           "type": "array",
-           "items": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 40
-           }
-          },
-          "difficulty": {
-           "type": "integer",
-           "minimum": 1,
-           "maximum": 3,
-           "description": "1 = direct, 2 = applied, 3 = reasoning"
-          },
-          "prompt": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 500
-          },
-          "model": {
-           "oneOf": [
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "groups"
-              },
-              "groups": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "each": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              }
-             },
-             "required": [
-              "kind",
-              "groups",
-              "each"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "array"
-              },
-              "rows": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "cols": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "splitAfterCol": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 11
-              }
-             },
-             "required": [
-              "kind",
-              "rows",
-              "cols"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "area"
-              },
-              "rows": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "cols": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "showTiles": {
-               "default": true,
-               "type": "boolean"
-              },
-              "splitAfterCol": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 11
-              }
-             },
-             "required": [
-              "kind",
-              "rows",
-              "cols"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "numberline"
-              },
-              "step": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "jumps": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              }
-             },
-             "required": [
-              "kind",
-              "step",
-              "jumps"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "bar"
-              },
-              "parts": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "each": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "total": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 144
-              }
-             },
-             "required": [
-              "kind",
-              "parts"
-             ],
-             "additionalProperties": false
-            }
-           ]
-          },
-          "hint": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 300
-          },
-          "explanation": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 500
-          },
-          "answerCheck": {
-           "description": "Arithmetic that must equal the answer, for example 4*3. The importer works it out and refuses a wrong answer key",
-           "type": "string",
-           "maxLength": 60,
-           "pattern": "^[0-9+\\-*/() ]+$"
-          },
-          "readAloud": {
-           "description": "What the voice says, when the prompt has symbols that read badly",
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 600
-          },
-          "accessibilityNote": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 300
-          },
-          "format": {
-           "type": "string",
-           "const": "order"
-          },
-          "steps": {
-           "minItems": 3,
-           "maxItems": 6,
-           "type": "array",
-           "items": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 160
-           },
-           "description": "In the correct order. The site shuffles them"
-          }
-         },
-         "required": [
-          "id",
-          "use",
-          "standards",
-          "difficulty",
-          "prompt",
-          "explanation",
-          "format",
-          "steps"
-         ],
-         "additionalProperties": false
-        },
-        {
-         "type": "object",
-         "properties": {
-          "id": {
-           "type": "string",
-           "maxLength": 60,
-           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-          },
-          "version": {
-           "default": 1,
-           "type": "integer",
-           "minimum": 1,
-           "maximum": 9007199254740991
-          },
-          "use": {
-           "type": "string",
-           "enum": [
-            "guided",
-            "practice",
-            "check",
-            "unit",
-            "placement",
-            "retention",
-            "challenge"
-           ],
-           "description": "Which bank the question belongs to. A question is never in two banks"
-          },
-          "form": {
-           "description": "Required for check and unit questions. A and B are alternate forms",
-           "type": "string",
-           "enum": [
-            "A",
-            "B"
-           ]
-          },
-          "standards": {
-           "minItems": 1,
-           "type": "array",
-           "items": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 40
-           }
-          },
-          "difficulty": {
-           "type": "integer",
-           "minimum": 1,
-           "maximum": 3,
-           "description": "1 = direct, 2 = applied, 3 = reasoning"
-          },
-          "prompt": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 500
-          },
-          "model": {
-           "oneOf": [
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "groups"
-              },
-              "groups": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "each": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              }
-             },
-             "required": [
-              "kind",
-              "groups",
-              "each"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "array"
-              },
-              "rows": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "cols": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "splitAfterCol": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 11
-              }
-             },
-             "required": [
-              "kind",
-              "rows",
-              "cols"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "area"
-              },
-              "rows": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "cols": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "showTiles": {
-               "default": true,
-               "type": "boolean"
-              },
-              "splitAfterCol": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 11
-              }
-             },
-             "required": [
-              "kind",
-              "rows",
-              "cols"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "numberline"
-              },
-              "step": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "jumps": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              }
-             },
-             "required": [
-              "kind",
-              "step",
-              "jumps"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "bar"
-              },
-              "parts": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "each": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "total": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 144
-              }
-             },
-             "required": [
-              "kind",
-              "parts"
-             ],
-             "additionalProperties": false
-            }
-           ]
-          },
-          "hint": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 300
-          },
-          "explanation": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 500
-          },
-          "answerCheck": {
-           "description": "Arithmetic that must equal the answer, for example 4*3. The importer works it out and refuses a wrong answer key",
-           "type": "string",
-           "maxLength": 60,
-           "pattern": "^[0-9+\\-*/() ]+$"
-          },
-          "readAloud": {
-           "description": "What the voice says, when the prompt has symbols that read badly",
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 600
-          },
-          "accessibilityNote": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 300
-          },
-          "format": {
-           "type": "string",
-           "const": "build"
-          },
-          "kind": {
-           "type": "string",
-           "enum": [
-            "groups",
-            "array"
-           ]
-          },
-          "rows": {
-           "type": "integer",
-           "minimum": 1,
-           "maximum": 12
-          },
-          "cols": {
-           "type": "integer",
-           "minimum": 1,
-           "maximum": 12
-          }
-         },
-         "required": [
-          "id",
-          "use",
-          "standards",
-          "difficulty",
-          "prompt",
-          "explanation",
-          "format",
-          "kind",
-          "rows",
-          "cols"
-         ],
-         "additionalProperties": false
-        },
-        {
-         "type": "object",
-         "properties": {
-          "id": {
-           "type": "string",
-           "maxLength": 60,
-           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-          },
-          "version": {
-           "default": 1,
-           "type": "integer",
-           "minimum": 1,
-           "maximum": 9007199254740991
-          },
-          "use": {
-           "type": "string",
-           "enum": [
-            "guided",
-            "practice",
-            "check",
-            "unit",
-            "placement",
-            "retention",
-            "challenge"
-           ],
-           "description": "Which bank the question belongs to. A question is never in two banks"
-          },
-          "form": {
-           "description": "Required for check and unit questions. A and B are alternate forms",
-           "type": "string",
-           "enum": [
-            "A",
-            "B"
-           ]
-          },
-          "standards": {
-           "minItems": 1,
-           "type": "array",
-           "items": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 40
-           }
-          },
-          "difficulty": {
-           "type": "integer",
-           "minimum": 1,
-           "maximum": 3,
-           "description": "1 = direct, 2 = applied, 3 = reasoning"
-          },
-          "prompt": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 500
-          },
-          "model": {
-           "oneOf": [
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "groups"
-              },
-              "groups": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "each": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              }
-             },
-             "required": [
-              "kind",
-              "groups",
-              "each"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "array"
-              },
-              "rows": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "cols": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "splitAfterCol": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 11
-              }
-             },
-             "required": [
-              "kind",
-              "rows",
-              "cols"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "area"
-              },
-              "rows": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "cols": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "showTiles": {
-               "default": true,
-               "type": "boolean"
-              },
-              "splitAfterCol": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 11
-              }
-             },
-             "required": [
-              "kind",
-              "rows",
-              "cols"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "numberline"
-              },
-              "step": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "jumps": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              }
-             },
-             "required": [
-              "kind",
-              "step",
-              "jumps"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "bar"
-              },
-              "parts": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "each": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "total": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 144
-              }
-             },
-             "required": [
-              "kind",
-              "parts"
-             ],
-             "additionalProperties": false
-            }
-           ]
-          },
-          "hint": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 300
-          },
-          "explanation": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 500
-          },
-          "answerCheck": {
-           "description": "Arithmetic that must equal the answer, for example 4*3. The importer works it out and refuses a wrong answer key",
-           "type": "string",
-           "maxLength": 60,
-           "pattern": "^[0-9+\\-*/() ]+$"
-          },
-          "readAloud": {
-           "description": "What the voice says, when the prompt has symbols that read badly",
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 600
-          },
-          "accessibilityNote": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 300
-          },
-          "format": {
-           "type": "string",
-           "const": "short"
-          },
-          "accept": {
-           "minItems": 1,
-           "maxItems": 10,
-           "type": "array",
-           "items": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 60
-           },
-           "description": "Accepted answers. Capital letters and extra spaces are ignored"
-          }
-         },
-         "required": [
-          "id",
-          "use",
-          "standards",
-          "difficulty",
-          "prompt",
-          "explanation",
-          "format",
-          "accept"
-         ],
-         "additionalProperties": false
-        },
-        {
-         "type": "object",
-         "properties": {
-          "id": {
-           "type": "string",
-           "maxLength": 60,
-           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-          },
-          "version": {
-           "default": 1,
-           "type": "integer",
-           "minimum": 1,
-           "maximum": 9007199254740991
-          },
-          "use": {
-           "type": "string",
-           "enum": [
-            "guided",
-            "practice",
-            "check",
-            "unit",
-            "placement",
-            "retention",
-            "challenge"
-           ],
-           "description": "Which bank the question belongs to. A question is never in two banks"
-          },
-          "form": {
-           "description": "Required for check and unit questions. A and B are alternate forms",
-           "type": "string",
-           "enum": [
-            "A",
-            "B"
-           ]
-          },
-          "standards": {
-           "minItems": 1,
-           "type": "array",
-           "items": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 40
-           }
-          },
-          "difficulty": {
-           "type": "integer",
-           "minimum": 1,
-           "maximum": 3,
-           "description": "1 = direct, 2 = applied, 3 = reasoning"
-          },
-          "prompt": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 500
-          },
-          "model": {
-           "oneOf": [
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "groups"
-              },
-              "groups": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "each": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              }
-             },
-             "required": [
-              "kind",
-              "groups",
-              "each"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "array"
-              },
-              "rows": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "cols": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "splitAfterCol": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 11
-              }
-             },
-             "required": [
-              "kind",
-              "rows",
-              "cols"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "area"
-              },
-              "rows": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "cols": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "showTiles": {
-               "default": true,
-               "type": "boolean"
-              },
-              "splitAfterCol": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 11
-              }
-             },
-             "required": [
-              "kind",
-              "rows",
-              "cols"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "numberline"
-              },
-              "step": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "jumps": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              }
-             },
-             "required": [
-              "kind",
-              "step",
-              "jumps"
-             ],
-             "additionalProperties": false
-            },
-            {
-             "type": "object",
-             "properties": {
-              "kind": {
-               "type": "string",
-               "const": "bar"
-              },
-              "parts": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "each": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 12
-              },
-              "total": {
-               "type": "integer",
-               "minimum": 1,
-               "maximum": 144
-              }
-             },
-             "required": [
-              "kind",
-              "parts"
-             ],
-             "additionalProperties": false
-            }
-           ]
-          },
-          "hint": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 300
-          },
-          "explanation": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 500
-          },
-          "answerCheck": {
-           "description": "Arithmetic that must equal the answer, for example 4*3. The importer works it out and refuses a wrong answer key",
-           "type": "string",
-           "maxLength": 60,
-           "pattern": "^[0-9+\\-*/() ]+$"
-          },
-          "readAloud": {
-           "description": "What the voice says, when the prompt has symbols that read badly",
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 600
-          },
-          "accessibilityNote": {
-           "type": "string",
-           "minLength": 1,
-           "maxLength": 300
-          },
-          "format": {
-           "type": "string",
-           "const": "parent"
-          },
-          "rubric": {
-           "minItems": 1,
-           "maxItems": 5,
-           "type": "array",
-           "items": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 200
-           },
-           "description": "A grown-up reads the answer and uses this rubric. Never scored automatically, never counts toward a skill level"
-          }
-         },
-         "required": [
-          "id",
-          "use",
-          "standards",
-          "difficulty",
-          "prompt",
-          "explanation",
-          "format",
-          "rubric"
-         ],
-         "additionalProperties": false
-        }
-       ]
-      }
-     }
-    },
-    "required": [
-     "skill",
-     "lessons",
-     "items"
-    ],
-    "additionalProperties": false
+    "$ref": "#/$defs/__schema2"
    }
   }
  },
@@ -3790,5 +122,2290 @@
   "course",
   "bundles"
  ],
- "additionalProperties": false
+ "additionalProperties": false,
+ "$defs": {
+  "__schema0": {
+   "type": "string",
+   "maxLength": 60,
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+  },
+  "__schema1": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/__schema0"
+    },
+    "title": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 80
+    },
+    "description": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 300
+    },
+    "order": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 9007199254740991
+    }
+   },
+   "required": [
+    "id",
+    "title",
+    "description",
+    "order"
+   ],
+   "additionalProperties": false
+  },
+  "__schema2": {
+   "type": "object",
+   "properties": {
+    "skill": {
+     "type": "object",
+     "properties": {
+      "id": {
+       "$ref": "#/$defs/__schema0"
+      },
+      "unit": {
+       "$ref": "#/$defs/__schema0"
+      },
+      "order": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 9007199254740991
+      },
+      "title": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 80
+      },
+      "childGoal": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 160,
+       "description": "Starts with I can"
+      },
+      "description": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 400
+      },
+      "standards": {
+       "minItems": 1,
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/__schema3"
+       }
+      },
+      "prerequisites": {
+       "default": [],
+       "maxItems": 6,
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/__schema0"
+       }
+      },
+      "misconceptions": {
+       "minItems": 1,
+       "maxItems": 8,
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/__schema4"
+       }
+      }
+     },
+     "required": [
+      "id",
+      "unit",
+      "order",
+      "title",
+      "childGoal",
+      "description",
+      "standards",
+      "misconceptions"
+     ],
+     "additionalProperties": false
+    },
+    "lessons": {
+     "minItems": 1,
+     "maxItems": 6,
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/__schema5"
+     }
+    },
+    "items": {
+     "minItems": 1,
+     "maxItems": 200,
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/__schema44"
+     }
+    }
+   },
+   "required": [
+    "skill",
+    "lessons",
+    "items"
+   ],
+   "additionalProperties": false
+  },
+  "__schema3": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 40,
+     "description": "Standard code, for example 3.OA.1"
+    },
+    "source": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 120,
+     "description": "Who publishes the standard, for example Ohio's Learning Standards for Mathematics"
+    },
+    "version": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 20,
+     "description": "Edition or year of the standards document, for example 2017"
+    }
+   },
+   "required": [
+    "id",
+    "source",
+    "version"
+   ],
+   "additionalProperties": false
+  },
+  "__schema4": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/__schema0"
+    },
+    "description": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "response": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 400,
+     "description": "What the learner is told when this mistake appears"
+    }
+   },
+   "required": [
+    "id",
+    "description",
+    "response"
+   ],
+   "additionalProperties": false
+  },
+  "__schema5": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/__schema0"
+    },
+    "skill": {
+     "$ref": "#/$defs/__schema0"
+    },
+    "legacyLessonId": {
+     "description": "The existing Ewket Kids lesson this builds on, for example 3-math-2",
+     "$ref": "#/$defs/__schema6"
+    },
+    "title": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 100
+    },
+    "objectives": {
+     "minItems": 1,
+     "maxItems": 5,
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/__schema7"
+     }
+    },
+    "estimatedMinutes": {
+     "type": "integer",
+     "minimum": 3,
+     "maximum": 60
+    },
+    "blocks": {
+     "minItems": 2,
+     "maxItems": 16,
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/__schema8"
+     },
+     "description": "The main explanation"
+    },
+    "remediation": {
+     "minItems": 1,
+     "maxItems": 10,
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/__schema8"
+     },
+     "description": "A different explanation, shown when the learner struggles"
+    },
+    "enrichment": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 600
+    },
+    "parentGuidance": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 700
+    },
+    "offscreenActivity": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 500
+    },
+    "printable": {
+     "type": "object",
+     "properties": {
+      "instructions": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 300
+      }
+     },
+     "required": [
+      "instructions"
+     ],
+     "additionalProperties": false
+    },
+    "narration": {
+     "type": "object",
+     "properties": {
+      "script": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 1500,
+       "description": "What the voice reads for this lesson"
+      }
+     },
+     "required": [
+      "script"
+     ],
+     "additionalProperties": false
+    },
+    "accessibilityNotes": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 400
+    }
+   },
+   "required": [
+    "id",
+    "skill",
+    "title",
+    "objectives",
+    "estimatedMinutes",
+    "blocks",
+    "remediation",
+    "enrichment",
+    "parentGuidance",
+    "offscreenActivity",
+    "printable",
+    "narration",
+    "accessibilityNotes"
+   ],
+   "additionalProperties": false
+  },
+  "__schema6": {
+   "type": "string",
+   "maxLength": 40
+  },
+  "__schema7": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 200
+  },
+  "__schema8": {
+   "oneOf": [
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "text"
+      },
+      "heading": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 80
+      },
+      "text": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 900
+      }
+     },
+     "required": [
+      "type",
+      "text"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "model"
+      },
+      "model": {
+       "$ref": "#/$defs/__schema9"
+      },
+      "caption": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 300
+      }
+     },
+     "required": [
+      "type",
+      "model",
+      "caption"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "example"
+      },
+      "problem": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 300
+      },
+      "steps": {
+       "minItems": 1,
+       "maxItems": 8,
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/__schema38"
+       }
+      },
+      "model": {
+       "$ref": "#/$defs/__schema9"
+      }
+     },
+     "required": [
+      "type",
+      "problem",
+      "steps"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "$ref": "#/$defs/__schema39"
+      },
+      "prompt": {
+       "$ref": "#/$defs/__schema40"
+      },
+      "kind": {
+       "$ref": "#/$defs/__schema41"
+      },
+      "rows": {
+       "$ref": "#/$defs/__schema10"
+      },
+      "cols": {
+       "$ref": "#/$defs/__schema10"
+      }
+     },
+     "required": [
+      "type",
+      "prompt",
+      "kind",
+      "rows",
+      "cols"
+     ],
+     "additionalProperties": false,
+     "description": "An interactive model the learner builds"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "media"
+      },
+      "media": {
+       "type": "object",
+       "properties": {
+        "src": {
+         "type": "string",
+         "pattern": "^assets\\/curriculum\\/[a-z0-9/_-]+\\.(svg|webp|png|mp3|mp4|vtt)$"
+        },
+        "alt": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 300
+        },
+        "creator": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 120
+        },
+        "license": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 120
+        },
+        "captions": {
+         "description": "Captions file (.vtt). Required for video",
+         "$ref": "#/$defs/__schema42"
+        },
+        "transcript": {
+         "description": "Required for audio and video",
+         "$ref": "#/$defs/__schema43"
+        }
+       },
+       "required": [
+        "src",
+        "alt",
+        "creator",
+        "license"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "type",
+      "media"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "__schema9": {
+   "oneOf": [
+    {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "const": "groups"
+      },
+      "groups": {
+       "$ref": "#/$defs/__schema10"
+      },
+      "each": {
+       "$ref": "#/$defs/__schema10"
+      }
+     },
+     "required": [
+      "kind",
+      "groups",
+      "each"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "const": "array"
+      },
+      "rows": {
+       "$ref": "#/$defs/__schema10"
+      },
+      "cols": {
+       "$ref": "#/$defs/__schema10"
+      },
+      "splitAfterCol": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 11
+      }
+     },
+     "required": [
+      "kind",
+      "rows",
+      "cols"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "const": "area"
+      },
+      "rows": {
+       "$ref": "#/$defs/__schema10"
+      },
+      "cols": {
+       "$ref": "#/$defs/__schema10"
+      },
+      "showTiles": {
+       "default": true,
+       "type": "boolean"
+      },
+      "splitAfterCol": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 11
+      }
+     },
+     "required": [
+      "kind",
+      "rows",
+      "cols"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "const": "numberline"
+      },
+      "step": {
+       "$ref": "#/$defs/__schema10"
+      },
+      "jumps": {
+       "$ref": "#/$defs/__schema10"
+      }
+     },
+     "required": [
+      "kind",
+      "step",
+      "jumps"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "const": "bar"
+      },
+      "parts": {
+       "$ref": "#/$defs/__schema10"
+      },
+      "each": {
+       "$ref": "#/$defs/__schema10"
+      },
+      "total": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 144
+      }
+     },
+     "required": [
+      "kind",
+      "parts"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "const": "clock"
+      },
+      "hour": {
+       "$ref": "#/$defs/__schema10"
+      },
+      "minute": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 59
+      }
+     },
+     "required": [
+      "kind",
+      "hour",
+      "minute"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "const": "money"
+      },
+      "items": {
+       "minItems": 1,
+       "maxItems": 8,
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/__schema11"
+       }
+      },
+      "showAmounts": {
+       "default": false,
+       "description": "Print what each coin or bill is worth. Leave off when that is the question",
+       "$ref": "#/$defs/__schema12"
+      }
+     },
+     "required": [
+      "kind",
+      "items"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "const": "picturegraph"
+      },
+      "title": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 60
+      },
+      "item": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 24,
+       "description": "What is counted, in the plural, for example votes"
+      },
+      "each": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 100,
+       "description": "How many one picture stands for"
+      },
+      "shape": {
+       "default": "circle",
+       "type": "string",
+       "enum": [
+        "circle",
+        "star",
+        "square"
+       ]
+      },
+      "rows": {
+       "minItems": 2,
+       "maxItems": 6,
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/__schema13"
+       }
+      }
+     },
+     "required": [
+      "kind",
+      "title",
+      "item",
+      "each",
+      "rows"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "const": "bargraph"
+      },
+      "title": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 60
+      },
+      "measure": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 30,
+       "description": "What the scale counts, for example Books read"
+      },
+      "step": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 100
+      },
+      "lines": {
+       "type": "integer",
+       "minimum": 2,
+       "maximum": 12,
+       "description": "How many steps the scale has"
+      },
+      "bars": {
+       "minItems": 2,
+       "maxItems": 6,
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/__schema16"
+       }
+      }
+     },
+     "required": [
+      "kind",
+      "title",
+      "measure",
+      "step",
+      "lines",
+      "bars"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "const": "lineplot"
+      },
+      "title": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 60
+      },
+      "unit": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 20
+      },
+      "parts": {
+       "anyOf": [
+        {
+         "$ref": "#/$defs/__schema17"
+        },
+        {
+         "$ref": "#/$defs/__schema18"
+        },
+        {
+         "$ref": "#/$defs/__schema19"
+        }
+       ],
+       "description": "Equal spaces between whole numbers"
+      },
+      "from": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 100
+      },
+      "to": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 100
+      },
+      "points": {
+       "minItems": 1,
+       "maxItems": 16,
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/__schema20"
+       }
+      }
+     },
+     "required": [
+      "kind",
+      "title",
+      "unit",
+      "parts",
+      "from",
+      "to",
+      "points"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "const": "ruler"
+      },
+      "unit": {
+       "type": "string",
+       "enum": [
+        "inches",
+        "centimeters"
+       ]
+      },
+      "parts": {
+       "anyOf": [
+        {
+         "type": "number",
+         "const": 1
+        },
+        {
+         "type": "number",
+         "const": 2
+        },
+        {
+         "type": "number",
+         "const": 4
+        },
+        {
+         "type": "number",
+         "const": 10
+        }
+       ]
+      },
+      "length": {
+       "$ref": "#/$defs/__schema10"
+      },
+      "start": {
+       "default": 0,
+       "$ref": "#/$defs/__schema15"
+      },
+      "end": {
+       "description": "Counted in parts from 0, like start",
+       "$ref": "#/$defs/__schema15"
+      }
+     },
+     "required": [
+      "kind",
+      "unit",
+      "parts",
+      "length",
+      "end"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "const": "beaker"
+      },
+      "unit": {
+       "type": "string",
+       "enum": [
+        "mL",
+        "L"
+       ]
+      },
+      "max": {
+       "$ref": "#/$defs/__schema21"
+      },
+      "step": {
+       "$ref": "#/$defs/__schema22"
+      },
+      "labelEvery": {
+       "$ref": "#/$defs/__schema23"
+      },
+      "value": {
+       "$ref": "#/$defs/__schema15"
+      }
+     },
+     "required": [
+      "kind",
+      "unit",
+      "max",
+      "step",
+      "value"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "const": "scale"
+      },
+      "unit": {
+       "type": "string",
+       "enum": [
+        "g",
+        "kg"
+       ]
+      },
+      "max": {
+       "$ref": "#/$defs/__schema21"
+      },
+      "step": {
+       "$ref": "#/$defs/__schema22"
+      },
+      "labelEvery": {
+       "$ref": "#/$defs/__schema23"
+      },
+      "value": {
+       "$ref": "#/$defs/__schema15"
+      }
+     },
+     "required": [
+      "kind",
+      "unit",
+      "max",
+      "step",
+      "value"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "const": "polygon"
+      },
+      "points": {
+       "minItems": 3,
+       "maxItems": 8,
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/__schema25"
+       },
+       "description": "Corners in order, on a grid from 0 to 20. The second number grows downward"
+      },
+      "showMarks": {
+       "default": true,
+       "description": "Mark square corners and equal sides, and say them in the description",
+       "$ref": "#/$defs/__schema26"
+      },
+      "sideLabels": {
+       "description": "One label for each side, in the order of the corners. Use ? for a missing length",
+       "$ref": "#/$defs/__schema27"
+      }
+     },
+     "required": [
+      "kind",
+      "points"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "const": "fraction"
+      },
+      "shape": {
+       "default": "bar",
+       "type": "string",
+       "enum": [
+        "bar",
+        "circle"
+       ]
+      },
+      "rows": {
+       "minItems": 1,
+       "maxItems": 3,
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/__schema29"
+       }
+      }
+     },
+     "required": [
+      "kind",
+      "rows"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "const": "fractionline"
+      },
+      "wholes": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 4
+      },
+      "parts": {
+       "$ref": "#/$defs/__schema10"
+      },
+      "labels": {
+       "default": "wholes",
+       "type": "string",
+       "enum": [
+        "all",
+        "wholes"
+       ]
+      },
+      "points": {
+       "$ref": "#/$defs/__schema30"
+      }
+     },
+     "required": [
+      "kind",
+      "wholes",
+      "parts"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "const": "markedline"
+      },
+      "from": {
+       "$ref": "#/$defs/__schema15"
+      },
+      "to": {
+       "$ref": "#/$defs/__schema15"
+      },
+      "step": {
+       "minimum": 1,
+       "$ref": "#/$defs/__schema15"
+      },
+      "labels": {
+       "default": "ends",
+       "type": "string",
+       "enum": [
+        "all",
+        "ends"
+       ]
+      },
+      "points": {
+       "$ref": "#/$defs/__schema30"
+      }
+     },
+     "required": [
+      "kind",
+      "from",
+      "to",
+      "step"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "const": "jumpline"
+      },
+      "from": {
+       "$ref": "#/$defs/__schema15"
+      },
+      "jumps": {
+       "minItems": 1,
+       "maxItems": 6,
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/__schema32"
+       },
+       "description": "Use negative numbers to jump back"
+      },
+      "showStops": {
+       "default": true,
+       "type": "boolean"
+      },
+      "showEnd": {
+       "default": false,
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "kind",
+      "from",
+      "jumps"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "const": "areaparts"
+      },
+      "rects": {
+       "minItems": 2,
+       "maxItems": 4,
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/__schema33"
+       }
+      },
+      "showTiles": {
+       "default": true,
+       "type": "boolean"
+      },
+      "showSplit": {
+       "default": true,
+       "type": "boolean"
+      },
+      "showLengths": {
+       "default": true,
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "kind",
+      "rects"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "const": "facttable"
+      },
+      "op": {
+       "type": "string",
+       "enum": [
+        "times",
+        "plus"
+       ]
+      },
+      "rowFrom": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 12
+      },
+      "rowTo": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 12
+      },
+      "colFrom": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 12
+      },
+      "colTo": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 12
+      },
+      "hide": {
+       "default": [],
+       "description": "Cells to leave out, as [row, column]",
+       "$ref": "#/$defs/__schema34"
+      },
+      "shadeRows": {
+       "default": [],
+       "maxItems": 4,
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/__schema36"
+       }
+      },
+      "shadeCols": {
+       "default": [],
+       "maxItems": 4,
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/__schema37"
+       }
+      }
+     },
+     "required": [
+      "kind",
+      "op",
+      "rowFrom",
+      "rowTo",
+      "colFrom",
+      "colTo"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "__schema10": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 12
+  },
+  "__schema11": {
+   "type": "object",
+   "properties": {
+    "type": {
+     "type": "string",
+     "enum": [
+      "penny",
+      "nickel",
+      "dime",
+      "quarter",
+      "one-dollar bill",
+      "five-dollar bill",
+      "ten-dollar bill",
+      "twenty-dollar bill"
+     ]
+    },
+    "count": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 12
+    }
+   },
+   "required": [
+    "type",
+    "count"
+   ],
+   "additionalProperties": false
+  },
+  "__schema12": {
+   "type": "boolean"
+  },
+  "__schema13": {
+   "type": "object",
+   "properties": {
+    "label": {
+     "$ref": "#/$defs/__schema14"
+    },
+    "value": {
+     "$ref": "#/$defs/__schema15"
+    }
+   },
+   "required": [
+    "label",
+    "value"
+   ],
+   "additionalProperties": false
+  },
+  "__schema14": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 16
+  },
+  "__schema15": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 10000
+  },
+  "__schema16": {
+   "type": "object",
+   "properties": {
+    "label": {
+     "$ref": "#/$defs/__schema14"
+    },
+    "value": {
+     "$ref": "#/$defs/__schema15"
+    }
+   },
+   "required": [
+    "label",
+    "value"
+   ],
+   "additionalProperties": false
+  },
+  "__schema17": {
+   "type": "number",
+   "const": 1
+  },
+  "__schema18": {
+   "type": "number",
+   "const": 2
+  },
+  "__schema19": {
+   "type": "number",
+   "const": 4
+  },
+  "__schema20": {
+   "type": "object",
+   "properties": {
+    "at": {
+     "description": "Counted in parts from 0. With 4 parts, 13 means 3 1/4",
+     "$ref": "#/$defs/__schema15"
+    },
+    "count": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 8
+    }
+   },
+   "required": [
+    "at",
+    "count"
+   ],
+   "additionalProperties": false
+  },
+  "__schema21": {
+   "minimum": 1,
+   "$ref": "#/$defs/__schema15"
+  },
+  "__schema22": {
+   "minimum": 1,
+   "$ref": "#/$defs/__schema15"
+  },
+  "__schema23": {
+   "default": 1,
+   "description": "Write a number at every line (1), every second line (2), and so on",
+   "$ref": "#/$defs/__schema24"
+  },
+  "__schema24": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 10
+  },
+  "__schema25": {
+   "type": "array",
+   "prefixItems": [
+    {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 20
+    },
+    {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 20
+    }
+   ]
+  },
+  "__schema26": {
+   "type": "boolean"
+  },
+  "__schema27": {
+   "maxItems": 8,
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/__schema28"
+   }
+  },
+  "__schema28": {
+   "anyOf": [
+    {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 10
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "__schema29": {
+   "type": "object",
+   "properties": {
+    "parts": {
+     "$ref": "#/$defs/__schema10"
+    },
+    "shaded": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 48
+    },
+    "label": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 12
+    }
+   },
+   "required": [
+    "parts",
+    "shaded"
+   ],
+   "additionalProperties": false
+  },
+  "__schema30": {
+   "default": [],
+   "maxItems": 4,
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/__schema31"
+   }
+  },
+  "__schema31": {
+   "type": "object",
+   "properties": {
+    "at": {
+     "$ref": "#/$defs/__schema15"
+    },
+    "label": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 3
+    }
+   },
+   "required": [
+    "at"
+   ],
+   "additionalProperties": false
+  },
+  "__schema32": {
+   "type": "integer",
+   "minimum": -1000,
+   "maximum": 1000
+  },
+  "__schema33": {
+   "type": "object",
+   "properties": {
+    "x": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 11
+    },
+    "y": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 11
+    },
+    "w": {
+     "$ref": "#/$defs/__schema10"
+    },
+    "h": {
+     "$ref": "#/$defs/__schema10"
+    }
+   },
+   "required": [
+    "x",
+    "y",
+    "w",
+    "h"
+   ],
+   "additionalProperties": false
+  },
+  "__schema34": {
+   "maxItems": 12,
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/__schema35"
+   }
+  },
+  "__schema35": {
+   "type": "array",
+   "prefixItems": [
+    {
+     "type": "integer",
+     "minimum": -9007199254740991,
+     "maximum": 9007199254740991
+    },
+    {
+     "type": "integer",
+     "minimum": -9007199254740991,
+     "maximum": 9007199254740991
+    }
+   ]
+  },
+  "__schema36": {
+   "type": "integer",
+   "minimum": -9007199254740991,
+   "maximum": 9007199254740991
+  },
+  "__schema37": {
+   "type": "integer",
+   "minimum": -9007199254740991,
+   "maximum": 9007199254740991
+  },
+  "__schema38": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 300
+  },
+  "__schema39": {
+   "type": "string",
+   "const": "builder"
+  },
+  "__schema40": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 300
+  },
+  "__schema41": {
+   "type": "string",
+   "enum": [
+    "groups",
+    "array"
+   ]
+  },
+  "__schema42": {
+   "type": "string",
+   "maxLength": 200
+  },
+  "__schema43": {
+   "type": "string",
+   "maxLength": 5000
+  },
+  "__schema44": {
+   "oneOf": [
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "$ref": "#/$defs/__schema0"
+      },
+      "version": {
+       "$ref": "#/$defs/__schema45"
+      },
+      "use": {
+       "$ref": "#/$defs/__schema46"
+      },
+      "form": {
+       "$ref": "#/$defs/__schema47"
+      },
+      "standards": {
+       "$ref": "#/$defs/__schema49"
+      },
+      "difficulty": {
+       "$ref": "#/$defs/__schema51"
+      },
+      "prompt": {
+       "$ref": "#/$defs/__schema52"
+      },
+      "model": {
+       "$ref": "#/$defs/__schema53"
+      },
+      "hint": {
+       "$ref": "#/$defs/__schema54"
+      },
+      "explanation": {
+       "$ref": "#/$defs/__schema55"
+      },
+      "answerCheck": {
+       "$ref": "#/$defs/__schema56"
+      },
+      "readAloud": {
+       "$ref": "#/$defs/__schema58"
+      },
+      "accessibilityNote": {
+       "$ref": "#/$defs/__schema60"
+      },
+      "format": {
+       "type": "string",
+       "const": "choice"
+      },
+      "options": {
+       "minItems": 2,
+       "maxItems": 6,
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/__schema61"
+       }
+      },
+      "answer": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "use",
+      "standards",
+      "difficulty",
+      "prompt",
+      "explanation",
+      "format",
+      "options",
+      "answer"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "$ref": "#/$defs/__schema0"
+      },
+      "version": {
+       "$ref": "#/$defs/__schema45"
+      },
+      "use": {
+       "$ref": "#/$defs/__schema46"
+      },
+      "form": {
+       "$ref": "#/$defs/__schema47"
+      },
+      "standards": {
+       "$ref": "#/$defs/__schema49"
+      },
+      "difficulty": {
+       "$ref": "#/$defs/__schema51"
+      },
+      "prompt": {
+       "$ref": "#/$defs/__schema52"
+      },
+      "model": {
+       "$ref": "#/$defs/__schema53"
+      },
+      "hint": {
+       "$ref": "#/$defs/__schema54"
+      },
+      "explanation": {
+       "$ref": "#/$defs/__schema55"
+      },
+      "answerCheck": {
+       "$ref": "#/$defs/__schema56"
+      },
+      "readAloud": {
+       "$ref": "#/$defs/__schema58"
+      },
+      "accessibilityNote": {
+       "$ref": "#/$defs/__schema60"
+      },
+      "format": {
+       "type": "string",
+       "const": "picture"
+      },
+      "options": {
+       "minItems": 2,
+       "maxItems": 4,
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/__schema66"
+       }
+      },
+      "answer": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "use",
+      "standards",
+      "difficulty",
+      "prompt",
+      "explanation",
+      "format",
+      "options",
+      "answer"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "$ref": "#/$defs/__schema0"
+      },
+      "version": {
+       "$ref": "#/$defs/__schema45"
+      },
+      "use": {
+       "$ref": "#/$defs/__schema46"
+      },
+      "form": {
+       "$ref": "#/$defs/__schema47"
+      },
+      "standards": {
+       "$ref": "#/$defs/__schema49"
+      },
+      "difficulty": {
+       "$ref": "#/$defs/__schema51"
+      },
+      "prompt": {
+       "$ref": "#/$defs/__schema52"
+      },
+      "model": {
+       "$ref": "#/$defs/__schema53"
+      },
+      "hint": {
+       "$ref": "#/$defs/__schema54"
+      },
+      "explanation": {
+       "$ref": "#/$defs/__schema55"
+      },
+      "answerCheck": {
+       "$ref": "#/$defs/__schema56"
+      },
+      "readAloud": {
+       "$ref": "#/$defs/__schema58"
+      },
+      "accessibilityNote": {
+       "$ref": "#/$defs/__schema60"
+      },
+      "format": {
+       "type": "string",
+       "const": "number"
+      },
+      "answer": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 100000
+      },
+      "unit": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 30
+      },
+      "errors": {
+       "default": [],
+       "description": "Wrong answers that point to a known misconception",
+       "$ref": "#/$defs/__schema67"
+      }
+     },
+     "required": [
+      "id",
+      "use",
+      "standards",
+      "difficulty",
+      "prompt",
+      "explanation",
+      "format",
+      "answer"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "$ref": "#/$defs/__schema0"
+      },
+      "version": {
+       "$ref": "#/$defs/__schema45"
+      },
+      "use": {
+       "$ref": "#/$defs/__schema46"
+      },
+      "form": {
+       "$ref": "#/$defs/__schema47"
+      },
+      "standards": {
+       "$ref": "#/$defs/__schema49"
+      },
+      "difficulty": {
+       "$ref": "#/$defs/__schema51"
+      },
+      "prompt": {
+       "$ref": "#/$defs/__schema52"
+      },
+      "model": {
+       "$ref": "#/$defs/__schema53"
+      },
+      "hint": {
+       "$ref": "#/$defs/__schema54"
+      },
+      "explanation": {
+       "$ref": "#/$defs/__schema55"
+      },
+      "answerCheck": {
+       "$ref": "#/$defs/__schema56"
+      },
+      "readAloud": {
+       "$ref": "#/$defs/__schema58"
+      },
+      "accessibilityNote": {
+       "$ref": "#/$defs/__schema60"
+      },
+      "format": {
+       "type": "string",
+       "const": "match"
+      },
+      "pairs": {
+       "minItems": 2,
+       "maxItems": 5,
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/__schema69"
+       }
+      }
+     },
+     "required": [
+      "id",
+      "use",
+      "standards",
+      "difficulty",
+      "prompt",
+      "explanation",
+      "format",
+      "pairs"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "$ref": "#/$defs/__schema0"
+      },
+      "version": {
+       "$ref": "#/$defs/__schema45"
+      },
+      "use": {
+       "$ref": "#/$defs/__schema46"
+      },
+      "form": {
+       "$ref": "#/$defs/__schema47"
+      },
+      "standards": {
+       "$ref": "#/$defs/__schema49"
+      },
+      "difficulty": {
+       "$ref": "#/$defs/__schema51"
+      },
+      "prompt": {
+       "$ref": "#/$defs/__schema52"
+      },
+      "model": {
+       "$ref": "#/$defs/__schema53"
+      },
+      "hint": {
+       "$ref": "#/$defs/__schema54"
+      },
+      "explanation": {
+       "$ref": "#/$defs/__schema55"
+      },
+      "answerCheck": {
+       "$ref": "#/$defs/__schema56"
+      },
+      "readAloud": {
+       "$ref": "#/$defs/__schema58"
+      },
+      "accessibilityNote": {
+       "$ref": "#/$defs/__schema60"
+      },
+      "format": {
+       "type": "string",
+       "const": "order"
+      },
+      "steps": {
+       "minItems": 3,
+       "maxItems": 6,
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/__schema70"
+       },
+       "description": "In the correct order. The site shuffles them"
+      }
+     },
+     "required": [
+      "id",
+      "use",
+      "standards",
+      "difficulty",
+      "prompt",
+      "explanation",
+      "format",
+      "steps"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "$ref": "#/$defs/__schema0"
+      },
+      "version": {
+       "$ref": "#/$defs/__schema45"
+      },
+      "use": {
+       "$ref": "#/$defs/__schema46"
+      },
+      "form": {
+       "$ref": "#/$defs/__schema47"
+      },
+      "standards": {
+       "$ref": "#/$defs/__schema49"
+      },
+      "difficulty": {
+       "$ref": "#/$defs/__schema51"
+      },
+      "prompt": {
+       "$ref": "#/$defs/__schema52"
+      },
+      "model": {
+       "$ref": "#/$defs/__schema53"
+      },
+      "hint": {
+       "$ref": "#/$defs/__schema54"
+      },
+      "explanation": {
+       "$ref": "#/$defs/__schema55"
+      },
+      "answerCheck": {
+       "$ref": "#/$defs/__schema56"
+      },
+      "readAloud": {
+       "$ref": "#/$defs/__schema58"
+      },
+      "accessibilityNote": {
+       "$ref": "#/$defs/__schema60"
+      },
+      "format": {
+       "type": "string",
+       "const": "build"
+      },
+      "kind": {
+       "type": "string",
+       "enum": [
+        "groups",
+        "array"
+       ]
+      },
+      "rows": {
+       "$ref": "#/$defs/__schema10"
+      },
+      "cols": {
+       "$ref": "#/$defs/__schema10"
+      }
+     },
+     "required": [
+      "id",
+      "use",
+      "standards",
+      "difficulty",
+      "prompt",
+      "explanation",
+      "format",
+      "kind",
+      "rows",
+      "cols"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "$ref": "#/$defs/__schema0"
+      },
+      "version": {
+       "$ref": "#/$defs/__schema45"
+      },
+      "use": {
+       "$ref": "#/$defs/__schema46"
+      },
+      "form": {
+       "$ref": "#/$defs/__schema47"
+      },
+      "standards": {
+       "$ref": "#/$defs/__schema49"
+      },
+      "difficulty": {
+       "$ref": "#/$defs/__schema51"
+      },
+      "prompt": {
+       "$ref": "#/$defs/__schema52"
+      },
+      "model": {
+       "$ref": "#/$defs/__schema53"
+      },
+      "hint": {
+       "$ref": "#/$defs/__schema54"
+      },
+      "explanation": {
+       "$ref": "#/$defs/__schema55"
+      },
+      "answerCheck": {
+       "$ref": "#/$defs/__schema56"
+      },
+      "readAloud": {
+       "$ref": "#/$defs/__schema58"
+      },
+      "accessibilityNote": {
+       "$ref": "#/$defs/__schema60"
+      },
+      "format": {
+       "type": "string",
+       "const": "short"
+      },
+      "accept": {
+       "minItems": 1,
+       "maxItems": 10,
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/__schema71"
+       },
+       "description": "Accepted answers. Capital letters and extra spaces are ignored"
+      }
+     },
+     "required": [
+      "id",
+      "use",
+      "standards",
+      "difficulty",
+      "prompt",
+      "explanation",
+      "format",
+      "accept"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "$ref": "#/$defs/__schema0"
+      },
+      "version": {
+       "$ref": "#/$defs/__schema45"
+      },
+      "use": {
+       "$ref": "#/$defs/__schema46"
+      },
+      "form": {
+       "$ref": "#/$defs/__schema47"
+      },
+      "standards": {
+       "$ref": "#/$defs/__schema49"
+      },
+      "difficulty": {
+       "$ref": "#/$defs/__schema51"
+      },
+      "prompt": {
+       "$ref": "#/$defs/__schema52"
+      },
+      "model": {
+       "$ref": "#/$defs/__schema53"
+      },
+      "hint": {
+       "$ref": "#/$defs/__schema54"
+      },
+      "explanation": {
+       "$ref": "#/$defs/__schema55"
+      },
+      "answerCheck": {
+       "$ref": "#/$defs/__schema56"
+      },
+      "readAloud": {
+       "$ref": "#/$defs/__schema58"
+      },
+      "accessibilityNote": {
+       "$ref": "#/$defs/__schema60"
+      },
+      "format": {
+       "type": "string",
+       "const": "parent"
+      },
+      "rubric": {
+       "minItems": 1,
+       "maxItems": 5,
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/__schema72"
+       },
+       "description": "A grown-up reads the answer and uses this rubric. Never scored automatically, never counts toward a skill level"
+      }
+     },
+     "required": [
+      "id",
+      "use",
+      "standards",
+      "difficulty",
+      "prompt",
+      "explanation",
+      "format",
+      "rubric"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "__schema45": {
+   "default": 1,
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 9007199254740991
+  },
+  "__schema46": {
+   "type": "string",
+   "enum": [
+    "guided",
+    "practice",
+    "check",
+    "unit",
+    "placement",
+    "retention",
+    "challenge"
+   ],
+   "description": "Which bank the question belongs to. A question is never in two banks"
+  },
+  "__schema47": {
+   "description": "Required for check and unit questions. A and B are alternate forms",
+   "$ref": "#/$defs/__schema48"
+  },
+  "__schema48": {
+   "type": "string",
+   "enum": [
+    "A",
+    "B"
+   ]
+  },
+  "__schema49": {
+   "minItems": 1,
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/__schema50"
+   }
+  },
+  "__schema50": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 40
+  },
+  "__schema51": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 3,
+   "description": "1 = direct, 2 = applied, 3 = reasoning"
+  },
+  "__schema52": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 500
+  },
+  "__schema53": {
+   "$ref": "#/$defs/__schema9"
+  },
+  "__schema54": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 300
+  },
+  "__schema55": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 500
+  },
+  "__schema56": {
+   "description": "Arithmetic that must equal the answer, for example 4*3. The importer works it out and refuses a wrong answer key",
+   "$ref": "#/$defs/__schema57"
+  },
+  "__schema57": {
+   "type": "string",
+   "maxLength": 60,
+   "pattern": "^[0-9+\\-*/() ]+$"
+  },
+  "__schema58": {
+   "description": "What the voice says, when the prompt has symbols that read badly",
+   "$ref": "#/$defs/__schema59"
+  },
+  "__schema59": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 600
+  },
+  "__schema60": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 300
+  },
+  "__schema61": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/__schema62"
+    },
+    "text": {
+     "$ref": "#/$defs/__schema63"
+    },
+    "model": {
+     "$ref": "#/$defs/__schema64"
+    },
+    "misconception": {
+     "$ref": "#/$defs/__schema65"
+    }
+   },
+   "required": [
+    "id",
+    "text"
+   ],
+   "additionalProperties": false
+  },
+  "__schema62": {
+   "type": "string",
+   "pattern": "^[a-f]$"
+  },
+  "__schema63": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 200
+  },
+  "__schema64": {
+   "$ref": "#/$defs/__schema9"
+  },
+  "__schema65": {
+   "$ref": "#/$defs/__schema0"
+  },
+  "__schema66": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/__schema62"
+    },
+    "text": {
+     "$ref": "#/$defs/__schema63"
+    },
+    "model": {
+     "$ref": "#/$defs/__schema64"
+    },
+    "misconception": {
+     "$ref": "#/$defs/__schema65"
+    }
+   },
+   "required": [
+    "id",
+    "text",
+    "model"
+   ],
+   "additionalProperties": false
+  },
+  "__schema67": {
+   "maxItems": 6,
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/__schema68"
+   }
+  },
+  "__schema68": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "integer",
+     "minimum": -9007199254740991,
+     "maximum": 9007199254740991
+    },
+    "misconception": {
+     "$ref": "#/$defs/__schema0"
+    }
+   },
+   "required": [
+    "value",
+    "misconception"
+   ],
+   "additionalProperties": false
+  },
+  "__schema69": {
+   "type": "object",
+   "properties": {
+    "left": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 80
+    },
+    "right": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 80
+    }
+   },
+   "required": [
+    "left",
+    "right"
+   ],
+   "additionalProperties": false
+  },
+  "__schema70": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 160
+  },
+  "__schema71": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 60
+  },
+  "__schema72": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 200
+  }
+ }
 }

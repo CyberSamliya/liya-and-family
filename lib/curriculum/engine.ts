@@ -1,5 +1,6 @@
 // Scoring, skill levels, assessment forms and next-step suggestions.
 // Every rule is a plain, fixed rule that a parent can be told. No AI and no hidden score.
+import { describePicture } from "./pictures";
 import type { Item, ItemUse, Model, PublishedBundle, PublishedCourse } from "./schema";
 
 /** A question counts toward a skill level again only after this many days. */
@@ -80,6 +81,7 @@ export function describe(m: Model): string {
     case "area": return `A rectangle ${m.showTiles ? "covered with squares" : ""}: ${many(m.rows, "row")} of ${many(m.cols, "square")}.${m.splitAfterCol ? ` A line splits each row into ${m.splitAfterCol} and ${m.cols - m.splitAfterCol}.` : ""}`;
     case "numberline": return `A number line starting at 0 with ${many(m.jumps, "jump")} of ${m.step}.`;
     case "bar": return `A bar cut into ${many(m.parts, "equal part")}.${m.each ? ` Each part is ${m.each}.` : " The size of each part is not shown."}${m.total ? ` The whole bar is ${m.total}.` : " The total is not shown."}`;
+    default: return describePicture(m);
   }
 }
 

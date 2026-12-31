@@ -19,6 +19,8 @@ export const standardSchema = z.strictObject({
   version: text(20).describe("Edition or year of the standards document, for example 2017"),
 });
 
+const count = z.number().int().min(0).max(10000), name = text(16), points = z.array(z.strictObject({ at: count, label: text(3).optional() })).max(4).default([]);
+const gauge = { max: count.min(1), step: count.min(1), labelEvery: z.number().int().min(1).max(10).default(1).describe("Write a number at every line (1), every second line (2), and so on"), value: count };
 /** Pictures are described by numbers, not image files. The site draws them and writes the text alternative. */
 export const modelSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("groups"), groups: small, each: small }),
@@ -26,6 +28,21 @@ export const modelSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("area"), rows: small, cols: small, showTiles: z.boolean().default(true), splitAfterCol: z.number().int().min(1).max(11).optional() }),
   z.strictObject({ kind: z.literal("numberline"), step: small, jumps: small }),
   z.strictObject({ kind: z.literal("bar"), parts: small, each: small.optional(), total: z.number().int().min(1).max(144).optional() }),
+  z.strictObject({ kind: z.literal("clock"), hour: small, minute: z.number().int().min(0).max(59) }),
+  z.strictObject({ kind: z.literal("money"), items: z.array(z.strictObject({ type: z.enum(["penny", "nickel", "dime", "quarter", "one-dollar bill", "five-dollar bill", "ten-dollar bill", "twenty-dollar bill"]), count: z.number().int().min(1).max(12) })).min(1).max(8), showAmounts: z.boolean().default(false).describe("Print what each coin or bill is worth. Leave off when that is the question") }),
+  z.strictObject({ kind: z.literal("picturegraph"), title: text(60), item: text(24).describe("What is counted, in the plural, for example votes"), each: z.number().int().min(1).max(100).describe("How many one picture stands for"), shape: z.enum(["circle", "star", "square"]).default("circle"), rows: z.array(z.strictObject({ label: name, value: count })).min(2).max(6) }),
+  z.strictObject({ kind: z.literal("bargraph"), title: text(60), measure: text(30).describe("What the scale counts, for example Books read"), step: z.number().int().min(1).max(100), lines: z.number().int().min(2).max(12).describe("How many steps the scale has"), bars: z.array(z.strictObject({ label: name, value: count })).min(2).max(6) }),
+  z.strictObject({ kind: z.literal("lineplot"), title: text(60), unit: text(20), parts: z.union([z.literal(1), z.literal(2), z.literal(4)]).describe("Equal spaces between whole numbers"), from: z.number().int().min(0).max(100), to: z.number().int().min(1).max(100), points: z.array(z.strictObject({ at: count.describe("Counted in parts from 0. With 4 parts, 13 means 3 1/4"), count: z.number().int().min(1).max(8) })).min(1).max(16) }),
+  z.strictObject({ kind: z.literal("ruler"), unit: z.enum(["inches", "centimeters"]), parts: z.union([z.literal(1), z.literal(2), z.literal(4), z.literal(10)]), length: small, start: count.default(0), end: count.describe("Counted in parts from 0, like start") }),
+  z.strictObject({ kind: z.literal("beaker"), unit: z.enum(["mL", "L"]), ...gauge }),
+  z.strictObject({ kind: z.literal("scale"), unit: z.enum(["g", "kg"]), ...gauge }),
+  z.strictObject({ kind: z.literal("polygon"), points: z.array(z.tuple([z.number().int().min(0).max(20), z.number().int().min(0).max(20)])).min(3).max(8).describe("Corners in order, on a grid from 0 to 20. The second number grows downward"), showMarks: z.boolean().default(true).describe("Mark square corners and equal sides, and say them in the description"), sideLabels: z.array(text(10).nullable()).max(8).optional().describe("One label for each side, in the order of the corners. Use ? for a missing length") }),
+  z.strictObject({ kind: z.literal("fraction"), shape: z.enum(["bar", "circle"]).default("bar"), rows: z.array(z.strictObject({ parts: small, shaded: z.number().int().min(0).max(48), label: text(12).optional() })).min(1).max(3) }),
+  z.strictObject({ kind: z.literal("fractionline"), wholes: z.number().int().min(1).max(4), parts: small, labels: z.enum(["all", "wholes"]).default("wholes"), points }),
+  z.strictObject({ kind: z.literal("markedline"), from: count, to: count, step: count.min(1), labels: z.enum(["all", "ends"]).default("ends"), points }),
+  z.strictObject({ kind: z.literal("jumpline"), from: count, jumps: z.array(z.number().int().min(-1000).max(1000)).min(1).max(6).describe("Use negative numbers to jump back"), showStops: z.boolean().default(true), showEnd: z.boolean().default(false) }),
+  z.strictObject({ kind: z.literal("areaparts"), rects: z.array(z.strictObject({ x: z.number().int().min(0).max(11), y: z.number().int().min(0).max(11), w: small, h: small })).min(2).max(4), showTiles: z.boolean().default(true), showSplit: z.boolean().default(true), showLengths: z.boolean().default(true) }),
+  z.strictObject({ kind: z.literal("facttable"), op: z.enum(["times", "plus"]), rowFrom: z.number().int().min(0).max(12), rowTo: z.number().int().min(0).max(12), colFrom: z.number().int().min(0).max(12), colTo: z.number().int().min(0).max(12), hide: z.array(z.tuple([z.number().int(), z.number().int()])).max(12).default([]).describe("Cells to leave out, as [row, column]"), shadeRows: z.array(z.number().int()).max(4).default([]), shadeCols: z.array(z.number().int()).max(4).default([]) }),
 ]);
 
 export const mediaSchema = z.strictObject({

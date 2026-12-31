@@ -1,4 +1,5 @@
 // Checks a content package beyond its shape: unique IDs, links between parts, answer keys, and enough questions for each bank.
+import { checkPicture, picturesIn } from "./pictures";
 import { bundleSchema, packageSchema, type Bundle, type Course, type Item } from "./schema";
 
 export type Issue = { level: "error" | "warning"; where: string; message: string };
@@ -31,6 +32,7 @@ function checkItem(item: Item, bundle: Bundle, add: (level: Issue["level"], wher
   if (item.use !== "check" && item.use !== "unit" && item.form) add("error", item.id, "Only check and unit questions have a form");
   if (item.format === "parent" && !["practice", "challenge"].includes(item.use)) add("error", item.id, "A question scored by a grown-up can only be used for practice or challenge");
   if ((item.use === "guided" || item.use === "practice") && !item.hint) add("warning", item.id, "Add a hint. Guided and practice questions show one");
+  for (const m of picturesIn(item)) for (const p of checkPicture(m)) add(p.level, item.id, `Picture (${m.kind}): ${p.message}`);
   let value: number | null = null;
   if (item.format === "choice" || item.format === "picture") {
     const ids = item.options.map(o => o.id), right = item.options.find(o => o.id === item.answer);
@@ -90,6 +92,7 @@ export function validatePackage(input: unknown, existing: Existing = { items: ne
       if (seen.lesson.has(l.id)) add("error", l.id, "Duplicate lesson ID in this file"); seen.lesson.add(l.id);
       const owner = existing.lessons.get(l.id); if (owner && owner !== s.id) add("error", l.id, `Lesson ID is already used by skill ${owner}`);
       if (l.skill !== s.id) add("error", l.id, `Lesson belongs to ${l.skill} but is inside ${s.id}`);
+      for (const m of picturesIn(l)) for (const p of checkPicture(m)) add(p.level, l.id, `Picture (${m.kind}): ${p.message}`);
       for (const bl of [...l.blocks, ...l.remediation]) if (bl.type === "media" && /\.(mp3|mp4)$/.test(bl.media.src) && (!bl.media.transcript || (bl.media.src.endsWith("mp4") && !bl.media.captions))) add("error", l.id, "Audio needs a transcript, and video needs captions and a transcript");
       if (!l.blocks.some(x => x.type === "model" || x.type === "builder" || (x.type === "example" && x.model) || x.type === "media")) add("warning", l.id, "The lesson has no visual example");
     }
