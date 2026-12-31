@@ -1,0 +1,5 @@
+skill,id,use,form,format,difficulty,standards,prompt,options,answer,misconceptions,hint,explanation,answer_check,read_aloud
+g3-math-groups,g3-math-groups-practice-7,practice,,choice,1,3.OA.1,"Which one means 2 groups of 9?",2 + 9|2 × 9|9 × 9,b,add-instead||swap-roles,"Groups of is written with ×.","Two groups with 9 in each group is 2 × 9.",,"Which one means two groups of nine?"
+g3-math-groups,g3-math-groups-practice-8,practice,,number,2,3.OA.1,"7 baskets hold 3 mangoes each. How many mangoes are there?",,21,add-instead=10|count-off=18,"Skip-count by threes.","7 groups of 3 make 21.",7*3,
+g3-math-groups,g3-math-groups-practice-9,practice,,match,2,3.OA.1,"Match each repeated addition to its multiplication.",8 + 8 => 2 × 8|5 + 5 + 5 => 3 × 5|2 + 2 + 2 + 2 => 4 × 2,,,"Count how many times the number appears.","The number of addends is the number of groups.",,
+g3-math-groups,g3-math-groups-practice-10,practice,,order,1,3.OA.1,"Put the skip-count for 4 × 6 in order.",6|12|18|24,,,"Each step adds 6.","4 jumps of 6 land on 24.",,

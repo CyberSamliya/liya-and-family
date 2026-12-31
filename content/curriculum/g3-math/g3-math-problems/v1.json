@@ -1,0 +1,876 @@
+{
+ "skill": {
+  "id": "g3-math-problems",
+  "unit": "g3-math-u3",
+  "order": 1,
+  "title": "Story problems",
+  "childGoal": "I can solve multiplication and division stories.",
+  "description": "Choose an operation for a word problem with equal groups, solve it, and check that the answer makes sense.",
+  "standards": [
+   {
+    "id": "3.OA.3",
+    "source": "Ohio's Learning Standards for Mathematics",
+    "version": "2017"
+   }
+  ],
+  "prerequisites": [
+   "g3-math-properties",
+   "g3-math-division"
+  ],
+  "misconceptions": [
+   {
+    "id": "add-instead",
+    "description": "Adds the numbers in the story",
+    "response": "Look for equal groups in the story. When every group is the same size, multiply."
+   },
+   {
+    "id": "wrong-way",
+    "description": "Multiplies when the story shares, or divides when it combines",
+    "response": "Ask yourself: do I already know the total? If yes, share it. If not, find it."
+   },
+   {
+    "id": "count-off",
+    "description": "Chose the right operation but is one fact away",
+    "response": "You picked the right operation. Check the fact again."
+   },
+   {
+    "id": "subtract-instead",
+    "description": "Subtracts the numbers in the story",
+    "response": "Nothing is being taken away. Look for equal groups or fair shares."
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "g3-math-problems-lesson",
+   "skill": "g3-math-problems",
+   "title": "Stories with equal groups",
+   "objectives": [
+    "Decide if the total is known or unknown.",
+    "Choose multiplication or division.",
+    "Check that the answer makes sense."
+   ],
+   "estimatedMinutes": 15,
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Ask one question first",
+     "text": "Read the story, then ask: do I know the total? If the total is missing, multiply. If the total is there and you need the groups or the share, divide."
+    },
+    {
+     "type": "example",
+     "problem": "A baker makes 6 trays of rolls. Each tray has 8 rolls. How many rolls are there?",
+     "steps": [
+      "The total is missing.",
+      "There are 6 equal groups of 8.",
+      "6 × 8 = 48 rolls.",
+      "Does it make sense? 48 is more than 8, and there are many trays. Yes."
+     ],
+     "model": {
+      "kind": "bar",
+      "parts": 6,
+      "each": 8
+     }
+    },
+    {
+     "type": "example",
+     "problem": "A baker has 48 rolls and puts 8 on each tray. How many trays are there?",
+     "steps": [
+      "The total is known. It is 48.",
+      "Each group has 8.",
+      "48 ÷ 8 = 6 trays.",
+      "Check: 6 × 8 = 48."
+     ],
+     "model": {
+      "kind": "bar",
+      "parts": 6,
+      "each": 8,
+      "total": 48
+     }
+    },
+    {
+     "type": "text",
+     "heading": "Words can trick you",
+     "text": "The word \"altogether\" does not always mean add. Look at what is happening in the story, not at one word."
+    }
+   ],
+   "remediation": [
+    {
+     "type": "text",
+     "heading": "Draw a bar",
+     "text": "Draw one long bar for the total. Cut it into equal parts, one for each group. Write what you know. The empty place is what you need to find."
+    },
+    {
+     "type": "example",
+     "problem": "4 friends share 20 birr equally. How much does each get?",
+     "steps": [
+      "Draw a bar and write 20 on it.",
+      "Cut it into 4 equal parts.",
+      "20 ÷ 4 = 5.",
+      "Each friend gets 5 birr."
+     ],
+     "model": {
+      "kind": "bar",
+      "parts": 4,
+      "total": 20
+     }
+    },
+    {
+     "type": "model",
+     "model": {
+      "kind": "bar",
+      "parts": 3,
+      "each": 7
+     },
+     "caption": "3 parts of 7. The total is missing, so multiply: 3 × 7 = 21."
+    }
+   ],
+   "enrichment": "Write two stories that use the numbers 5 and 30. One should need multiplication to check it, and one should need division to solve it.",
+   "parentGuidance": "Ask your child to tell the story back in their own words before choosing × or ÷. Avoid teaching key words such as \"altogether means add\", because they often mislead.",
+   "offscreenActivity": "Take turns making up a story about dinner. Decide together if the total is known or missing, then solve it.",
+   "printable": {
+    "instructions": "Draw a bar for each story. Write an equation, solve it, and check."
+   },
+   "narration": {
+    "script": "Read the story, then ask one question. Do I know the total? If the total is missing, multiply. If the total is there, and you need the groups or the share, divide."
+   },
+   "accessibilityNotes": "Every picture has a text description. The builder works with a keyboard and with large touch buttons. No question depends on color."
+  }
+ ],
+ "items": [
+  {
+   "id": "g3-math-problems-guided-1",
+   "version": 1,
+   "use": "guided",
+   "standards": [
+    "3.OA.3"
+   ],
+   "difficulty": 1,
+   "prompt": "Each scarf has 4 stripes. How many stripes are on 7 scarves?",
+   "model": {
+    "kind": "bar",
+    "parts": 7,
+    "each": 4
+   },
+   "hint": "The total is missing, so multiply.",
+   "explanation": "7 groups of 4 make 28.",
+   "answerCheck": "7*4",
+   "format": "number",
+   "answer": 28,
+   "errors": [
+    {
+     "value": 11,
+     "misconception": "add-instead"
+    },
+    {
+     "value": 24,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-problems-guided-2",
+   "version": 1,
+   "use": "guided",
+   "standards": [
+    "3.OA.3"
+   ],
+   "difficulty": 1,
+   "prompt": "30 children make 5 equal teams. What should you do to find the size of each team?",
+   "hint": "Do you already know the total?",
+   "explanation": "You know the total, 30, and share it into 5 teams.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add 30 and 5",
+     "misconception": "add-instead"
+    },
+    {
+     "id": "b",
+     "text": "Multiply 30 by 5",
+     "misconception": "wrong-way"
+    },
+    {
+     "id": "c",
+     "text": "Divide 30 by 5"
+    }
+   ],
+   "answer": "c"
+  },
+  {
+   "id": "g3-math-problems-practice-1",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.OA.3"
+   ],
+   "difficulty": 1,
+   "prompt": "A bus makes 8 trips and carries 5 boxes each time. How many boxes does it carry altogether?",
+   "hint": "Each trip is one equal group.",
+   "explanation": "8 groups of 5 make 40.",
+   "answerCheck": "8*5",
+   "format": "number",
+   "answer": 40,
+   "errors": [
+    {
+     "value": 13,
+     "misconception": "add-instead"
+    },
+    {
+     "value": 35,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-problems-practice-2",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.OA.3"
+   ],
+   "difficulty": 2,
+   "prompt": "A 24 cm ribbon is cut into 4 equal pieces. How long is each piece?",
+   "model": {
+    "kind": "bar",
+    "parts": 4,
+    "total": 24
+   },
+   "hint": "The total length is 24.",
+   "explanation": "24 ÷ 4 = 6 cm.",
+   "answerCheck": "24/4",
+   "format": "number",
+   "answer": 6,
+   "unit": "cm",
+   "errors": [
+    {
+     "value": 20,
+     "misconception": "subtract-instead"
+    },
+    {
+     "value": 96,
+     "misconception": "wrong-way"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-problems-practice-3",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.OA.3"
+   ],
+   "difficulty": 1,
+   "prompt": "Which equation solves this story? \"3 shelves hold 9 books each.\"",
+   "hint": "How many equal groups?",
+   "explanation": "The total is missing, and there are 3 equal groups of 9.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "3 + 9 = 12",
+     "misconception": "add-instead"
+    },
+    {
+     "id": "b",
+     "text": "9 ÷ 3 = 3",
+     "misconception": "wrong-way"
+    },
+    {
+     "id": "c",
+     "text": "3 × 9 = 27"
+    }
+   ],
+   "answer": "c"
+  },
+  {
+   "id": "g3-math-problems-practice-4",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.OA.3"
+   ],
+   "difficulty": 2,
+   "prompt": "Match each story to an equation.",
+   "hint": "Is the total known or missing?",
+   "explanation": "Think about what happens in each story.",
+   "format": "match",
+   "pairs": [
+    {
+     "left": "5 boxes with 6 pens each",
+     "right": "5 × 6 = 30"
+    },
+    {
+     "left": "30 pens shared by 6 people",
+     "right": "30 ÷ 6 = 5"
+    },
+    {
+     "left": "6 pens and 5 more",
+     "right": "6 + 5 = 11"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-problems-practice-5",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.OA.3"
+   ],
+   "difficulty": 2,
+   "prompt": "Selam reads 6 pages a day. How many days does it take to read 42 pages?",
+   "hint": "How many sixes are in 42?",
+   "explanation": "6 × 7 = 42, so it takes 7 days.",
+   "answerCheck": "42/6",
+   "format": "number",
+   "answer": 7,
+   "errors": [
+    {
+     "value": 36,
+     "misconception": "subtract-instead"
+    },
+    {
+     "value": 6,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-problems-practice-6",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.OA.3"
+   ],
+   "difficulty": 1,
+   "prompt": "Put the steps for solving a story problem in order.",
+   "hint": "Start by understanding the story.",
+   "explanation": "Understand first, then choose, then solve, then check.",
+   "format": "order",
+   "steps": [
+    "Read the story and tell it back",
+    "Decide if the total is known or missing",
+    "Write an equation and solve it",
+    "Check that the answer makes sense"
+   ]
+  },
+  {
+   "id": "g3-math-problems-check-a-1",
+   "version": 1,
+   "use": "check",
+   "form": "A",
+   "standards": [
+    "3.OA.3"
+   ],
+   "difficulty": 1,
+   "prompt": "A spider has 8 legs. How many legs do 3 spiders have?",
+   "explanation": "3 groups of 8 make 24.",
+   "answerCheck": "3*8",
+   "format": "number",
+   "answer": 24,
+   "errors": [
+    {
+     "value": 11,
+     "misconception": "add-instead"
+    },
+    {
+     "value": 16,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-problems-check-a-2",
+   "version": 1,
+   "use": "check",
+   "form": "A",
+   "standards": [
+    "3.OA.3"
+   ],
+   "difficulty": 1,
+   "prompt": "15 plums are shared by 5 people. Which equation solves it?",
+   "explanation": "The total is known and is shared equally.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "15 × 5 = 75",
+     "misconception": "wrong-way"
+    },
+    {
+     "id": "b",
+     "text": "15 ÷ 5 = 3"
+    },
+    {
+     "id": "c",
+     "text": "15 − 5 = 10",
+     "misconception": "subtract-instead"
+    }
+   ],
+   "answer": "b"
+  },
+  {
+   "id": "g3-math-problems-check-a-3",
+   "version": 1,
+   "use": "check",
+   "form": "A",
+   "standards": [
+    "3.OA.3"
+   ],
+   "difficulty": 2,
+   "prompt": "A row of parking has 9 cars. How many cars are in 4 rows?",
+   "explanation": "4 groups of 9 make 36.",
+   "answerCheck": "4*9",
+   "format": "number",
+   "answer": 36,
+   "errors": [
+    {
+     "value": 13,
+     "misconception": "add-instead"
+    },
+    {
+     "value": 27,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-problems-check-a-4",
+   "version": 1,
+   "use": "check",
+   "form": "A",
+   "standards": [
+    "3.OA.3"
+   ],
+   "difficulty": 2,
+   "prompt": "35 photos fill pages with 7 photos on each page. How many pages are filled?",
+   "explanation": "7 × 5 = 35.",
+   "answerCheck": "35/7",
+   "format": "number",
+   "answer": 5,
+   "errors": [
+    {
+     "value": 28,
+     "misconception": "subtract-instead"
+    },
+    {
+     "value": 4,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-problems-check-a-5",
+   "version": 1,
+   "use": "check",
+   "form": "A",
+   "standards": [
+    "3.OA.3"
+   ],
+   "difficulty": 3,
+   "prompt": "A story says: \"Birtukan has 4 bags with 6 lemons each. How many altogether?\" Biruk adds and gets 10. What should you tell them?",
+   "explanation": "Look at the equal groups, not at one word.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Adding is right, because it says altogether",
+     "misconception": "add-instead"
+    },
+    {
+     "id": "b",
+     "text": "Divide 6 by 4",
+     "misconception": "wrong-way"
+    },
+    {
+     "id": "c",
+     "text": "There are 4 equal groups of 6, so multiply to get 24"
+    }
+   ],
+   "answer": "c"
+  },
+  {
+   "id": "g3-math-problems-check-b-1",
+   "version": 1,
+   "use": "check",
+   "form": "B",
+   "standards": [
+    "3.OA.3"
+   ],
+   "difficulty": 1,
+   "prompt": "An ant has 6 legs. How many legs do 4 ants have?",
+   "explanation": "4 groups of 6 make 24.",
+   "answerCheck": "4*6",
+   "format": "number",
+   "answer": 24,
+   "errors": [
+    {
+     "value": 10,
+     "misconception": "add-instead"
+    },
+    {
+     "value": 18,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-problems-check-b-2",
+   "version": 1,
+   "use": "check",
+   "form": "B",
+   "standards": [
+    "3.OA.3"
+   ],
+   "difficulty": 1,
+   "prompt": "18 pears are shared by 3 people. Which equation solves it?",
+   "explanation": "The total is known and is shared equally.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "18 ÷ 3 = 6"
+    },
+    {
+     "id": "b",
+     "text": "18 − 3 = 15",
+     "misconception": "subtract-instead"
+    },
+    {
+     "id": "c",
+     "text": "18 × 3 = 54",
+     "misconception": "wrong-way"
+    }
+   ],
+   "answer": "a"
+  },
+  {
+   "id": "g3-math-problems-check-b-3",
+   "version": 1,
+   "use": "check",
+   "form": "B",
+   "standards": [
+    "3.OA.3"
+   ],
+   "difficulty": 2,
+   "prompt": "A bench seats 7 people. How many people can sit on 5 benches?",
+   "explanation": "5 groups of 7 make 35.",
+   "answerCheck": "5*7",
+   "format": "number",
+   "answer": 35,
+   "errors": [
+    {
+     "value": 12,
+     "misconception": "add-instead"
+    },
+    {
+     "value": 28,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-problems-check-b-4",
+   "version": 1,
+   "use": "check",
+   "form": "B",
+   "standards": [
+    "3.OA.3"
+   ],
+   "difficulty": 2,
+   "prompt": "32 candles are packed 8 to a box. How many boxes are filled?",
+   "explanation": "8 × 4 = 32.",
+   "answerCheck": "32/8",
+   "format": "number",
+   "answer": 4,
+   "errors": [
+    {
+     "value": 24,
+     "misconception": "subtract-instead"
+    },
+    {
+     "value": 3,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-problems-check-b-5",
+   "version": 1,
+   "use": "check",
+   "form": "B",
+   "standards": [
+    "3.OA.3"
+   ],
+   "difficulty": 3,
+   "prompt": "A story says: \"Mimi has 5 jars with 3 shells each. How many altogether?\" Abel adds and gets 8. What should you tell them?",
+   "explanation": "Look at the equal groups, not at one word.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "There are 5 equal groups of 3, so multiply to get 15"
+    },
+    {
+     "id": "b",
+     "text": "Adding is right, because it says altogether",
+     "misconception": "add-instead"
+    },
+    {
+     "id": "c",
+     "text": "Divide 5 by 3",
+     "misconception": "wrong-way"
+    }
+   ],
+   "answer": "a"
+  },
+  {
+   "id": "g3-math-problems-unit-a-1",
+   "version": 1,
+   "use": "unit",
+   "form": "A",
+   "standards": [
+    "3.OA.3"
+   ],
+   "difficulty": 2,
+   "prompt": "Tickets cost 6 birr each. How much do 7 tickets cost?",
+   "explanation": "7 groups of 6 make 42.",
+   "answerCheck": "7*6",
+   "format": "number",
+   "answer": 42,
+   "unit": "birr",
+   "errors": [
+    {
+     "value": 13,
+     "misconception": "add-instead"
+    },
+    {
+     "value": 36,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-problems-unit-a-2",
+   "version": 1,
+   "use": "unit",
+   "form": "A",
+   "standards": [
+    "3.OA.3"
+   ],
+   "difficulty": 2,
+   "prompt": "45 cups are stacked in towers of 5. How many towers are there?",
+   "explanation": "5 × 9 = 45.",
+   "answerCheck": "45/5",
+   "format": "number",
+   "answer": 9,
+   "errors": [
+    {
+     "value": 40,
+     "misconception": "subtract-instead"
+    },
+    {
+     "value": 8,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-problems-unit-b-1",
+   "version": 1,
+   "use": "unit",
+   "form": "B",
+   "standards": [
+    "3.OA.3"
+   ],
+   "difficulty": 2,
+   "prompt": "Bread costs 8 birr each. How much do 6 breads cost?",
+   "explanation": "6 groups of 8 make 48.",
+   "answerCheck": "6*8",
+   "format": "number",
+   "answer": 48,
+   "unit": "birr",
+   "errors": [
+    {
+     "value": 14,
+     "misconception": "add-instead"
+    },
+    {
+     "value": 40,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-problems-unit-b-2",
+   "version": 1,
+   "use": "unit",
+   "form": "B",
+   "standards": [
+    "3.OA.3"
+   ],
+   "difficulty": 2,
+   "prompt": "36 socks are sorted into bags of 4. How many bags are there?",
+   "explanation": "4 × 9 = 36.",
+   "answerCheck": "36/4",
+   "format": "number",
+   "answer": 9,
+   "errors": [
+    {
+     "value": 32,
+     "misconception": "subtract-instead"
+    },
+    {
+     "value": 8,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-problems-placement-1",
+   "version": 1,
+   "use": "placement",
+   "standards": [
+    "3.OA.3"
+   ],
+   "difficulty": 1,
+   "prompt": "A car has 4 wheels. How many wheels do 5 cars have?",
+   "explanation": "5 groups of 4 make 20.",
+   "answerCheck": "5*4",
+   "format": "number",
+   "answer": 20,
+   "errors": [
+    {
+     "value": 9,
+     "misconception": "add-instead"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-problems-placement-2",
+   "version": 1,
+   "use": "placement",
+   "standards": [
+    "3.OA.3"
+   ],
+   "difficulty": 2,
+   "prompt": "27 chairs are set in 3 equal rows. How many are in each row?",
+   "explanation": "3 × 9 = 27.",
+   "answerCheck": "27/3",
+   "format": "number",
+   "answer": 9,
+   "errors": [
+    {
+     "value": 24,
+     "misconception": "subtract-instead"
+    },
+    {
+     "value": 81,
+     "misconception": "wrong-way"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-problems-retention-1",
+   "version": 1,
+   "use": "retention",
+   "standards": [
+    "3.OA.3"
+   ],
+   "difficulty": 1,
+   "prompt": "A week has 7 days. How many days are in 3 weeks?",
+   "explanation": "3 groups of 7 make 21.",
+   "answerCheck": "3*7",
+   "format": "number",
+   "answer": 21,
+   "errors": [
+    {
+     "value": 10,
+     "misconception": "add-instead"
+    },
+    {
+     "value": 14,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-problems-retention-2",
+   "version": 1,
+   "use": "retention",
+   "standards": [
+    "3.OA.3"
+   ],
+   "difficulty": 2,
+   "prompt": "40 seeds are planted equally in 5 pots. How many are in each pot?",
+   "explanation": "5 × 8 = 40.",
+   "answerCheck": "40/5",
+   "format": "number",
+   "answer": 8,
+   "errors": [
+    {
+     "value": 35,
+     "misconception": "subtract-instead"
+    },
+    {
+     "value": 7,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-problems-retention-3",
+   "version": 1,
+   "use": "retention",
+   "standards": [
+    "3.OA.3"
+   ],
+   "difficulty": 2,
+   "prompt": "Which story needs division?",
+   "explanation": "The total, 12, is known and is shared.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "4 boxes with 3 toys in each",
+     "misconception": "wrong-way"
+    },
+    {
+     "id": "b",
+     "text": "4 toys and 3 more",
+     "misconception": "add-instead"
+    },
+    {
+     "id": "c",
+     "text": "12 toys shared equally by 4 children"
+    }
+   ],
+   "answer": "c"
+  },
+  {
+   "id": "g3-math-problems-challenge-1",
+   "version": 1,
+   "use": "challenge",
+   "standards": [
+    "3.OA.3"
+   ],
+   "difficulty": 3,
+   "prompt": "3 boxes hold 8 oranges each. The oranges are then shared equally by 4 families. How many oranges does each family get?",
+   "explanation": "3 × 8 = 24, then 24 ÷ 4 = 6.",
+   "answerCheck": "3*8/4",
+   "format": "number",
+   "answer": 6,
+   "errors": [
+    {
+     "value": 15,
+     "misconception": "add-instead"
+    },
+    {
+     "value": 96,
+     "misconception": "wrong-way"
+    }
+   ]
+  }
+ ]
+}

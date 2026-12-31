@@ -1,0 +1,849 @@
+{
+ "skill": {
+  "id": "g3-math-division",
+  "unit": "g3-math-u2",
+  "order": 1,
+  "title": "Sharing and grouping",
+  "childGoal": "I can divide by sharing equally or making groups.",
+  "description": "Read a ÷ b as sharing into b groups or as making groups of b.",
+  "standards": [
+   {
+    "id": "3.OA.2",
+    "source": "Ohio's Learning Standards for Mathematics",
+    "version": "2017"
+   }
+  ],
+  "prerequisites": [
+   "g3-math-groups"
+  ],
+  "misconceptions": [
+   {
+    "id": "subtract-instead",
+    "description": "Subtracts instead of dividing",
+    "response": "That takes the number away once. To divide, share into equal groups until everything is used."
+   },
+   {
+    "id": "multiply-instead",
+    "description": "Multiplies instead of dividing",
+    "response": "That made the number bigger. Sharing splits the total into smaller equal parts."
+   },
+   {
+    "id": "unequal",
+    "description": "Shares unequally",
+    "response": "Every group must get the same number. Deal one to each group, then go around again."
+   },
+   {
+    "id": "count-off",
+    "description": "Is one away from the equal share",
+    "response": "Very close. Check by multiplying: groups times how many in each should give the total."
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "g3-math-division-lesson",
+   "skill": "g3-math-division",
+   "legacyLessonId": "3-math-3",
+   "title": "Share it fairly",
+   "objectives": [
+    "Share a total into equal groups.",
+    "Find how many equal groups can be made.",
+    "Write a division equation."
+   ],
+   "estimatedMinutes": 15,
+   "blocks": [
+    {
+     "type": "text",
+     "heading": "Sharing",
+     "text": "Division can mean fair sharing. If 12 pieces of bread are shared by 3 people, each person gets the same number. We write 12 ÷ 3."
+    },
+    {
+     "type": "model",
+     "model": {
+      "kind": "groups",
+      "groups": 3,
+      "each": 4
+     },
+     "caption": "12 shared into 3 equal groups gives 4 in each group. 12 ÷ 3 = 4."
+    },
+    {
+     "type": "text",
+     "heading": "Making groups",
+     "text": "Division can also mean making groups. If you have 12 cups and put 4 on each tray, how many trays do you need? That is 12 ÷ 4 = 3 trays."
+    },
+    {
+     "type": "example",
+     "problem": "Yonas has 20 beads. He puts 5 on each string. How many strings can he make?",
+     "steps": [
+      "The total is 20.",
+      "Each group has 5.",
+      "Count by fives until you reach 20: 5, 10, 15, 20. That is 4 groups.",
+      "20 ÷ 5 = 4 strings."
+     ],
+     "model": {
+      "kind": "groups",
+      "groups": 4,
+      "each": 5
+     }
+    },
+    {
+     "type": "builder",
+     "prompt": "Share 18 dots into 3 equal groups. How many go in each group?",
+     "kind": "groups",
+     "rows": 3,
+     "cols": 6
+    }
+   ],
+   "remediation": [
+    {
+     "type": "text",
+     "heading": "Deal them out",
+     "text": "Share like dealing cards. Give one to each person, then one more to each person. Stop when they are all gone."
+    },
+    {
+     "type": "example",
+     "problem": "Share 8 dates between 2 people.",
+     "steps": [
+      "One each: 2 used, 6 left.",
+      "Two each: 4 used, 4 left.",
+      "Three each: 6 used, 2 left.",
+      "Four each: 8 used, 0 left. 8 ÷ 2 = 4."
+     ],
+     "model": {
+      "kind": "groups",
+      "groups": 2,
+      "each": 4
+     }
+    },
+    {
+     "type": "model",
+     "model": {
+      "kind": "numberline",
+      "step": 5,
+      "jumps": 3
+     },
+     "caption": "Jumping by fives reaches 15 in 3 jumps, so 15 ÷ 5 = 3."
+    }
+   ],
+   "enrichment": "You have 24 counters. Find every number of friends you could share with fairly, with none left over.",
+   "parentGuidance": "Use real sharing at snack time. Ask \"How many does each person get?\" and then \"How do you know it is fair?\" Small safe objects work better than worksheets at first.",
+   "offscreenActivity": "Share 15 beans between 3 bowls, one at a time. Write 15 ÷ 3 and the answer. Then try 15 beans in groups of 5.",
+   "printable": {
+    "instructions": "Draw circles for the groups and share the dots. Then write a division equation."
+   },
+   "narration": {
+    "script": "Division can mean fair sharing. Twelve pieces shared by three people gives four each. Division can also mean making groups. Twelve cups with four on each tray needs three trays."
+   },
+   "accessibilityNotes": "Every picture has a text description. The builder works with a keyboard and with large touch buttons. No question depends on color."
+  }
+ ],
+ "items": [
+  {
+   "id": "g3-math-division-guided-1",
+   "version": 1,
+   "use": "guided",
+   "standards": [
+    "3.OA.2"
+   ],
+   "difficulty": 1,
+   "prompt": "Share 10 dots into 2 equal groups. How many are in each group?",
+   "hint": "Deal one to each group until they are gone.",
+   "explanation": "2 groups of 5 make 10.",
+   "answerCheck": "10/2",
+   "format": "number",
+   "answer": 5,
+   "errors": [
+    {
+     "value": 8,
+     "misconception": "subtract-instead"
+    },
+    {
+     "value": 20,
+     "misconception": "multiply-instead"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-division-guided-2",
+   "version": 1,
+   "use": "guided",
+   "standards": [
+    "3.OA.2"
+   ],
+   "difficulty": 1,
+   "prompt": "16 ÷ 4 asks which question?",
+   "hint": "Think about sharing fairly.",
+   "explanation": "Division shares a total into equal groups.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "How many are in each group when 16 is shared by 4?"
+    },
+    {
+     "id": "b",
+     "text": "What is 4 less than 16?",
+     "misconception": "subtract-instead"
+    },
+    {
+     "id": "c",
+     "text": "How many are in 16 groups of 4?",
+     "misconception": "multiply-instead"
+    }
+   ],
+   "answer": "a"
+  },
+  {
+   "id": "g3-math-division-practice-1",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.OA.2"
+   ],
+   "difficulty": 1,
+   "prompt": "Share 14 figs between 2 friends. How many does each friend get?",
+   "hint": "Two equal groups make 14.",
+   "explanation": "2 × 7 = 14, so each gets 7.",
+   "answerCheck": "14/2",
+   "format": "number",
+   "answer": 7,
+   "errors": [
+    {
+     "value": 12,
+     "misconception": "subtract-instead"
+    },
+    {
+     "value": 28,
+     "misconception": "multiply-instead"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-division-practice-2",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.OA.2"
+   ],
+   "difficulty": 2,
+   "prompt": "Share 15 dots into 5 equal groups.",
+   "hint": "Make 5 groups. Add one to each until you have used 15.",
+   "explanation": "15 ÷ 5 = 3, so each of the 5 groups has 3.",
+   "format": "build",
+   "kind": "groups",
+   "rows": 5,
+   "cols": 3
+  },
+  {
+   "id": "g3-math-division-practice-3",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.OA.2"
+   ],
+   "difficulty": 2,
+   "prompt": "You have 24 cups. Each tray holds 6. How many trays do you need?",
+   "hint": "Count by sixes until you reach 24.",
+   "explanation": "6, 12, 18, 24 is 4 groups.",
+   "answerCheck": "24/6",
+   "format": "number",
+   "answer": 4,
+   "errors": [
+    {
+     "value": 18,
+     "misconception": "subtract-instead"
+    },
+    {
+     "value": 5,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-division-practice-4",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.OA.2"
+   ],
+   "difficulty": 1,
+   "prompt": "Match each division to its answer.",
+   "hint": "Ask: how many in each group?",
+   "explanation": "Check each one by multiplying back.",
+   "format": "match",
+   "pairs": [
+    {
+     "left": "18 ÷ 2",
+     "right": "9"
+    },
+    {
+     "left": "12 ÷ 4",
+     "right": "3"
+    },
+    {
+     "left": "20 ÷ 4",
+     "right": "5"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-division-practice-5",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.OA.2"
+   ],
+   "difficulty": 1,
+   "prompt": "Which is a fair share of 9 rolls for 3 people?",
+   "hint": "Everyone gets the same number.",
+   "explanation": "A fair share gives everyone the same: 9 ÷ 3 = 3.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "4, 3 and 2",
+     "misconception": "unequal"
+    },
+    {
+     "id": "b",
+     "text": "3, 3 and 3"
+    },
+    {
+     "id": "c",
+     "text": "6, 6 and 6",
+     "misconception": "subtract-instead"
+    }
+   ],
+   "answer": "b"
+  },
+  {
+   "id": "g3-math-division-practice-6",
+   "version": 1,
+   "use": "practice",
+   "standards": [
+    "3.OA.2"
+   ],
+   "difficulty": 1,
+   "prompt": "30 ÷ 5 = ?",
+   "hint": "Count by fives to 30.",
+   "explanation": "5, 10, 15, 20, 25, 30 is 6 groups.",
+   "answerCheck": "30/5",
+   "format": "number",
+   "answer": 6,
+   "errors": [
+    {
+     "value": 25,
+     "misconception": "subtract-instead"
+    },
+    {
+     "value": 5,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-division-check-a-1",
+   "version": 1,
+   "use": "check",
+   "form": "A",
+   "standards": [
+    "3.OA.2"
+   ],
+   "difficulty": 1,
+   "prompt": "12 ÷ 2 = ?",
+   "explanation": "2 groups of 6 make 12.",
+   "answerCheck": "12/2",
+   "format": "number",
+   "answer": 6,
+   "errors": [
+    {
+     "value": 10,
+     "misconception": "subtract-instead"
+    },
+    {
+     "value": 24,
+     "misconception": "multiply-instead"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-division-check-a-2",
+   "version": 1,
+   "use": "check",
+   "form": "A",
+   "standards": [
+    "3.OA.2"
+   ],
+   "difficulty": 1,
+   "prompt": "Which picture sentence shows 8 ÷ 4?",
+   "explanation": "Division shares the total into equal groups.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "8 take away 4",
+     "misconception": "subtract-instead"
+    },
+    {
+     "id": "b",
+     "text": "8 shared into 4 equal groups"
+    },
+    {
+     "id": "c",
+     "text": "4 groups of 8",
+     "misconception": "multiply-instead"
+    }
+   ],
+   "answer": "b"
+  },
+  {
+   "id": "g3-math-division-check-a-3",
+   "version": 1,
+   "use": "check",
+   "form": "A",
+   "standards": [
+    "3.OA.2"
+   ],
+   "difficulty": 2,
+   "prompt": "Share 21 crayons equally between 3 children. How many does each child get?",
+   "explanation": "3 × 7 = 21.",
+   "answerCheck": "21/3",
+   "format": "number",
+   "answer": 7,
+   "errors": [
+    {
+     "value": 18,
+     "misconception": "subtract-instead"
+    },
+    {
+     "value": 6,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-division-check-a-4",
+   "version": 1,
+   "use": "check",
+   "form": "A",
+   "standards": [
+    "3.OA.2"
+   ],
+   "difficulty": 2,
+   "prompt": "Eggs go in boxes of 6. How many boxes do you need for 18 eggs?",
+   "explanation": "6, 12, 18 is 3 groups.",
+   "answerCheck": "18/6",
+   "format": "number",
+   "answer": 3,
+   "errors": [
+    {
+     "value": 12,
+     "misconception": "subtract-instead"
+    },
+    {
+     "value": 4,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-division-check-a-5",
+   "version": 1,
+   "use": "check",
+   "form": "A",
+   "standards": [
+    "3.OA.2"
+   ],
+   "difficulty": 3,
+   "prompt": "Eden shares 16 stickers as 5, 5 and 6. Is this 16 ÷ 3 with equal groups?",
+   "explanation": "Equal groups all have the same number. 5, 5 and 6 are not equal.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "Yes. All 16 were used",
+     "misconception": "unequal"
+    },
+    {
+     "id": "b",
+     "text": "No. The groups are not equal"
+    },
+    {
+     "id": "c",
+     "text": "Yes. 16 take away 3 is 13",
+     "misconception": "subtract-instead"
+    }
+   ],
+   "answer": "b"
+  },
+  {
+   "id": "g3-math-division-check-b-1",
+   "version": 1,
+   "use": "check",
+   "form": "B",
+   "standards": [
+    "3.OA.2"
+   ],
+   "difficulty": 1,
+   "prompt": "16 ÷ 2 = ?",
+   "explanation": "2 groups of 8 make 16.",
+   "answerCheck": "16/2",
+   "format": "number",
+   "answer": 8,
+   "errors": [
+    {
+     "value": 14,
+     "misconception": "subtract-instead"
+    },
+    {
+     "value": 32,
+     "misconception": "multiply-instead"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-division-check-b-2",
+   "version": 1,
+   "use": "check",
+   "form": "B",
+   "standards": [
+    "3.OA.2"
+   ],
+   "difficulty": 1,
+   "prompt": "Which picture sentence shows 10 ÷ 5?",
+   "explanation": "Division shares the total into equal groups.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "10 shared into 5 equal groups"
+    },
+    {
+     "id": "b",
+     "text": "5 groups of 10",
+     "misconception": "multiply-instead"
+    },
+    {
+     "id": "c",
+     "text": "10 take away 5",
+     "misconception": "subtract-instead"
+    }
+   ],
+   "answer": "a"
+  },
+  {
+   "id": "g3-math-division-check-b-3",
+   "version": 1,
+   "use": "check",
+   "form": "B",
+   "standards": [
+    "3.OA.2"
+   ],
+   "difficulty": 2,
+   "prompt": "Share 24 grapes equally between 4 children. How many does each child get?",
+   "explanation": "4 × 6 = 24.",
+   "answerCheck": "24/4",
+   "format": "number",
+   "answer": 6,
+   "errors": [
+    {
+     "value": 20,
+     "misconception": "subtract-instead"
+    },
+    {
+     "value": 5,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-division-check-b-4",
+   "version": 1,
+   "use": "check",
+   "form": "B",
+   "standards": [
+    "3.OA.2"
+   ],
+   "difficulty": 2,
+   "prompt": "Books go in stacks of 5. How many stacks can you make with 20 books?",
+   "explanation": "5, 10, 15, 20 is 4 groups.",
+   "answerCheck": "20/5",
+   "format": "number",
+   "answer": 4,
+   "errors": [
+    {
+     "value": 15,
+     "misconception": "subtract-instead"
+    },
+    {
+     "value": 3,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-division-check-b-5",
+   "version": 1,
+   "use": "check",
+   "form": "B",
+   "standards": [
+    "3.OA.2"
+   ],
+   "difficulty": 3,
+   "prompt": "Tomas shares 14 nuts as 4, 5 and 5. Is this 14 ÷ 3 with equal groups?",
+   "explanation": "Equal groups all have the same number. 4, 5 and 5 are not equal.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "No. The groups are not equal"
+    },
+    {
+     "id": "b",
+     "text": "Yes. 14 take away 3 is 11",
+     "misconception": "subtract-instead"
+    },
+    {
+     "id": "c",
+     "text": "Yes. All 14 were used",
+     "misconception": "unequal"
+    }
+   ],
+   "answer": "a"
+  },
+  {
+   "id": "g3-math-division-unit-a-1",
+   "version": 1,
+   "use": "unit",
+   "form": "A",
+   "standards": [
+    "3.OA.2"
+   ],
+   "difficulty": 2,
+   "prompt": "27 students stand in 3 equal lines. How many are in each line?",
+   "explanation": "3 × 9 = 27.",
+   "answerCheck": "27/3",
+   "format": "number",
+   "answer": 9,
+   "errors": [
+    {
+     "value": 24,
+     "misconception": "subtract-instead"
+    },
+    {
+     "value": 8,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-division-unit-a-2",
+   "version": 1,
+   "use": "unit",
+   "form": "A",
+   "standards": [
+    "3.OA.2"
+   ],
+   "difficulty": 2,
+   "prompt": "How many groups of 4 can you make from 28?",
+   "explanation": "7 groups of 4 make 28.",
+   "answerCheck": "28/4",
+   "format": "number",
+   "answer": 7,
+   "errors": [
+    {
+     "value": 24,
+     "misconception": "subtract-instead"
+    },
+    {
+     "value": 6,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-division-unit-b-1",
+   "version": 1,
+   "use": "unit",
+   "form": "B",
+   "standards": [
+    "3.OA.2"
+   ],
+   "difficulty": 2,
+   "prompt": "32 beads are put on 4 strings equally. How many are on each string?",
+   "explanation": "4 × 8 = 32.",
+   "answerCheck": "32/4",
+   "format": "number",
+   "answer": 8,
+   "errors": [
+    {
+     "value": 28,
+     "misconception": "subtract-instead"
+    },
+    {
+     "value": 7,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-division-unit-b-2",
+   "version": 1,
+   "use": "unit",
+   "form": "B",
+   "standards": [
+    "3.OA.2"
+   ],
+   "difficulty": 2,
+   "prompt": "How many groups of 3 can you make from 18?",
+   "explanation": "6 groups of 3 make 18.",
+   "answerCheck": "18/3",
+   "format": "number",
+   "answer": 6,
+   "errors": [
+    {
+     "value": 15,
+     "misconception": "subtract-instead"
+    },
+    {
+     "value": 5,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-division-placement-1",
+   "version": 1,
+   "use": "placement",
+   "standards": [
+    "3.OA.2"
+   ],
+   "difficulty": 1,
+   "prompt": "Share 6 apples between 2 people. How many does each get?",
+   "explanation": "2 groups of 3 make 6.",
+   "answerCheck": "6/2",
+   "format": "number",
+   "answer": 3,
+   "errors": [
+    {
+     "value": 4,
+     "misconception": "subtract-instead"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-division-placement-2",
+   "version": 1,
+   "use": "placement",
+   "standards": [
+    "3.OA.2"
+   ],
+   "difficulty": 2,
+   "prompt": "20 ÷ 4 = ?",
+   "explanation": "4 × 5 = 20.",
+   "answerCheck": "20/4",
+   "format": "number",
+   "answer": 5,
+   "errors": [
+    {
+     "value": 16,
+     "misconception": "subtract-instead"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-division-retention-1",
+   "version": 1,
+   "use": "retention",
+   "standards": [
+    "3.OA.2"
+   ],
+   "difficulty": 1,
+   "prompt": "15 ÷ 3 = ?",
+   "explanation": "3 × 5 = 15.",
+   "answerCheck": "15/3",
+   "format": "number",
+   "answer": 5,
+   "errors": [
+    {
+     "value": 12,
+     "misconception": "subtract-instead"
+    },
+    {
+     "value": 45,
+     "misconception": "multiply-instead"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-division-retention-2",
+   "version": 1,
+   "use": "retention",
+   "standards": [
+    "3.OA.2"
+   ],
+   "difficulty": 2,
+   "prompt": "36 cards are dealt equally to 4 players. How many does each player get?",
+   "explanation": "4 × 9 = 36.",
+   "answerCheck": "36/4",
+   "format": "number",
+   "answer": 9,
+   "errors": [
+    {
+     "value": 32,
+     "misconception": "subtract-instead"
+    },
+    {
+     "value": 8,
+     "misconception": "count-off"
+    }
+   ]
+  },
+  {
+   "id": "g3-math-division-retention-3",
+   "version": 1,
+   "use": "retention",
+   "standards": [
+    "3.OA.2"
+   ],
+   "difficulty": 2,
+   "prompt": "Which one is a sharing story for 12 ÷ 6?",
+   "explanation": "Sharing 12 between 6 is 12 ÷ 6 = 2.",
+   "format": "choice",
+   "options": [
+    {
+     "id": "a",
+     "text": "6 friends each bring 12 pens",
+     "misconception": "multiply-instead"
+    },
+    {
+     "id": "b",
+     "text": "12 pens, then 6 are lost",
+     "misconception": "subtract-instead"
+    },
+    {
+     "id": "c",
+     "text": "12 pens are shared by 6 friends"
+    }
+   ],
+   "answer": "c"
+  },
+  {
+   "id": "g3-math-division-challenge-1",
+   "version": 1,
+   "use": "challenge",
+   "standards": [
+    "3.OA.2"
+   ],
+   "difficulty": 3,
+   "prompt": "Draw two different pictures for 12 ÷ 3. One shows sharing with 3 people. One shows groups of 3. How are they different?",
+   "explanation": "In sharing, 3 is the number of groups. In grouping, 3 is how many are in each group.",
+   "format": "parent",
+   "rubric": [
+    "One picture has 3 groups with 4 in each.",
+    "One picture has 4 groups with 3 in each.",
+    "The learner explains that the 3 means something different in each picture."
+   ]
+  }
+ ]
+}
