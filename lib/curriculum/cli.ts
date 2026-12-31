@@ -39,11 +39,15 @@ function readCourse(reg: Registry, v: number): Course { const c = readJson<Cours
 const latest = (reg: Registry) => Object.entries(reg.bundles).map(([s, e]) => readBundle(reg, s, e.versions.at(-1)!.version));
 const validCourseId = (c?: string) => { if (!c || !/^[a-z0-9-]+$/.test(c)) throw Error("Give a course with --course, for example g3-math"); return c; };
 
-function known(exceptCourse?: string) {
-  const items = new Map<string, string>(), lessons = new Map<string, string>(), skills = new Set<string>();
+/** Everything already saved. IDs from older versions count too, because an older version can be live or restored. */
+function known(course?: string) {
+  const items = new Map<string, string>(), lessons = new Map<string, string>(), skills = new Set<string>(), elsewhere = new Map<string, string>(), saved: Bundle[] = [];
   const prompts = new Map(allLessons.flatMap(l => l.questions.map(q => [promptKey(q.prompt), l.id] as [string, string])));
-  for (const c of courses()) for (const b of latest(loadRegistry(c))) { if (c === exceptCourse) skills.add(b.skill.id); b.items.forEach(i => items.set(i.id, b.skill.id)); b.lessons.forEach(l => lessons.set(l.id, b.skill.id)); }
-  return { items, lessons, skills, prompts };
+  for (const c of courses()) {
+    const reg = loadRegistry(c); saved.push(...latest(reg));
+    for (const [s, e] of Object.entries(reg.bundles)) { if (c === course) skills.add(s); else elsewhere.set(s, c); for (const v of e.versions) { const b = readBundle(reg, s, v.version); b.items.forEach(i => items.set(i.id, s)); b.lessons.forEach(l => lessons.set(l.id, s)); } }
+  }
+  return { items, lessons, skills, prompts, saved, elsewhere };
 }
 function show(r: Report) {
   for (const i of r.issues) console.log(`${i.level === "error" ? "ERROR  " : "warning"} ${i.where}: ${i.message}`);

@@ -69,6 +69,28 @@ test('a one-skill package never drops units or other skills from the course', ()
   assert.deepEqual(last.units.map(u => u.id), ['g3-math-u1', 'g3-math-u2', 'g3-math-u3']); assert.equal(Object.keys(reg.bundles).length, 7);
   const moved = cli('move', S, '--to', 'validated', '--by', 'Checks'); assert.ok(moved.ok, moved.text); cli('publish', '--channel', 'staging', '--preview', '--out', d + '/out'); const p = JSON.parse(fs.readFileSync(d + '/out/g3-math.json')); assert.equal(p.course.units.length, 3); assert.equal(p.bundles.length, 7); assert.equal(p.bundles.find(b => b.skill.id === S).version, 2);
 });
+test('a one-skill import is checked against the whole saved course, before anything is written', () => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'ek-')), root = d + '/c', cli = (...a) => { const r = spawnSync('node', ['scripts/content.mjs', ...a, '--root', root], { encoding: 'utf8' }); return { ok: r.status === 0, text: r.stdout + r.stderr }; };
+  const files = () => fs.readdirSync(root, { recursive: true }).sort().filter(f => fs.statSync(`${root}/${f}`).isFile()).map(f => [f, fs.readFileSync(`${root}/${f}`, 'utf8')]);
+  const one = (skill, change = () => {}) => { const p = clone(pack); p.bundles = p.bundles.filter(b => b.skill.id === skill); change(p.bundles[0], p); fs.writeFileSync(d + '/one.json', JSON.stringify(p)); return d + '/one.json'; };
+  assert.ok(cli('import', 'content/imports/g3-math-pilot.json', '--commit').ok);
+  const A = 'g3-math-arrays', refused = (file, want, name) => { const before = files(); for (const extra of [[], ['--commit']]) { const r = cli('import', file, '--update', ...extra); assert.equal(r.ok, false, `${name} is refused`); assert.match(r.text, want, name); assert.match(r.text, /Nothing was saved/); } assert.deepEqual(files(), before, `${name}: no file changed`); };
+  // Alone, this file looks fine: the circle only appears once the saved skills are included.
+  refused(one('g3-math-groups', b => { b.skill.prerequisites = ['g3-math-problems']; }), /circle: g3-math-groups needs g3-math-problems, .*needs g3-math-groups/, 'a circle through saved skills');
+  refused(one('g3-math-groups', b => { b.skill.prerequisites = [A]; }), /circle: g3-math-groups needs g3-math-arrays, which needs g3-math-groups/, 'a two-skill circle');
+  const theirs = item(pack, A + '-check-a-3');
+  refused(one('g3-math-groups', b => { Object.assign(item({ bundles: [b] }, 'g3-math-groups' + '-check-a-3'), { prompt: theirs.prompt.toUpperCase(), answer: theirs.answer, answerCheck: theirs.answerCheck, errors: [] }); }), /g3-math-groups-check-a-3: Same question as g3-math-arrays-check-a-3/, 'a question another skill already uses');
+  refused(one('g3-math-groups', b => { b.items[0].id = A + '-guided-1'; }), /already used by skill g3-math-arrays/, 'a question ID another skill already uses');
+  refused(one('g3-math-groups', b => { b.lessons[0].id = A + '-lesson'; }), /already used by skill g3-math-arrays/, 'a lesson ID another skill already uses');
+  // An ID dropped from a newer version still belongs to its skill, because an older version can be live or restored.
+  assert.ok(cli('import', one(A, b => { b.items = b.items.filter(i => i.use !== 'challenge'); }), '--update', '--commit').ok);
+  refused(one('g3-math-groups', b => { b.items.find(i => i.use === 'challenge').id = A + '-challenge-1'; }), /already used by skill g3-math-arrays/, 'an ID from an older version');
+  const away = one('g3-math-groups', (b, p) => { p.course.id = 'g3-other'; }); assert.match(cli('import', away).text, /Skill ID is already used by course g3-math/); assert.ok(!fs.existsSync(root + '/g3-other'));
+  // Good one-skill files still pass, including a skill whose prerequisites are only in the saved course.
+  assert.match(cli('import', one('g3-math-groups'), '--update').text, /UNCHANGED g3-math-groups/);
+  assert.ok(cli('import', one('g3-math-problems', b => { b.lessons[0].title += ' again'; }), '--update', '--commit').ok);
+  const reg = JSON.parse(fs.readFileSync(root + '/g3-math/registry.json')); assert.equal(Object.keys(reg.bundles).length, 7); assert.equal(JSON.parse(fs.readFileSync(`${root}/g3-math/course/v${reg.courseVersions.at(-1).version}.json`)).units.length, 3);
+});
 test('the repository has no content marked as reviewed or live', () => { const reg = JSON.parse(fs.readFileSync('content/curriculum/g3-math/registry.json')); for (const b of Object.values(reg.bundles)) { assert.equal(b.live.production, undefined); } });
 
 // ---- Learner rules

@@ -56,11 +56,13 @@ function checkItem(item: Item, bundle: Bundle, add: (level: Issue["level"], wher
   } else if (item.format === "number") add("warning", item.id, "Add answerCheck so the answer key can be verified");
 }
 
-export type Existing = { items: Map<string, string>; lessons: Map<string, string>; skills: Set<string>; prompts?: Map<string, string> };
+export type Existing = { items: Map<string, string>; lessons: Map<string, string>; skills: Set<string>; prompts?: Map<string, string>; /** Newest saved version of every skill, so a file with one skill is checked against the whole course. */ saved?: Bundle[]; /** Skills of other courses. */ elsewhere?: Map<string, string> };
 /** The words and numbers of a question, without punctuation, so near-identical wording is caught. */
 export const promptKey = (s: string) => s.toLowerCase().replace(/[^a-z0-9×÷●]+/g, " ").trim();
 /** Banks that measure learning. Their questions must not appear anywhere a child practices. */
 export const TEST_USES = ["check", "unit", "placement", "retention"];
+
+const questionKey = (i: Item) => promptKey(i.prompt) + JSON.stringify(i.model ?? "") + (i.format === "match" ? JSON.stringify(i.pairs) : i.format === "choice" || i.format === "picture" ? JSON.stringify(i.options.map(o => [o.text, o.model])) : "");
 
 export function validatePackage(input: unknown, existing: Existing = { items: new Map(), lessons: new Map(), skills: new Set() }): Report {
   const issues: Issue[] = []; const add = (level: Issue["level"], where: string, message: string) => { issues.push({ level, where, message }); };
@@ -75,9 +77,13 @@ export function validatePackage(input: unknown, existing: Existing = { items: ne
   const course = outer.success ? outer.data.course : undefined;
   const units = new Set(course?.units.map(u => u.id)), skills = new Set([...existing.skills, ...bundles.map(b => b.skill.id)]);
   const seen = { skill: new Set<string>(), lesson: new Set<string>(), item: new Set<string>(), prompt: new Map<string, string>() };
+  // Skills in this file replace their saved version. All other saved skills stay in the course and are checked with it.
+  const incoming = new Set(bundles.map(b => b.skill.id)), stays = (existing.saved ?? []).filter(b => !incoming.has(b.skill.id));
+  for (const b of stays) for (const i of b.items) seen.prompt.set(questionKey(i), i.id);
   for (const b of bundles) {
     const s = b.skill;
     if (seen.skill.has(s.id)) add("error", s.id, "Duplicate skill ID in this file"); seen.skill.add(s.id);
+    const other = existing.elsewhere?.get(s.id); if (other) add("error", s.id, `Skill ID is already used by course ${other}`);
     if (course && !units.has(s.unit)) add("error", s.id, `Unit ${s.unit} is not in the course`);
     for (const p of s.prerequisites) { if (p === s.id) add("error", s.id, "A skill cannot be its own prerequisite"); else if (!skills.has(p)) add("error", s.id, `Prerequisite ${p} does not exist`); }
     for (const l of b.lessons) {
@@ -92,7 +98,7 @@ export function validatePackage(input: unknown, existing: Existing = { items: ne
       if (seen.item.has(i.id)) add("error", i.id, "Duplicate question ID in this file"); seen.item.add(i.id);
       const owner = existing.items.get(i.id); if (owner && owner !== s.id) add("error", i.id, `Question ID is already used by skill ${owner}`);
       const old = TEST_USES.includes(i.use) && existing.prompts?.get(promptKey(i.prompt)); if (old) add("error", i.id, `This question is already practice in the public lesson ${old}. Assessment questions must be new to the learner`);
-      const key = promptKey(i.prompt) + JSON.stringify(i.model ?? "") + (i.format === "match" ? JSON.stringify(i.pairs) : i.format === "choice" || i.format === "picture" ? JSON.stringify(i.options.map(o => [o.text, o.model])) : "");
+      const key = questionKey(i);
       const twin = seen.prompt.get(key); if (twin) add("error", i.id, `Same question as ${twin}. Each bank needs its own questions`); else seen.prompt.set(key, i.id);
       checkItem(i, b, add);
     }
@@ -101,9 +107,9 @@ export function validatePackage(input: unknown, existing: Existing = { items: ne
     for (const use of ["check", "unit"] as const) { const mix = (f: string) => b.items.filter(i => i.use === use && i.form === f).map(i => i.difficulty).sort().join(","); if (mix("A") !== mix("B")) add("warning", s.id, `${use} forms A and B are not equal in length and difficulty (A: ${mix("A")}; B: ${mix("B")})`); }
     if (!count("challenge")) add("warning", s.id, "No challenge question");
   }
-  // Prerequisites must not form a circle.
-  const needs = new Map(bundles.map(b => [b.skill.id, b.skill.prerequisites])); const state = new Map<string, 1 | 2>();
-  const visit = (s: string): boolean => { if (state.get(s) === 1) return true; if (state.get(s) === 2) return false; state.set(s, 1); const loop = (needs.get(s) || []).some(visit); state.set(s, 2); return loop; };
-  for (const s of needs.keys()) if (visit(s)) { add("error", s, "Prerequisites form a circle"); break; }
+  // Prerequisites must not form a circle, in this file or together with the skills already saved.
+  const needs = new Map([...stays, ...bundles].map(b => [b.skill.id, b.skill.prerequisites])), done = new Set<string>();
+  const circle = (s: string, trail: string[]): string[] | null => { const at = trail.indexOf(s); if (at >= 0) return [...trail.slice(at), s]; if (done.has(s)) return null; for (const p of needs.get(s) || []) { const found = circle(p, [...trail, s]); if (found) return found; } done.add(s); return null; };
+  for (const s of [...incoming, ...needs.keys()]) { const c = circle(s, []); if (c) { add("error", c[0], `Prerequisites form a circle: ${c[0]} needs ${c.slice(1).join(", which needs ")}`); break; } }
   return { ok: !issues.some(i => i.level === "error"), issues, course, source: outer.success ? outer.data.source : undefined, bundles, counts: { skills: bundles.length, lessons: bundles.reduce((n, b) => n + b.lessons.length, 0), items: bundles.reduce((n, b) => n + b.items.length, 0) } };
 }

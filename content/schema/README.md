@@ -85,6 +85,8 @@ node scripts/content.mjs import package.json --commit     # save as a draft
 node scripts/content.mjs import more.csv --course g3-math --author "Gemini" --commit --update
 ```
 
+A file with one skill is checked together with every skill already saved. The import stops, even as a preview, if a question copies one from another skill, if an ID belongs to another skill (older versions count), or if the prerequisites form a circle.
+
 An existing skill is never overwritten. Without `--update` the import stops; with it, a new version is saved beside the old one.
 
 ## From draft to children
