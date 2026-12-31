@@ -59,6 +59,21 @@ export function transition(reg: Registry, skill: string, to: Status, who: { by: 
   if (to === "staging" || to === "production") { e.history.push({ on: who.on, by: who.by, action: "publish", channel: to, from: e.live[to], to: v.version }); e.live[to] = v.version; }
 }
 
+/**
+ * The site owner's decision to show a version before an educator has reviewed it. The status does not change, so nothing
+ * claims a review that did not happen, and the site tells families that the content is unreviewed.
+ */
+export function releaseUnreviewed(reg: Registry, skill: string, who: { by: string; on: string; note?: string }, version?: number): void {
+  const { e, v } = find(reg, skill, version);
+  if (!who.by.trim()) throw Error("Say who is making this change with --by");
+  if (!who.note) throw Error("Record the owner's decision with --note");
+  if (same(who.by, v.author)) throw Error("The author cannot release their own content");
+  if (v.status === "draft") throw Error(`${skill} v${v.version} is a draft. It must pass the automatic checks first`);
+  if (e.live.production === v.version) throw Error(`Version ${v.version} is already live in production`);
+  v.log.push({ on: who.on, by: who.by, action: "released by the owner before educator review", note: who.note });
+  e.history.push({ on: who.on, by: who.by, action: "owner release", channel: "production", from: e.live.production, to: v.version, note: who.note }); e.live.production = v.version;
+}
+
 /** Puts an earlier version back. Only a version that has already been live on that channel can return. */
 export function rollback(reg: Registry, skill: string, channel: Channel, version: number, who: { by: string; on: string; note?: string }): void {
   const { e } = find(reg, skill, version);
@@ -69,7 +84,7 @@ export function rollback(reg: Registry, skill: string, channel: Channel, version
 }
 
 /**
- * What a site build may show. Production shows only versions that finished every step.
+ * What a site build may show. Production shows only versions that finished every step, or that the owner released before review (labelled with their real status).
  * Staging shows its live version; with preview on, a skill with none shows its newest validated version, labelled with its real status.
  */
 export function publish(reg: Registry, channel: Channel, opts: { preview: boolean; builtOn: string }, read: { bundle: (skill: string, version: number) => Bundle; course: (version: number) => Course }): PublishedCourse | null {

@@ -26,12 +26,29 @@
        "on": "2026-12-31T04:40:13.171Z",
        "by": "Automated technical validation",
        "action": "draft -> validated"
+      },
+      {
+       "on": "2026-12-31T13:00:45.575Z",
+       "by": "Samra (site owner)",
+       "action": "released by the owner before educator review",
+       "note": "Samra asked on December 31, 2026 for all pull request 8 changes to go live. No educator has reviewed this content yet."
       }
      ]
     }
    ],
-   "live": {},
-   "history": []
+   "live": {
+    "production": 1
+   },
+   "history": [
+    {
+     "on": "2026-12-31T13:00:45.575Z",
+     "by": "Samra (site owner)",
+     "action": "owner release",
+     "channel": "production",
+     "to": 1,
+     "note": "Samra asked on December 31, 2026 for all pull request 8 changes to go live. No educator has reviewed this content yet."
+    }
+   ]
   },
   "g3-math-arrays": {
    "versions": [
@@ -52,12 +69,29 @@
        "on": "2026-12-31T04:40:13.382Z",
        "by": "Automated technical validation",
        "action": "draft -> validated"
+      },
+      {
+       "on": "2026-12-31T13:00:45.782Z",
+       "by": "Samra (site owner)",
+       "action": "released by the owner before educator review",
+       "note": "Samra asked on December 31, 2026 for all pull request 8 changes to go live. No educator has reviewed this content yet."
       }
      ]
     }
    ],
-   "live": {},
-   "history": []
+   "live": {
+    "production": 1
+   },
+   "history": [
+    {
+     "on": "2026-12-31T13:00:45.782Z",
+     "by": "Samra (site owner)",
+     "action": "owner release",
+     "channel": "production",
+     "to": 1,
+     "note": "Samra asked on December 31, 2026 for all pull request 8 changes to go live. No educator has reviewed this content yet."
+    }
+   ]
   },
   "g3-math-properties": {
    "versions": [
@@ -78,12 +112,29 @@
        "on": "2026-12-31T04:40:13.601Z",
        "by": "Automated technical validation",
        "action": "draft -> validated"
+      },
+      {
+       "on": "2026-12-31T13:00:45.992Z",
+       "by": "Samra (site owner)",
+       "action": "released by the owner before educator review",
+       "note": "Samra asked on December 31, 2026 for all pull request 8 changes to go live. No educator has reviewed this content yet."
       }
      ]
     }
    ],
-   "live": {},
-   "history": []
+   "live": {
+    "production": 1
+   },
+   "history": [
+    {
+     "on": "2026-12-31T13:00:45.992Z",
+     "by": "Samra (site owner)",
+     "action": "owner release",
+     "channel": "production",
+     "to": 1,
+     "note": "Samra asked on December 31, 2026 for all pull request 8 changes to go live. No educator has reviewed this content yet."
+    }
+   ]
   },
   "g3-math-division": {
    "versions": [
@@ -104,12 +155,29 @@
        "on": "2026-12-31T04:40:13.816Z",
        "by": "Automated technical validation",
        "action": "draft -> validated"
+      },
+      {
+       "on": "2026-12-31T13:00:46.186Z",
+       "by": "Samra (site owner)",
+       "action": "released by the owner before educator review",
+       "note": "Samra asked on December 31, 2026 for all pull request 8 changes to go live. No educator has reviewed this content yet."
       }
      ]
     }
    ],
-   "live": {},
-   "history": []
+   "live": {
+    "production": 1
+   },
+   "history": [
+    {
+     "on": "2026-12-31T13:00:46.186Z",
+     "by": "Samra (site owner)",
+     "action": "owner release",
+     "channel": "production",
+     "to": 1,
+     "note": "Samra asked on December 31, 2026 for all pull request 8 changes to go live. No educator has reviewed this content yet."
+    }
+   ]
   },
   "g3-math-unknown": {
    "versions": [
@@ -130,12 +198,29 @@
        "on": "2026-12-31T04:40:14.031Z",
        "by": "Automated technical validation",
        "action": "draft -> validated"
+      },
+      {
+       "on": "2026-12-31T13:00:46.382Z",
+       "by": "Samra (site owner)",
+       "action": "released by the owner before educator review",
+       "note": "Samra asked on December 31, 2026 for all pull request 8 changes to go live. No educator has reviewed this content yet."
       }
      ]
     }
    ],
-   "live": {},
-   "history": []
+   "live": {
+    "production": 1
+   },
+   "history": [
+    {
+     "on": "2026-12-31T13:00:46.382Z",
+     "by": "Samra (site owner)",
+     "action": "owner release",
+     "channel": "production",
+     "to": 1,
+     "note": "Samra asked on December 31, 2026 for all pull request 8 changes to go live. No educator has reviewed this content yet."
+    }
+   ]
   },
   "g3-math-problems": {
    "versions": [
@@ -156,12 +241,29 @@
        "on": "2026-12-31T04:40:14.243Z",
        "by": "Automated technical validation",
        "action": "draft -> validated"
+      },
+      {
+       "on": "2026-12-31T13:00:46.581Z",
+       "by": "Samra (site owner)",
+       "action": "released by the owner before educator review",
+       "note": "Samra asked on December 31, 2026 for all pull request 8 changes to go live. No educator has reviewed this content yet."
       }
      ]
     }
    ],
-   "live": {},
-   "history": []
+   "live": {
+    "production": 1
+   },
+   "history": [
+    {
+     "on": "2026-12-31T13:00:46.581Z",
+     "by": "Samra (site owner)",
+     "action": "owner release",
+     "channel": "production",
+     "to": 1,
+     "note": "Samra asked on December 31, 2026 for all pull request 8 changes to go live. No educator has reviewed this content yet."
+    }
+   ]
   },
   "g3-math-area": {
    "versions": [
@@ -182,12 +284,29 @@
        "on": "2026-12-31T04:40:14.459Z",
        "by": "Automated technical validation",
        "action": "draft -> validated"
+      },
+      {
+       "on": "2026-12-31T13:00:46.775Z",
+       "by": "Samra (site owner)",
+       "action": "released by the owner before educator review",
+       "note": "Samra asked on December 31, 2026 for all pull request 8 changes to go live. No educator has reviewed this content yet."
       }
      ]
     }
    ],
-   "live": {},
-   "history": []
+   "live": {
+    "production": 1
+   },
+   "history": [
+    {
+     "on": "2026-12-31T13:00:46.775Z",
+     "by": "Samra (site owner)",
+     "action": "owner release",
+     "channel": "production",
+     "to": 1,
+     "note": "Samra asked on December 31, 2026 for all pull request 8 changes to go live. No educator has reviewed this content yet."
+    }
+   ]
   }
  }
 }

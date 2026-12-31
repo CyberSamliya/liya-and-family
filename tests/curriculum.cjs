@@ -96,7 +96,12 @@ test('a draft that adds a unit does not stop other skills from being validated',
   assert.ok(cli('import', 'content/imports/g3-math-pilot.json', '--commit').ok); const p = clone(pack); p.bundles = p.bundles.filter(b => b.skill.id === 'g3-math-area'); p.bundles[0].skill.unit = 'g3-math-u9'; p.course.units.push({ id: 'g3-math-u9', title: 'New unit', description: 'Added later', order: 9 }); fs.writeFileSync(d + '/p.json', JSON.stringify(p));
   assert.ok(cli('import', d + '/p.json', '--update', '--commit').ok); const r = cli('move', 'g3-math-groups', '--to', 'validated', '--by', 'Checks'); assert.ok(r.ok, r.text);
 });
-test('the repository has no content marked as reviewed or live', () => { const reg = JSON.parse(fs.readFileSync('content/curriculum/g3-math/registry.json')); for (const b of Object.values(reg.bundles)) { assert.equal(b.live.production, undefined); } });
+test('content that no educator has reviewed is live only by a recorded owner decision, and keeps its real status', () => { const reg = JSON.parse(fs.readFileSync('content/curriculum/g3-math/registry.json')); for (const b of Object.values(reg.bundles)) { const v = b.versions.find(x => x.version === b.live.production); if (!v || v.status === 'production') continue; assert.equal(v.status, 'validated'); const h = b.history.findLast(x => x.channel === 'production' && x.to === v.version); assert.equal(h.action, 'owner release'); assert.ok(h.by && h.note); } });
+test('an owner release needs a name, a reason and a checked version, and never changes the review status', () => {
+  const R = C, reg = () => ({ courseId: 'c', courseVersions: [], bundles: { s: { versions: [{ version: 1, status: 'validated', hash: '', courseVersion: 1, author: 'Writer', importedOn: '', log: [] }], live: {}, history: [] } } }), who = { by: 'Owner', on: '2026-12-31', note: 'Go live' };
+  assert.throws(() => R.releaseUnreviewed(reg(), 's', { ...who, note: '' }), /decision/); assert.throws(() => R.releaseUnreviewed(reg(), 's', { ...who, by: 'writer' }), /author/);
+  const d = reg(); d.bundles.s.versions[0].status = 'draft'; assert.throws(() => R.releaseUnreviewed(d, 's', who), /draft/);
+  const r = reg(); R.releaseUnreviewed(r, 's', who); assert.equal(r.bundles.s.versions[0].status, 'validated'); assert.equal(r.bundles.s.live.production, 1); assert.throws(() => R.releaseUnreviewed(r, 's', who), /already live/); });
 
 // ---- Learner rules
 const course = { schemaVersion: '1.0', channel: 'staging', builtOn: '', course: pack.course, bundles: pack.bundles.map(b => ({ ...b, version: 1, status: 'validated' })) };

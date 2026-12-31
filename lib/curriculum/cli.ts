@@ -8,7 +8,7 @@ import { fullPackageSchema, itemSchema, SCHEMA_VERSION, STATUSES, type Bundle, t
 import { allLessons } from "../learning-content";
 import { promptKey, validatePackage, type Report } from "./validate";
 import { itemsFromCsv } from "./csv";
-import { canonical, emptyRegistry, planImport, publish, rollback, transition, type Channel, type Registry } from "./registry";
+import { canonical, emptyRegistry, planImport, publish, releaseUnreviewed, rollback, transition, type Channel, type Registry } from "./registry";
 
 const HELP = `Ewket Kids content tool
   validate <file.json>                       check a package; changes nothing
@@ -16,6 +16,7 @@ const HELP = `Ewket Kids content tool
   import   <items.csv> --course ID --author NAME [--commit] [--update]   add or replace questions from a sheet
   status   [--course ID]                     list every skill, version and status
   move     <skill> --to STATUS --by NAME [--note TEXT] [--version N]
+  release  <skill> --by OWNER --note TEXT [--version N]   show a validated version in production before educator review; the site says so
   rollback <skill> --channel staging|production --version N --by NAME [--note TEXT]
   publish  --channel staging|production --out DIR [--preview]
   schema   --out DIR                         write the JSON Schema files for content authors
@@ -98,7 +99,7 @@ function main() {
     writeJson(registryFile(course.id), reg); console.log("\nSaved as draft. Drafts are not shown on any site."); return;
   }
   if (command === "status") { for (const c of o.course ? [validCourseId(o.course)] : courses()) { const reg = loadRegistry(c); console.log(c); for (const [s, e] of Object.entries(reg.bundles)) console.log(`  ${s.padEnd(28)} ${e.versions.map(v => `v${v.version} ${v.status}`).join(", ")}  live: staging ${e.live.staging ? "v" + e.live.staging : "none"}, production ${e.live.production ? "v" + e.live.production : "none"}`); } return; }
-  if (command === "move" || command === "rollback") {
+  if (command === "move" || command === "rollback" || command === "release") {
     const skill = need(target, "skill"), c = courses().find(x => loadRegistry(x).bundles[skill]); if (!c) throw Error(`Unknown skill ${skill}`);
     const reg = loadRegistry(c), who = { by: o.by!, on: now, note: o.note }, version = o.version ? Number(o.version) : undefined;
     if (command === "move") {
@@ -106,8 +107,9 @@ function main() {
       // Checked against the newest outline, the one publishing uses. An older outline can lack a unit that a later import added.
       if (to === "validated") { const v = version ?? reg.bundles[skill].versions.at(-1)!.version, b = readBundle(reg, skill, v); const all = latest(reg).filter(x => x.skill.id !== skill); const r = validatePackage({ schemaVersion: "1.0", kind: "ewket-curriculum", source: { author: "check", organization: "check", createdOn: now.slice(0, 10), license: "check" }, course: readCourse(reg, reg.courseVersions.at(-1)!.version), bundles: [...all, b] }, known(c)); if (!r.ok) { show(r); throw Error("Technical validation failed"); } }
       transition(reg, skill, to, who, version);
-    } else { const ch = need(o.channel, "--channel") as Channel; if (ch !== "staging" && ch !== "production") throw Error("Channel is staging or production"); rollback(reg, skill, ch, Number(need(o.version, "--version")), who); }
-    writeJson(registryFile(c), reg); console.log(command === "move" ? `${skill} is now ${o.to}` : `${skill} rolled back to v${o.version} in ${o.channel}`); return;
+    } else if (command === "release") releaseUnreviewed(reg, skill, who, version);
+    else { const ch = need(o.channel, "--channel") as Channel; if (ch !== "staging" && ch !== "production") throw Error("Channel is staging or production"); rollback(reg, skill, ch, Number(need(o.version, "--version")), who); }
+    writeJson(registryFile(c), reg); console.log(command === "move" ? `${skill} is now ${o.to}` : command === "release" ? `${skill} is released in production, still "${reg.bundles[skill].versions.find(v => v.version === reg.bundles[skill].live.production)!.status}"` : `${skill} rolled back to v${o.version} in ${o.channel}`); return;
   }
   if (command === "publish") {
     const ch = need(o.channel, "--channel") as Channel, out = need(o.out, "--out"); if (ch !== "staging" && ch !== "production") throw Error("Channel is staging or production");

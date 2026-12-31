@@ -30,3 +30,7 @@ jobs:
       - run: npm run test:skills
         env:
           HH_BROWSER_CHANNEL: chrome
+      - run: node tests/skills.browser.mjs
+        env:
+          HH_BROWSER_CHANNEL: chrome
+          SITE: .

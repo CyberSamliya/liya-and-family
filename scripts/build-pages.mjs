@@ -7,10 +7,10 @@ mkdirSync('.preview', {recursive:true});mkdirSync('docs',{recursive:true});
 // Reuse the prerendered home screen when it is there (no redraw of the cover); otherwise draw fresh.
 writeFileSync('.preview/entry.tsx',`import {createRoot,hydrateRoot} from 'react-dom/client';import LearningCenter from '../app/learn/learning-center';const root=document.getElementById('root')!;if(root.firstElementChild&&!(location.hash.length>1||location.search||location.pathname.endsWith('learning-center.html')))hydrateRoot(root,<LearningCenter/>);else{root.textContent='';createRoot(root).render(<LearningCenter initialPage={location.pathname.endsWith("learning-center.html")?"learning":"welcome"}/>);}`);
 writeFileSync('.preview/link.tsx',`import type {AnchorHTMLAttributes} from 'react';export default function Link({href,...props}:AnchorHTMLAttributes<HTMLAnchorElement>){return <a href={href==='/'?'#':href} {...props}/>;}`);
-execFileSync('npx',['--yes','--package=esbuild@0.28.2','esbuild','.preview/entry.tsx','--bundle','--minify','--jsx=automatic','--define:process.env.NEXT_PUBLIC_EWKET_PILOT="0"','--alias:next/link='+resolve('.preview/link.tsx'),'--alias:@='+process.cwd(),'--outfile=.preview/bundle.js'],{stdio:'inherit'});
+execFileSync('npx',['--yes','--package=esbuild@0.28.2','esbuild','.preview/entry.tsx','--bundle','--minify','--jsx=automatic','--define:process.env.NEXT_PUBLIC_EWKET_PILOT="1"','--alias:next/link='+resolve('.preview/link.tsx'),'--alias:@='+process.cwd(),'--outfile=.preview/bundle.js'],{stdio:'inherit'});
 // Prerender the home screen so the cover and heading appear before the app code runs (phone speed).
 writeFileSync('.preview/ssr.tsx',`import {renderToString} from 'react-dom/server';import LearningCenter from '../app/learn/learning-center';process.stdout.write(renderToString(<LearningCenter/>));`);
-execFileSync('npx',['--yes','--package=esbuild@0.28.2','esbuild','.preview/ssr.tsx','--bundle','--platform=node','--jsx=automatic','--loader:.css=empty','--define:process.env.NEXT_PUBLIC_EWKET_PILOT="0"','--log-level=error','--alias:next/link='+resolve('.preview/link.tsx'),'--alias:@='+process.cwd(),'--outfile=.preview/ssr.cjs'],{stdio:'inherit'});
+execFileSync('npx',['--yes','--package=esbuild@0.28.2','esbuild','.preview/ssr.tsx','--bundle','--platform=node','--jsx=automatic','--loader:.css=empty','--define:process.env.NEXT_PUBLIC_EWKET_PILOT="1"','--log-level=error','--alias:next/link='+resolve('.preview/link.tsx'),'--alias:@='+process.cwd(),'--outfile=.preview/ssr.cjs'],{stdio:'inherit'});
 const rendered=execFileSync('node',['.preview/ssr.cjs'],{encoding:'utf8'});
 const headLinks=(rendered.match(/^(<link [^>]*\/>)+/)||[''])[0];
 const shell=rendered.slice(headLinks.length);
@@ -46,3 +46,14 @@ for(const target of ["approved-design-art.webp","docs/approved-design-art.webp"]
 for(const target of ["learning-center.html","docs/learning-center.html"])writeFileSync(target,html.replace(/<div id="root">[\s\S]*?<\/div><script>\(function/,'<div id="root"></div><script>(function'));
 
 for(const target of ["welcome-children-photo.webp","docs/welcome-children-photo.webp"])cpSync("public/welcome-children-photo.webp",target);
+
+// The Grade 3 skill path: its own page, code file and content. Only released or approved versions are written.
+writeFileSync('.preview/skills.tsx',`import {createRoot} from 'react-dom/client';import SkillsApp from '../app/skills/skills-app';createRoot(document.getElementById('root')!).render(<SkillsApp/>);`);
+execFileSync('npx',['--yes','--package=esbuild@0.28.2','esbuild','.preview/skills.tsx','--bundle','--minify','--jsx=automatic','--log-level=error','--alias:next/link='+resolve('.preview/link.tsx'),'--alias:@='+process.cwd(),'--outfile=.preview/skills.js'],{stdio:'inherit'});
+const skillsJs=readFileSync('.preview/skills.js','utf8');
+if(skillsJs.includes('supabase.co'))throw Error('The skill path must not reach the parent accounts database');
+const skillsName='skills-'+createHash('sha256').update(skillsJs).digest('hex').slice(0,12)+'.js';
+let liveSkills='';try{liveSkills=(execFileSync('git',['show','HEAD:skills.html'],{encoding:'utf8',maxBuffer:1e8,stdio:['ignore','pipe','ignore']}).match(/assets\/(skills-[0-9a-f]{12}\.js)/)||[])[1]||'';}catch{}
+const icon=html.match(/<link rel="icon"[^>]*>/)[0];
+const skillsHtml=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="ewket-renderer" content="static"><title>Grade 3 math · Ewket Kids</title><meta name="description" content="Free Grade 3 lessons, practice and skill checks for multiplication and division."><link rel="canonical" href="https://ewketkids.org/skills.html">${icon}<style>${ethiopicFont}body{margin:0}*{box-sizing:border-box}${readFileSync('.preview/skills.css','utf8')}</style></head><body><noscript><p>These lessons need JavaScript. <a href="./">Ewket Kids home</a></p></noscript><div id="root"></div><script src="assets/${skillsName}"></script></body></html>`;
+for(const dir of ['.','docs']){for(const f of readdirSync(dir+'/assets').filter(f=>/^skills-[0-9a-f]{12}\.js$/.test(f)&&f!==skillsName&&f!==liveSkills))rmSync(dir+'/assets/'+f);writeFileSync(dir+'/assets/'+skillsName,skillsJs);writeFileSync(dir+'/skills.html',skillsHtml);rmSync(dir+'/assets/curriculum',{recursive:true,force:true});execFileSync('node',['scripts/content.mjs','publish','--channel','production','--out',dir+'/assets/curriculum'],{stdio:'inherit'});}

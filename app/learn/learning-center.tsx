@@ -34,7 +34,7 @@ import { parseBackup, mergeBackups, newLearner, icons as learnerIcons, today, ui
 const subjects:Subject[]=["Math","Reading","Writing","Science","Social Studies"];
 const librarySubjects:Subject[]=[...subjects,"Amharic"];
 const PER_TRY=5;
-// The Grade 3 skill path is offered only in builds that turn it on (staging today). Production builds leave the link out.
+// The Grade 3 skill path is offered only in builds that turn it on (NEXT_PUBLIC_EWKET_PILOT). Production turned it on after the owner's decision of December 31, 2026.
 const PILOT=process.env.NEXT_PUBLIC_EWKET_PILOT==="1";
 // A fresh random mix of five questions for each try; lessons with five or fewer show all of them.
 function pickQuestions(l:Lesson){const all=l.questions.map((_,i)=>i);if(all.length<=PER_TRY)return all;for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]];}return all.slice(0,PER_TRY);}

@@ -96,5 +96,5 @@ Draft → Validated → In review → Approved → Staging → Production. One s
 - `validated` runs the full technical check again.
 - `approved` needs a named reviewer who is not the author, and a note of what was reviewed.
 - `production` also needs a person who is not the author. By project rule that is Samra.
-- The production build only includes versions that reached `production`.
+- The production build only includes versions that reached `production`, or that the owner released before review with `release`. A released version keeps its real status, and the site tells families that a teacher has not reviewed it.
 - `rollback` puts back a version that was live before.
