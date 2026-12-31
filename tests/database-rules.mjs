@@ -7,7 +7,7 @@ create table auth.sessions(id uuid primary key, user_id uuid references auth.use
 create function auth.jwt() returns jsonb language sql stable as $$select coalesce(nullif(current_setting('request.jwt.claims',true),''),'{}')::jsonb$$;
 create function auth.uid() returns uuid language sql stable as $$select nullif(auth.jwt()->>'sub','')::uuid$$;
 grant usage on schema auth, public to anon, authenticated, service_role; grant execute on all functions in schema auth to anon, authenticated, service_role;`;
-const steps = ['registry-foundation', 'registry-api', 'admin-portal-api', 'certificates-api', 'progress-sync', 'checks-sync', 'quiz-and-device-links', 'privacy-v3'];
+const steps = ['registry-foundation', 'registry-api', 'admin-portal-api', 'certificates-api', 'progress-sync', 'checks-sync', 'quiz-and-device-links', 'privacy-v3', 'privacy-v4'];
 const db = new PGlite(); await db.exec(shim); const results = []; const run = async f => db.exec(readFileSync(`supabase/${f}.sql`, 'utf8'));
 for (const s of steps) { let applied = true, passed = null, error; try { await run(s); } catch (e) { applied = false; error = e.message; await db.exec('rollback').catch(() => {}); }
   if (applied) { try { await run(`${s === 'registry-api' ? s : s.replace('-api', '')}-test`); passed = true; } catch (e) { passed = false; error = e.message; await db.exec('rollback').catch(() => {}); } }

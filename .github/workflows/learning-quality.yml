@@ -21,8 +21,13 @@ jobs:
       - run: node tests/amharic.cjs && node tests/device-link.cjs && node tests/home.cjs && node tests/learning-center-redesign.cjs
       - run: npm run test:curriculum
       - run: npm run test:database
+      - run: node scripts/build-parent-portal.mjs && node scripts/build-admin.mjs && node tests/content-security.cjs
+      - run: node tests/privacy-v3.cjs && node tests/privacy-v4.cjs && node tests/consent-message.mjs
       - run: npm install --no-save --package-lock=false playwright@1.62.1
       - run: google-chrome --version
+      - run: node tests/content-security.browser.mjs
+        env:
+          HH_BROWSER_CHANNEL: chrome
       - run: node tests/immediate-improvements.cjs
         env:
           HH_OUTPUT_DIR: test-results
