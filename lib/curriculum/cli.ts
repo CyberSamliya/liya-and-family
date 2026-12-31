@@ -103,7 +103,8 @@ function main() {
     const reg = loadRegistry(c), who = { by: o.by!, on: now, note: o.note }, version = o.version ? Number(o.version) : undefined;
     if (command === "move") {
       const to = need(o.to, "--to") as Status; if (!STATUSES.includes(to)) throw Error(`Unknown status ${to}`);
-      if (to === "validated") { const v = version ?? reg.bundles[skill].versions.at(-1)!.version, b = readBundle(reg, skill, v); const all = latest(reg).filter(x => x.skill.id !== skill); const r = validatePackage({ schemaVersion: "1.0", kind: "ewket-curriculum", source: { author: "check", organization: "check", createdOn: now.slice(0, 10), license: "check" }, course: readCourse(reg, reg.bundles[skill].versions.find(x => x.version === v)!.courseVersion), bundles: [...all, b] }, known(c)); if (!r.ok) { show(r); throw Error("Technical validation failed"); } }
+      // Checked against the newest outline, the one publishing uses. An older outline can lack a unit that a later import added.
+      if (to === "validated") { const v = version ?? reg.bundles[skill].versions.at(-1)!.version, b = readBundle(reg, skill, v); const all = latest(reg).filter(x => x.skill.id !== skill); const r = validatePackage({ schemaVersion: "1.0", kind: "ewket-curriculum", source: { author: "check", organization: "check", createdOn: now.slice(0, 10), license: "check" }, course: readCourse(reg, reg.courseVersions.at(-1)!.version), bundles: [...all, b] }, known(c)); if (!r.ok) { show(r); throw Error("Technical validation failed"); } }
       transition(reg, skill, to, who, version);
     } else { const ch = need(o.channel, "--channel") as Channel; if (ch !== "staging" && ch !== "production") throw Error("Channel is staging or production"); rollback(reg, skill, ch, Number(need(o.version, "--version")), who); }
     writeJson(registryFile(c), reg); console.log(command === "move" ? `${skill} is now ${o.to}` : `${skill} rolled back to v${o.version} in ${o.channel}`); return;

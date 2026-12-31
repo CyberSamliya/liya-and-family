@@ -91,6 +91,11 @@ test('a one-skill import is checked against the whole saved course, before anyth
   assert.ok(cli('import', one('g3-math-problems', b => { b.lessons[0].title += ' again'; }), '--update', '--commit').ok);
   const reg = JSON.parse(fs.readFileSync(root + '/g3-math/registry.json')); assert.equal(Object.keys(reg.bundles).length, 7); assert.equal(JSON.parse(fs.readFileSync(`${root}/g3-math/course/v${reg.courseVersions.at(-1).version}.json`)).units.length, 3);
 });
+test('a draft that adds a unit does not stop other skills from being validated', () => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'ek-')), root = d + '/c', cli = (...a) => { const r = spawnSync('node', ['scripts/content.mjs', ...a, '--root', root], { encoding: 'utf8' }); return { ok: r.status === 0, text: r.stdout + r.stderr }; };
+  assert.ok(cli('import', 'content/imports/g3-math-pilot.json', '--commit').ok); const p = clone(pack); p.bundles = p.bundles.filter(b => b.skill.id === 'g3-math-area'); p.bundles[0].skill.unit = 'g3-math-u9'; p.course.units.push({ id: 'g3-math-u9', title: 'New unit', description: 'Added later', order: 9 }); fs.writeFileSync(d + '/p.json', JSON.stringify(p));
+  assert.ok(cli('import', d + '/p.json', '--update', '--commit').ok); const r = cli('move', 'g3-math-groups', '--to', 'validated', '--by', 'Checks'); assert.ok(r.ok, r.text);
+});
 test('the repository has no content marked as reviewed or live', () => { const reg = JSON.parse(fs.readFileSync('content/curriculum/g3-math/registry.json')); for (const b of Object.values(reg.bundles)) { assert.equal(b.live.production, undefined); } });
 
 // ---- Learner rules
