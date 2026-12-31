@@ -52,3 +52,11 @@ Project: cossjxrtskwjpywbwcxk, independent Ewket Kids organization.
 - `purge_expired()` deletes families with no sign-in and no saved progress for 24 months, expired codes, old unlinked devices, failed attempts, and audit rows older than 3 years.
 - The written security program and retention policy are in the Claude doc "Ewket Kids Privacy and Security Program."
 - Before publishing `privacy.html`, fill in the mailing address, phone, and email provider (marked with brackets).
+
+## Page limits and Privacy Notice version 4 (2026-12-31, not installed)
+- Every published page carries a Content Security Policy written at build time by `scripts/csp.mjs`. After changing a page, rebuild it; a hand edit to an inline script stops that script. `tests/content-security.cjs` checks this. GitHub Pages cannot send headers, so the policy cannot stop another site from framing a page.
+- `supabase/privacy-v4.sql` and `privacy-v4-test.sql`: full name optional, age no longer asked, parents correct details, devices unlinked after 6 months without use, one confirming email after consent. Stored names and ages are not changed.
+- `supabase/functions/consent-message`: sends the confirming email through Google Workspace on port 465. It needs the secrets `EWKET_MAIL_USER` and `EWKET_MAIL_PASSWORD`, set only in Supabase. Until it is installed, the portal shows no email note.
+- The Parent portal reads the notice version from the database. With version 3 it works as before, so the page can be published first.
+- Order for going live, each step only after the owner approves: test on staging, publish the page, install the function, publish the version 4 notice in `privacy.html` and run `privacy-v4.sql` right after, then run `privacy-v4-test.sql`.
+- To undo the database step, do not restore version 3 while children without a name or age exist. Put back the version 3 functions from `privacy-v3.sql` (`current_notice` first) and leave the columns optional.

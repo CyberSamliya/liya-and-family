@@ -198,4 +198,5 @@ html,body{background:#fff5ec}
 /* Privacy v3 notice and deletion (2026-10-18) */
 .notice-update{border:2px solid #c9a7f0}.notice-update ul{margin:8px 0 12px;padding-left:20px;display:grid;gap:4px}
 .danger-zone{margin-top:12px;border-top:1px solid #eadfe6;padding-top:10px}.danger-zone summary{cursor:pointer;color:#8a2d3b;font-weight:600;min-height:44px;display:flex;align-items:center}.danger-zone[open]{display:grid;gap:10px}
+.edit-details{margin-top:12px;border-top:1px solid #eadfe6;padding-top:10px}.edit-details summary{cursor:pointer;color:#5b3f7d;font-weight:600;min-height:44px;display:flex;align-items:center}.edit-details form{display:grid;gap:10px;justify-items:start}.edit-details .field{width:100%}
 .learn-btn.danger{background:#a3283b;border-color:#a3283b;color:#fff}.learn-btn.danger:disabled{opacity:.45;cursor:not-allowed}
