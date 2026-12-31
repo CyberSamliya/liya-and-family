@@ -147,7 +147,7 @@ export function nextSteps(course: PublishedCourse, record: LearnerRecord, now: s
     else if (status.get(id)!.practiced < PRACTICE_BEFORE_RECHECK) add({ kind: "practice", scope: id, title: `Practice: ${t}`, reason: "You have seen the lesson. Now try it." });
     else add({ kind: "check", scope: id, title: `Skill check: ${t}`, reason: "You have practiced. The check uses new questions." });
   }
-  for (const u of course.course.units) { const inUnit = order.filter(b => b.skill.unit === u.id); if (inUnit.every(b => status.get(b.skill.id)!.state === "proficient") && !record.sessions.some(s => s.type === "unit" && s.scope === u.id && s.counts)) add({ kind: "unit", scope: u.id, title: `Unit assessment: ${u.title}`, reason: "Every skill in this unit is proficient." }); }
+  for (const u of course.course.units) { const inUnit = order.filter(b => b.skill.unit === u.id); if (inUnit.every(b => status.get(b.skill.id)!.state === "proficient") && !record.sessions.some(s => s.type === "unit" && s.scope === u.id && s.counts)) add({ kind: "unit", scope: u.id, title: `Unit assessment: ${u.title}`, reason: "Every skill in this unit is on track." }); }
   if (!steps.length) { const c = order.find(b => b.items.some(i => i.use === "challenge" && !record.answers.some(a => a.item === i.id)) && status.get(b.skill.id)!.state === "proficient"); if (c) add({ kind: "challenge", scope: c.skill.id, title: `Challenge: ${c.skill.title}`, reason: "Optional. For learners who want something harder." }); }
   if (!steps.length) steps.push({ kind: "done", scope: course.course.id, title: "All caught up", reason: "Nothing is due today. Practice any skill you like." });
   return steps;
