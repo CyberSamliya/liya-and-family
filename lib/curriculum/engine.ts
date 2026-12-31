@@ -18,7 +18,7 @@ export type LearnerRecord = { answers: Answer[]; sessions: Session[]; visits: Re
 export const emptyRecord = (): LearnerRecord => ({ answers: [], sessions: [], visits: {} });
 
 export type SkillState = "not_assessed" | "beginning" | "developing" | "proficient" | "needs_review";
-export const STATE_LABEL: Record<SkillState, string> = { not_assessed: "Not assessed", beginning: "Beginning", developing: "Developing", proficient: "Proficient", needs_review: "Needs review" };
+export const STATE_LABEL: Record<SkillState, string> = { not_assessed: "Not assessed", beginning: "Beginning", developing: "Developing", proficient: "On track", needs_review: "Needs review" };
 export type SkillStatus = { state: SkillState; right: number; of: number; lastAt?: string; reviewDue: boolean; practiced: number; mistakes: string[] };
 
 const TESTS: ItemUse[] = ["check", "unit", "placement", "retention"];
